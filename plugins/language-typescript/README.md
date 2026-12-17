@@ -1,6 +1,6 @@
 # TypeScript Language Support
 
-Tree-sitter syntax support for TypeScript. Requires Taim `>2.2.0`.
+Tree-sitter syntax support for TypeScript.
 
 - `plugin.json`: plugin identity, version, and host compatibility.
 - `grammar.json`: pinned upstream source, license, and verification sample.

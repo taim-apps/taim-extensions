@@ -10,7 +10,7 @@
 
 Windows 使用官方原生 `kimi.exe` 或 Python 工具安装器生成的可执行入口。Unix Python 脚本入口需要其指定的解释器仍然存在；CLI 环境损坏时，请先修复或重新安装官方 CLI。
 
-需要 Taim 2.2.2 或更新版本。插件与官方 CLI 独立更新；官方程序、登录和模型配置由用户维护。启动器不调用 Shell，也不会使用 npx 自动下载程序。Unix 直接替换启动器进程，Windows 使用进程作业；停止代理时清理子进程树。
+插件与官方 CLI 独立更新；官方程序、登录和模型配置由用户维护。启动器不调用 Shell，也不会使用 npx 自动下载程序。Unix 直接替换启动器进程，Windows 使用进程作业；停止代理时清理子进程树。
 
 ```sh
 node scripts/build-acp-agent.mjs kimi-acp

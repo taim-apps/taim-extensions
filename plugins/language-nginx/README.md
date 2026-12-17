@@ -1,6 +1,6 @@
 # Nginx Language Support
 
-Tree-sitter syntax support for Nginx. Requires Taim `>2.2.0` with Nginx file recognition.
+Tree-sitter syntax support for Nginx. Requires Taim with Nginx file recognition.
 
 Recognized files: nginx.conf, nginx.conf.template, nginx.conf.default, *.nginx.conf, *.nginx.
 

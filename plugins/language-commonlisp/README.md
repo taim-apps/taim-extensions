@@ -1,6 +1,6 @@
 # Common Lisp Language Support
 
-Tree-sitter syntax support for Common Lisp. Requires Taim `>2.2.0`.
+Tree-sitter syntax support for Common Lisp.
 
 - `plugin.json`: plugin identity, version, and host compatibility.
 - `grammar.json`: pinned upstream source, license, and verification sample.

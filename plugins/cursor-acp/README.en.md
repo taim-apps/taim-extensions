@@ -8,7 +8,7 @@ The launcher discovers `cursor-agent` on PATH, then the official default locatio
 
 On Windows, specify the official `cursor-agent.cmd` or `cursor-agent.ps1` path. The launcher locates `node.exe` and `index.js` in a complete installed version and runs them directly, without executing wrapper text or composing shell commands. Each launch discovers the installed version again, including after CLI updates.
 
-Requires Taim 2.2.2 or later with Cursor interaction support. Standard authentication, model configuration, streaming, permission checks, cancellation and session restoration use the host ACP flow. `cursor/ask_question` supports multiple questions, single/multiple selection and explicit submission. `cursor/create_plan` presents the plan for explicit approval or rejection. Stopping a turn cancels its pending interactions. Question and plan content remains transient.
+Requires Taim with Cursor interaction support. Standard authentication, model configuration, streaming, permission checks, cancellation and session restoration use the host ACP flow. `cursor/ask_question` supports multiple questions, single/multiple selection and explicit submission. `cursor/create_plan` presents the plan for explicit approval or rejection. Stopping a turn cancels its pending interactions. Question and plan content remains transient.
 
 See the [official ACP specification](https://cursor.com/docs/cli/acp). Cursor and this plugin update independently; GPL-3.0-only covers this launcher's own code.
 

@@ -29,9 +29,9 @@ and verifies its SHA-256. Packages include the native executable, shared library
 and all upstream license notices. List only platforms tested with the final
 package. Generate release records with the marketplace's `scripts/release-plugin.mjs`.
 
-The new `filePreviews` host capability requires Taim `>2.2.0` in the release
-manifest. Local development copies for a source checkout still reporting 2.2.0
-may use a separate range; never weaken the published package's requirement.
+The release manifest declares the required `filePreviews` host capability.
+Local development copies may use a separate range; never weaken the published
+package's requirement.
 
 ## Six-platform CI
 

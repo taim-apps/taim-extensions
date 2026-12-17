@@ -172,7 +172,7 @@ jobs:
           for (const file of fs.readdirSync(directory)) {
             if (file.endsWith('.zip') && !file.startsWith(`${name}-`)) fs.unlinkSync(`${directory}/${file}`);
           }
-          fs.writeFileSync(`${directory}/release-notes.md`, `${manifest.name} ${manifest.version}\n\nRemote connection engine packages for macOS, Linux and Windows on x64 and ARM64. Requires Taim ${manifest.engines.oxideterm}.\n`);
+          fs.writeFileSync(`${directory}/release-notes.md`, `${manifest.name} ${manifest.version}\n\nRemote connection engine packages for macOS, Linux and Windows on x64 and ARM64. Requires Taim ${manifest.engines.taim}.\n`);
           NODE
       - name: Publish immutable plugin release
         env:

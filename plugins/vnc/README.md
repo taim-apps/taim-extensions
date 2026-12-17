@@ -2,7 +2,7 @@
 
 为 Taim 提供独立更新的远程桌面协议引擎。安装并启用后，从现有连接页面使用；画面、输入、凭据与 SSH 网关仍由应用管理。
 
-要求 Taim >2.2.1。每个版本提供 macOS、Linux、Windows 的 x64 和 ARM64 独立包。
+每个版本提供 macOS、Linux、Windows 的 x64 和 ARM64 独立包。
 
 从仓库根目录使用 Rust 1.97.0 运行 node scripts/build-remote-desktop.mjs vnc，然后运行 node scripts/verify-remote-desktop.mjs vnc。
 

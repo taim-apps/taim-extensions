@@ -12,7 +12,7 @@ On Windows, the launcher discovers the native `qwen.exe` or the npm `qwen.cmd` e
 
 Copilot and Qwen npm installations support global command directories and `node_modules/.bin` entries. Node.js must be on PATH or next to the command entry. An explicit JavaScript entry can also be passed through `--command` and is executed with local Node.js.
 
-Requires Taim 2.2.2 or later. Plugin and official CLI versions advance independently. Users manage the official program, authentication, and model configuration. The launcher never invokes a shell or downloads programs with npx. Unix replaces the launcher process; Windows uses a process job that retires descendants when the host stops the agent.
+Plugin and official CLI versions advance independently. Users manage the official program, authentication, and model configuration. The launcher never invokes a shell or downloads programs with npx. Unix replaces the launcher process; Windows uses a process job that retires descendants when the host stops the agent.
 
 ```sh
 node scripts/build-acp-agent.mjs qwen-code-acp

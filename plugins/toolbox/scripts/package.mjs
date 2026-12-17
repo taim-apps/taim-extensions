@@ -6,7 +6,7 @@ const root=path.resolve(import.meta.dirname,'..');
 execFileSync('cargo',['build','--release','--locked','--target','wasm32-wasip1'],{cwd:root,stdio:'inherit'});
 fs.copyFileSync(path.join(root,'target/wasm32-wasip1/release/plugin.wasm'),path.join(root,'plugin.wasm'));
 const manifest=JSON.parse(fs.readFileSync(path.join(root,'plugin.json')));
-if(process.argv.includes('--local')) {manifest.version+='-local.1';manifest.engines.oxideterm='>=2.2.0';}
+if(process.argv.includes('--local')) {manifest.version+='-local.1';manifest.engines.taim='>=0.0.1';}
 const files={'plugin.json':strToU8(JSON.stringify(manifest,null,2)+'\n'),'plugin.wasm':fs.readFileSync(path.join(root,'target/wasm32-wasip1/release/plugin.wasm'))};
 for(const name of ['LICENSE','README.md','README.en.md','locales.json']) files[name]=fs.readFileSync(path.join(root,name));
 const metadata=JSON.parse(execFileSync('cargo',['metadata','--locked','--format-version','1','--filter-platform','wasm32-wasip1'],{cwd:root,encoding:'utf8'}));

@@ -6,7 +6,7 @@
 
 默认从 PATH 启动 `opencode acp`（Windows 使用 `opencode.exe`）。指定其他安装位置时，在插件的参数列表中先填 `--command`，再填完整可执行文件路径；每个参数独立一行，其后参数原样传给 OpenCode。
 
-需要支持 ACP 插件的 Taim 2.2.2 或更新版本。六平台构建、打包和进程验证复用 ACP 插件流水线。Linux/macOS 直接替换启动器进程；Windows 使用随启动器退出关闭的进程作业，主程序停止插件时同步终止代理进程树。
+需要支持 ACP 插件的 Taim。六平台构建、打包和进程验证复用 ACP 插件流水线。Linux/macOS 直接替换启动器进程；Windows 使用随启动器退出关闭的进程作业，主程序停止插件时同步终止代理进程树。
 
 ```sh
 node scripts/build-acp-agent.mjs opencode-acp

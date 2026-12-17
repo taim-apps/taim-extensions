@@ -1,6 +1,6 @@
 # Objective-C Language Support
 
-Tree-sitter syntax support for Objective-C. Requires Taim `>2.2.0`.
+Tree-sitter syntax support for Objective-C.
 
 - `plugin.json`: plugin identity, version, and host compatibility.
 - `grammar.json`: pinned upstream source, license, and verification sample.

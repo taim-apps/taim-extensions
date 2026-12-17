@@ -12,7 +12,7 @@ Windows 可使用 WinGet 安装的 `copilot.exe`，或 npm 安装的 `copilot.cm
 
 Copilot 和 Qwen 的 npm 安装支持全局命令目录及 `node_modules/.bin` 目录。Node.js 必须在 PATH 中，或与命令入口位于同一目录。也可将完整 JavaScript 入口路径作为 `--command` 的值，由本机 Node.js 执行。
 
-需要 Taim 2.2.2 或更新版本。插件与官方 CLI 独立更新；官方程序、登录和模型配置由用户维护。启动器不调用 Shell，也不会使用 npx 自动下载程序。Unix 直接替换启动器进程，Windows 使用进程作业；停止代理时清理子进程树。
+插件与官方 CLI 独立更新；官方程序、登录和模型配置由用户维护。启动器不调用 Shell，也不会使用 npx 自动下载程序。Unix 直接替换启动器进程，Windows 使用进程作业；停止代理时清理子进程树。
 
 ```sh
 node scripts/build-acp-agent.mjs copilot-acp

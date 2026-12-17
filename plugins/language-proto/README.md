@@ -1,6 +1,6 @@
 # Protobuf Language Support
 
-Tree-sitter syntax support for Protobuf. Requires Taim `>2.2.0` with Protobuf file recognition.
+Tree-sitter syntax support for Protobuf. Requires Taim with Protobuf file recognition.
 
 Recognized files: *.proto.
 

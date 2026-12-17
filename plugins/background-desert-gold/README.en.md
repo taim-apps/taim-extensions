@@ -13,7 +13,7 @@ One original 4K looping background with layered sand, gold, and oxide-orange cur
 
 ## Install and use
 
-Requires Taim 2.2.3 or later. Open Settings → Appearance → Get More Backgrounds, install Desert Gold from the marketplace, then select it in the media library.
+Open Settings → Appearance → Get More Backgrounds, install Desert Gold from the marketplace, then select it in the media library.
 
 Installation leaves the current appearance unchanged. Media is imported into the current configuration's data directory, including portable storage. Uninstalling the plugin leaves imported media available; delete it separately in the library. Existing users of the two-background bundle do not need to install the same background again.
 

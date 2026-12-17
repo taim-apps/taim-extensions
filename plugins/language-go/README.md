@@ -1,6 +1,6 @@
 # Go Language Support
 
-Tree-sitter syntax support for Go. Requires Taim `>2.2.0`.
+Tree-sitter syntax support for Go.
 
 - `plugin.json`: plugin identity, version, and host compatibility.
 - `grammar.json`: pinned upstream source, license, and verification sample.

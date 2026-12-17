@@ -8,7 +8,7 @@
 
 Windows 可指定官方 `cursor-agent.cmd` 或 `cursor-agent.ps1` 的位置。启动器依据官方安装目录找到完整版本中的 `node.exe` 和 `index.js`，直接调用它们，不执行命令脚本，也不通过 Shell 拼接参数。更新 Cursor 后，下次启动会重新选择已安装的完整版本。
 
-需要包含 Cursor 交互支持的 Taim 2.2.2 或更新版本。标准登录、模型配置、回复、权限、取消与会话恢复使用现有 ACP 流程；`cursor/ask_question` 支持多题、单选与多选，明确提交后继续；`cursor/create_plan` 展示计划并要求明确批准或拒绝。停止任务会取消待处理请求，问题和计划内容只保留在当前运行状态中。
+需要包含 Cursor 交互支持的 Taim。标准登录、模型配置、回复、权限、取消与会话恢复使用现有 ACP 流程；`cursor/ask_question` 支持多题、单选与多选，明确提交后继续；`cursor/create_plan` 展示计划并要求明确批准或拒绝。停止任务会取消待处理请求，问题和计划内容只保留在当前运行状态中。
 
 协议依据 [官方 ACP 文档](https://cursor.com/docs/cli/acp)。插件与 Cursor 独立更新，GPL-3.0-only 仅适用于自己的启动代码。
 

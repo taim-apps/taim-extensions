@@ -1,6 +1,6 @@
 # Terraform / HCL Language Support
 
-Tree-sitter syntax support for Terraform / HCL. Requires Taim `>2.2.0` with Terraform / HCL file recognition.
+Tree-sitter syntax support for Terraform / HCL. Requires Taim with Terraform / HCL file recognition.
 
 Recognized files: *.tf, *.tfvars, *.hcl.
 
