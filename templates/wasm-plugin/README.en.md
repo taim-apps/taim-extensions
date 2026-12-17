@@ -1,10 +1,10 @@
-# OxideTerm WASM Plugin Starter
+# Taim WASM Plugin Starter
 
 [简体中文](README.md) | **English**
 
-This starter uses Rust to build a portable OxideTerm WASM plugin. It implements OxideTerm WASM Guest ABI v1, registers a host-rendered tab, and updates state after a button interaction.
+This starter uses Rust to build a portable Taim WASM plugin. It implements Taim WASM Guest ABI v1, registers a host-rendered tab, and updates state after a button interaction.
 
-The module runs in OxideTerm's managed WASI Preview 1 runtime. It does not start an unsandboxed local process like a Process plugin.
+The module runs in Taim's managed WASI Preview 1 runtime. It does not start an unsandboxed local process like a Process plugin.
 
 ## Start developing
 
@@ -38,7 +38,7 @@ scripts/package.ps1            Windows build and package script
 
 `src/lib.rs` implements the `_start`, allocation, command, event, and outbound-message exports required by the host. Edit `registration_message()` to design the interface and the command or event handlers to implement behavior.
 
-The ABI exchanges JSON values, but its pointer-and-length packing must remain unchanged. See the [OxideTerm plugin development guide](https://github.com/AnalyseDeCircuit/oxideterm/blob/main/docs/user-guide/en/plugin-development.md#protocol-interfaces) for the complete contract.
+The ABI exchanges JSON values, but its pointer-and-length packing must remain unchanged. See the [Taim plugin development guide](https://github.com/taim-apps/taim/blob/main/docs/user-guide/en/plugin-development.md#protocol-interfaces) for the complete contract.
 
 ## Build and debug locally
 
@@ -62,7 +62,7 @@ The packaging scripts:
 4. copy the generated `plugin.wasm`;
 5. create a ZIP and report its SHA-256 and exact byte size.
 
-Then run `oxideterm paths --json`, copy the directory containing `plugin.json` and `plugin.wasm` into `<config-dir>/plugins/<plugin-id>`, restart OxideTerm, and enable the plugin with its `ui.write` permission in Plugin Manager.
+Then run `oxideterm paths --json`, copy the directory containing `plugin.json` and `plugin.wasm` into `<config-dir>/plugins/<plugin-id>`, restart Taim, and enable the plugin with its `ui.write` permission in Plugin Manager.
 
 ## Release
 
@@ -75,4 +75,4 @@ git tag v0.1.0
 git push origin v0.1.0
 ```
 
-The workflow installs the WASM target, compiles the module, creates the package, and publishes a GitHub Release. Then follow the [publishing and update guide](https://github.com/AnalyseDeCircuit/oxideterm-plugins/blob/main/docs/PUBLISHING.en.md) to request a marketplace listing.
+The workflow installs the WASM target, compiles the module, creates the package, and publishes a GitHub Release. Then follow the [publishing and update guide](https://github.com/taim-apps/taim-extensions/blob/main/docs/PUBLISHING.en.md) to request a marketplace listing.

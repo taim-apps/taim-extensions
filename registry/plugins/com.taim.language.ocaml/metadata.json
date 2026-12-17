@@ -1,0 +1,22 @@
+{
+  "id": "com.taim.language.ocaml",
+  "listedAt": "2026-10-07T06:17:26.000Z",
+  "name": "OCaml Language Support",
+  "description": "Syntax highlighting for OCaml files.",
+  "author": "Taim",
+  "homepage": "https://github.com/taim-apps/taim-extensions/tree/main/plugins/language-ocaml",
+  "license": "Apache-2.0",
+  "tags": [
+    "language"
+  ],
+  "language": {
+    "id": "ocaml",
+    "displayName": "OCaml",
+    "grammarName": "ocaml",
+    "extensions": [
+      "ml"
+    ]
+  },
+  "updatedAt": "2026-10-07T06:17:11.738Z",
+  "order": 62
+}

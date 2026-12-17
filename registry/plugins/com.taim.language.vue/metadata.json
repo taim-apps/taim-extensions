@@ -1,0 +1,22 @@
+{
+  "id": "com.taim.language.vue",
+  "listedAt": "2026-10-07T05:44:07.000Z",
+  "name": "Vue Language Support",
+  "description": "Vue template highlighting with bundled JavaScript, TypeScript and CSS support.",
+  "author": "Taim",
+  "homepage": "https://github.com/taim-apps/taim-extensions/tree/main/plugins/language-vue",
+  "license": "Apache-2.0",
+  "tags": [
+    "language"
+  ],
+  "language": {
+    "id": "vue",
+    "displayName": "Vue",
+    "grammarName": "vue",
+    "extensions": [
+      "vue"
+    ]
+  },
+  "updatedAt": "2026-10-07T05:43:54.278Z",
+  "order": 53
+}

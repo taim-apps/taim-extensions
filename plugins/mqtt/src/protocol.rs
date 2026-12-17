@@ -2,7 +2,7 @@ use serde_json::{Value, json};
 use tokio::io::{AsyncWrite, AsyncWriteExt};
 use zeroize::{Zeroize, Zeroizing};
 
-pub const PLUGIN_ID: &str = "com.oxideterm.mqtt";
+pub const PLUGIN_ID: &str = "com.taim.mqtt";
 
 pub fn erase(value: &mut Value) {
     match value {

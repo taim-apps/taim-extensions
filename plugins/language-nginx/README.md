@@ -1,12 +1,12 @@
 # Nginx Language Support
 
-Tree-sitter syntax support for Nginx. Requires OxideTerm `>2.2.0` with Nginx file recognition.
+Tree-sitter syntax support for Nginx. Requires Taim `>2.2.0` with Nginx file recognition.
 
 Recognized files: nginx.conf, nginx.conf.template, nginx.conf.default, *.nginx.conf, *.nginx.
 
 - `plugin.json`: plugin identity, version, and host compatibility.
 - `grammar.json`: pinned upstream source, license, and verification sample.
-- Build: `node scripts/build-language-plugins.mjs nginx --host-repo ../OxideTerm` from the repository root.
+- Build: `node scripts/build-language-plugins.mjs nginx --host-repo ../Taim` from the repository root.
 - Release tag: `language-nginx-v<plugin version>`.
 
 Build and release instructions: [English](../../docs/language-plugins.en.md) · [简体中文](../../docs/language-plugins.md).

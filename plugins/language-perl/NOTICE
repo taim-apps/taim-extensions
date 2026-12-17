@@ -1,7 +1,7 @@
 Perl Language Support
 Copyright 2026 AnalyseDeCircuit
 
-OxideTerm plugin files and original highlight queries are licensed under Apache-2.0.
+Taim plugin files and original highlight queries are licensed under Apache-2.0.
 
 The parser and upstream queries are derived from ts-parser-perl 1.0.2.
 Source: https://github.com/tree-sitter-perl/tree-sitter-perl

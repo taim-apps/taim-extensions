@@ -1,10 +1,10 @@
 {
-  "id": "com.oxideterm.language.xml",
+  "id": "com.taim.language.xml",
   "name": "XML Language Support",
   "version": "0.1.0",
   "description": "Syntax highlighting for XML files.",
-  "author": "OxideTerm",
-  "repository": "https://github.com/AnalyseDeCircuit/oxideterm-plugins/tree/main/plugins/language-xml",
+  "author": "Taim",
+  "repository": "https://github.com/taim-apps/taim-extensions/tree/main/plugins/language-xml",
   "runtime": {
     "kind": "language",
     "entry": "parser.wasm"

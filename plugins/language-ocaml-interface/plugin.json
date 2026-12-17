@@ -1,10 +1,10 @@
 {
-  "id": "com.oxideterm.language.ocaml-interface",
+  "id": "com.taim.language.ocaml-interface",
   "name": "OCaml Interface Language Support",
   "version": "0.1.0",
   "description": "Syntax highlighting for OCaml Interface files.",
-  "author": "OxideTerm",
-  "repository": "https://github.com/AnalyseDeCircuit/oxideterm-plugins/tree/main/plugins/language-ocaml-interface",
+  "author": "Taim",
+  "repository": "https://github.com/taim-apps/taim-extensions/tree/main/plugins/language-ocaml-interface",
   "runtime": {
     "kind": "language",
     "entry": "parser.wasm"

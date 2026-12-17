@@ -1,6 +1,6 @@
 {
-  "id": "com.oxideterm.ide.agent",
-  "name": "OxideTerm Remote Agent",
+  "id": "com.taim.ide.agent",
+  "name": "Taim Remote Agent",
   "version": "1.0.0",
   "description": "On-demand Linux remote agent binaries (x86_64 and aarch64 musl) uploaded to SSH hosts for fast remote IDE file operations.",
   "author": "AnalyseDeCircuit",

@@ -159,7 +159,7 @@ test("workspace overview routes real items, persists pins and preserves partial 
   apiCatalog = [{ namespace: "app", method: "getWorkspaceSummary" }];
   const blocked = await request({ type: "activate" }, "error");
   assert.equal(blocked.error.code, "host_upgrade_required");
-  assert.equal(blocked.error.message, "请升级到支持工作概览的 OxideTerm 版本。");
+  assert.equal(blocked.error.message, "请升级到支持工作概览的 Taim 版本。");
   assert.deepEqual(calls.map(call => call.namespace + "." + call.method), ["app.getLocale", "app.getApiCatalog"]);
   assert.deepEqual([...surfaces.keys()], []);
   const files = fs.readdirSync(path.join(root, "locales"));

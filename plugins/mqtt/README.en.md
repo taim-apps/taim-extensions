@@ -2,7 +2,7 @@
 
 [简体中文](README.md)
 
-Subscribe, inspect and publish MQTT messages alongside serial or SSH terminals in OxideTerm.
+Subscribe, inspect and publish MQTT messages alongside serial or SSH terminals in Taim.
 
 ## Use
 
@@ -24,7 +24,7 @@ Messages stay in session memory, never in logs or cloud sync. Subscriptions, his
 
 MQTT 5, WebSocket, mutual TLS, automatic publishing and broker administration are outside this first version.
 
-**Requires an OxideTerm version newer than 2.2.4 with plugin connections and live updates.** Released 2.2.4 is incompatible. A development host still reporting 2.2.4 will also be blocked; keep the published compatibility range intact.
+**Requires an Taim version newer than 2.2.4 with plugin connections and live updates.** Released 2.2.4 is incompatible. A development host still reporting 2.2.4 will also be blocked; keep the published compatibility range intact.
 
 ## Build and verify
 
@@ -34,7 +34,7 @@ Use Rust and Node.js 22+. Tests use a local Aedes broker and OpenSSL, not a publ
 npm ci --ignore-scripts
 npm run check
 npm test
-node scripts/check-host.mjs /path/to/OxideTerm
+node scripts/check-host.mjs /path/to/Taim
 npm run package
 node scripts/verify-package.mjs
 ```

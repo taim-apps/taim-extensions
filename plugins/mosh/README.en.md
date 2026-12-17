@@ -1,10 +1,10 @@
 # Mosh
 
-Mosh remote connections using OxideTerm's native terminal, saved profiles and local input prediction. The remote host needs `mosh-server` and reachable UDP.
+Mosh remote connections using Taim's native terminal, saved profiles and local input prediction. The remote host needs `mosh-server` and reachable UDP.
 
 The plugin owns UDP, encryption, state synchronization and network recovery. The host retains SSH authentication, server bootstrap, recording and UI. No additional tab or sidebar entry is registered.
 
-Requires OxideTerm 2.2.2 or later. The runtime is `terminal-transport`, using private binary pipe protocol version 1. Keys travel through the pipe, never command-line arguments or environment variables. Updating, disabling or removing the plugin stops its active Mosh sessions.
+Requires Taim 2.2.2 or later. The runtime is `terminal-transport`, using private binary pipe protocol version 1. Keys travel through the pipe, never command-line arguments or environment variables. Updating, disabling or removing the plugin stops its active Mosh sessions.
 
 From the marketplace root:
 

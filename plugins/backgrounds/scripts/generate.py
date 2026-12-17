@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-# Copyright (C) 2026 OxideTerm contributors
+# Copyright (C) 2026 Taim contributors
 # SPDX-License-Identifier: GPL-3.0-only
-"""Generate OxideTerm's original looping artwork with NumPy, Pillow and FFmpeg.
+"""Generate Taim's original looping artwork with NumPy, Pillow and FFmpeg.
 
 Run with --preview-only to inspect the composition before encoding both videos.
 No external images, models or source footage are used.

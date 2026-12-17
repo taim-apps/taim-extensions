@@ -1,0 +1,22 @@
+{
+  "id": "com.taim.language.nix",
+  "listedAt": "2026-10-07T05:44:07.000Z",
+  "name": "Nix Language Support",
+  "description": "Syntax highlighting for Nix files.",
+  "author": "Taim",
+  "homepage": "https://github.com/taim-apps/taim-extensions/tree/main/plugins/language-nix",
+  "license": "Apache-2.0",
+  "tags": [
+    "language"
+  ],
+  "language": {
+    "id": "nix",
+    "displayName": "Nix",
+    "grammarName": "nix",
+    "extensions": [
+      "nix"
+    ]
+  },
+  "updatedAt": "2026-10-07T05:43:36.400Z",
+  "order": 50
+}

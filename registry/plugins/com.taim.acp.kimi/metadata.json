@@ -1,0 +1,15 @@
+{
+  "id": "com.taim.acp.kimi",
+  "listedAt": "2026-10-06T12:34:36.000Z",
+  "name": "Kimi CLI",
+  "description": "Launch the installed Kimi CLI through ACP, reusing its existing login.",
+  "author": "Taim",
+  "license": "GPL-3.0-only",
+  "licenseUrl": "https://github.com/taim-apps/taim-extensions/blob/main/plugins/kimi-acp/LICENSE",
+  "homepage": "https://github.com/taim-apps/taim-extensions/tree/main/plugins/kimi-acp",
+  "tags": [
+    "acp"
+  ],
+  "updatedAt": "2026-10-06T12:34:08.700Z",
+  "order": 41
+}

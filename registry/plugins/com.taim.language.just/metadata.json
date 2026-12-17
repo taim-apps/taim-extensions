@@ -1,0 +1,26 @@
+{
+  "id": "com.taim.language.just",
+  "listedAt": "2026-10-07T06:17:26.000Z",
+  "name": "Justfile Language Support",
+  "description": "Syntax highlighting for Justfile files.",
+  "author": "Taim",
+  "homepage": "https://github.com/taim-apps/taim-extensions/tree/main/plugins/language-just",
+  "license": "Apache-2.0",
+  "tags": [
+    "language"
+  ],
+  "language": {
+    "id": "just",
+    "displayName": "Justfile",
+    "grammarName": "just",
+    "extensions": [
+      "just"
+    ],
+    "fileNames": [
+      "justfile",
+      ".justfile"
+    ]
+  },
+  "updatedAt": "2026-10-07T06:16:55.860Z",
+  "order": 57
+}

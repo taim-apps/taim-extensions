@@ -48,15 +48,18 @@ export function languageDefinition(contribution) {
 }
 
 export function validateRegistry(registry) {
-  if (registry.version !== 1 || !Array.isArray(registry.plugins)) {
-    throw new Error("Catalog release records must contain version 1 and a plugins array");
+  if (!Array.isArray(registry.plugins)) {
+    throw new Error("Catalog release records must contain a plugins array");
   }
 
   const pluginIds = new Set();
   for (const plugin of registry.plugins) {
     requireText(plugin.id, "plugin.id");
     requireText(plugin.name, `${plugin.id}.name`);
-    requireVersion(plugin.version, `${plugin.id}.version`);
+    // 未重新发布的条目只有展示信息，版本与包在首次发布时补齐。
+    if (plugin.version !== undefined) {
+      requireVersion(plugin.version, `${plugin.id}.version`);
+    }
     if (plugin.minTaimVersion !== undefined) {
       requireVersion(plugin.minTaimVersion, `${plugin.id}.minTaimVersion`);
     }
@@ -89,10 +92,11 @@ export function validateRegistry(registry) {
     pluginIds.add(plugin.id);
 
     if (plugin.engines !== undefined) requireEngines(plugin.engines, plugin.id);
-    validatePackages(plugin.id, plugin.packages);
+    // 未重新发布的条目还没有包，首次发布时由 record 写入。
+    if (plugin.packages?.length) validatePackages(plugin.id, plugin.packages);
     if (plugin.releases !== undefined) {
-      if (!Array.isArray(plugin.releases) || plugin.releases.length === 0) {
-        throw new Error(`${plugin.id}: releases must be a non-empty array`);
+      if (!Array.isArray(plugin.releases)) {
+        throw new Error(`${plugin.id}: releases must be an array`);
       }
       const versions = new Set();
       for (const release of plugin.releases) {
@@ -110,10 +114,13 @@ export function validateRegistry(registry) {
           }
         }
       }
-      if (!plugin.releases.some(release => release.version === plugin.version
-        && isDeepStrictEqual(sortedPackages(release.packages), sortedPackages(plugin.packages)))) {
-        throw new Error(`${plugin.id}: history must retain the legacy package record`);
+      if (plugin.releases.some(release => release.version === plugin.version
+        && isDeepStrictEqual(sortedPackages(release.packages), sortedPackages(plugin.packages ?? [])))) {
+        continue;
       }
+      // 没有已发布基线的条目在首次发布前允许只有展示信息。
+      if (!plugin.version) continue;
+      throw new Error(`${plugin.id}: history must retain the legacy package record`);
     }
   }
 }
@@ -236,20 +243,20 @@ export function validateHistory(previous, current) {
 
 function publishedCatalogAt(base, withdrawn) {
   const options = { cwd: repositoryRoot, encoding: "utf8", maxBuffer: 16*1024*1024 };
-  const index = JSON.parse(execFileSync('git', ['show', `${base}:registry/v2/index.json`], options));
-  if (index.version !== 2 || !Array.isArray(index.plugins)) throw new Error('Invalid published v2 catalog');
+  const index = JSON.parse(execFileSync('git', ['show', `${base}:registry/index.json`], options));
+  if (!Array.isArray(index.plugins)) throw new Error('Invalid published catalog');
   const plugins = index.plugins.filter(summary => !withdrawn.has(summary.id)).map(summary => {
     const hash = summary.history?.checksum?.slice('sha256:'.length);
     if (!/^[a-z0-9][a-z0-9.-]*$/.test(summary.id) || !/^[0-9a-f]{64}$/.test(hash ?? '')) throw new Error('Invalid published history reference');
     // Old history artifacts remain served for cached roots, so their verified
     // bytes also provide the immutable baseline without rebuilding old sources.
-    const bytes = fs.readFileSync(path.join(repositoryRoot, 'registry/v2/plugins', summary.id, `${hash}.json`));
+    const bytes = fs.readFileSync(path.join(repositoryRoot, 'registry/history', summary.id, `${hash}.json`));
     if (bytes.length !== summary.history.size || createHash('sha256').update(bytes).digest('hex') !== hash) throw new Error('Published history artifact changed');
     const plugin = JSON.parse(bytes);
     if (plugin.id !== summary.id) throw new Error('Published history identity differs');
     return plugin;
   });
-  return {version:1,plugins};
+  return {plugins};
 }
 
 if (process.argv[1] && fs.existsSync(process.argv[1]) && fileURLToPath(import.meta.url) === fs.realpathSync(process.argv[1])) {
@@ -259,9 +266,9 @@ if (process.argv[1] && fs.existsSync(process.argv[1]) && fileURLToPath(import.me
   if (base && !/^0+$/.test(base)) {
     const withdrawn = withdrawnPluginIds();
     if (!/^[0-9a-f]{40}$/.test(base)) throw new Error("REGISTRY_BASE_REF must be a full commit SHA");
-    const removedHistories = execFileSync('git', ['diff', '--name-only', '--diff-filter=D', base, '--', 'registry/v2/plugins'], {cwd:repositoryRoot,encoding:'utf8'}).trim();
-    if (removedHistories.split('\n').some(file => file && !withdrawn.has(file.split('/')[3]))) {
-      throw new Error('Published v2 history artifacts cannot be deleted');
+    const removedHistories = execFileSync('git', ['diff', '--name-only', '--diff-filter=D', base, '--', 'registry/history'], {cwd:repositoryRoot,encoding:'utf8'}).trim();
+    if (removedHistories.split('\n').some(file => file && !withdrawn.has(file.split('/')[2]))) {
+      throw new Error('Published history artifacts cannot be deleted');
     }
     validateHistory(publishedCatalogAt(base, withdrawn), registry);
   }

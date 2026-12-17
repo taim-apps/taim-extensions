@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       source_ref:
-        description: 'OxideTerm git ref to build remote agent binaries from'
+        description: 'Taim git ref to build remote agent binaries from'
         required: false
         default: main
         type: string
@@ -20,10 +20,10 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-      - name: Checkout OxideTerm agent sources
+      - name: Checkout Taim agent sources
         uses: actions/checkout@v4
         with:
-          repository: AnalyseDeCircuit/oxideterm
+          repository: taim-apps/taim
           ref: ${{ inputs.source_ref || 'main' }}
           path: upstream-oxideterm
       - uses: actions/setup-node@v4

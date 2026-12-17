@@ -1,12 +1,12 @@
 {
-  "id": "com.oxideterm.backgrounds",
-  "name": "OxideTerm Backgrounds",
+  "id": "com.taim.backgrounds",
+  "name": "Taim Backgrounds",
   "version": "1.0.0",
   "description": "Two original 4K looping backgrounds for light and dark appearances. Install, then choose them in the appearance media library.",
-  "author": "OxideTerm Contributors",
+  "author": "Taim Contributors",
   "license": "CC-BY-4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/legalcode",
-  "repository": "https://github.com/AnalyseDeCircuit/oxideterm-plugins",
+  "repository": "https://github.com/taim-apps/taim-extensions",
   "tags": [
     "backgrounds"
   ],

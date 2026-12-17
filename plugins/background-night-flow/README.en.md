@@ -13,7 +13,7 @@ One original 4K looping background with deep blue and violet surfaces for dark a
 
 ## Install and use
 
-Requires OxideTerm 2.2.3 or later. Open Settings → Appearance → Get More Backgrounds, install Night Flow from the marketplace, then select it in the media library.
+Requires Taim 2.2.3 or later. Open Settings → Appearance → Get More Backgrounds, install Night Flow from the marketplace, then select it in the media library.
 
 Installation leaves the current appearance unchanged. Media is imported into the current configuration's data directory, including portable storage. Uninstalling the plugin leaves imported media available; delete it separately in the library. Existing users of the two-background bundle do not need to install the same background again.
 
@@ -21,4 +21,4 @@ Installation leaves the current appearance unchanged. Media is imported into the
 
 Run `npm run check` in this directory to inspect the actual video. Use `npm run package:unix` or `npm run package:windows` to create a portable ZIP containing this background only. Each background has its own plugin identity and version; the release tag is `background-night-flow-v1.0.0`.
 
-Original artwork by OxideTerm Contributors, licensed under CC BY 4.0. See [LICENSE](LICENSE).
+Original artwork by Taim Contributors, licensed under CC BY 4.0. See [LICENSE](LICENSE).

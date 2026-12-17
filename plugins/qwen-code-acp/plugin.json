@@ -1,11 +1,11 @@
 {
-  "id": "com.oxideterm.acp.qwen-code",
+  "id": "com.taim.acp.qwen-code",
   "name": "Qwen Code",
   "version": "0.1.2",
   "description": "Launch the installed official Qwen Code CLI through ACP, using its configured model provider.",
-  "author": "OxideTerm",
+  "author": "Taim",
   "license": "GPL-3.0-only",
-  "repository": "https://github.com/AnalyseDeCircuit/oxideterm-plugins/tree/main/plugins/qwen-code-acp",
+  "repository": "https://github.com/taim-apps/taim-extensions/tree/main/plugins/qwen-code-acp",
   "tags": [
     "acp"
   ],

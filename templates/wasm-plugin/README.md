@@ -1,10 +1,10 @@
-# OxideTerm WASM 插件模板
+# Taim WASM 插件模板
 
 **简体中文** | [English](README.en.md)
 
-这个模板使用 Rust 构建可移植的 OxideTerm WASM 插件。它实现 OxideTerm WASM Guest ABI v1，注册一个宿主渲染的标签页，并在点击按钮后更新状态。
+这个模板使用 Rust 构建可移植的 Taim WASM 插件。它实现 Taim WASM Guest ABI v1，注册一个宿主渲染的标签页，并在点击按钮后更新状态。
 
-WASM 模块运行在 OxideTerm 管理的 WASI Preview 1 运行时中，不会像 Process 插件一样启动不受沙箱约束的本地进程。
+WASM 模块运行在 Taim 管理的 WASI Preview 1 运行时中，不会像 Process 插件一样启动不受沙箱约束的本地进程。
 
 ## 开始开发
 
@@ -38,7 +38,7 @@ scripts/package.ps1         Windows 构建与打包
 
 `src/lib.rs` 已实现宿主要求的 `_start`、内存分配、命令、事件和出站消息导出。修改 `registration_message()` 设计界面，修改命令和事件处理函数实现行为。
 
-标准 ABI 使用 JSON 值，但不要自行改变指针与长度的打包方式。完整契约见 [OxideTerm 插件开发文档](https://github.com/AnalyseDeCircuit/oxideterm/blob/main/docs/user-guide/zh-Hans/plugin-development.md#协议接口)。
+标准 ABI 使用 JSON 值，但不要自行改变指针与长度的打包方式。完整契约见 [Taim 插件开发文档](https://github.com/taim-apps/taim/blob/main/docs/user-guide/zh-Hans/plugin-development.md#协议接口)。
 
 ## 本地构建与调试
 
@@ -62,7 +62,7 @@ npm run package:windows
 4. 复制生成的 `plugin.wasm`；
 5. 创建 ZIP 并输出 SHA-256 与准确字节数。
 
-然后运行 `oxideterm paths --json`，把包含 `plugin.json` 和 `plugin.wasm` 的目录复制到 `<config-dir>/plugins/<plugin-id>`，重启 OxideTerm，在插件管理器中启用并批准 `ui.write`。
+然后运行 `oxideterm paths --json`，把包含 `plugin.json` 和 `plugin.wasm` 的目录复制到 `<config-dir>/plugins/<plugin-id>`，重启 Taim，在插件管理器中启用并批准 `ui.write`。
 
 ## 发布
 
@@ -75,4 +75,4 @@ git tag v0.1.0
 git push origin v0.1.0
 ```
 
-工作流会安装 WASM target、编译模块、创建安装包并发布 GitHub Release。随后按照 [插件发布与更新指南](https://github.com/AnalyseDeCircuit/oxideterm-plugins/blob/main/docs/PUBLISHING.md) 申请市场收录。
+工作流会安装 WASM target、编译模块、创建安装包并发布 GitHub Release。随后按照 [插件发布与更新指南](https://github.com/taim-apps/taim-extensions/blob/main/docs/PUBLISHING.md) 申请市场收录。

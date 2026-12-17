@@ -1,10 +1,10 @@
 {
-  "id": "com.oxideterm.language.hcl",
+  "id": "com.taim.language.hcl",
   "name": "Terraform / HCL Language Support",
   "version": "0.1.0",
   "description": "Syntax highlighting and folding for Terraform / HCL.",
-  "author": "OxideTerm",
-  "repository": "https://github.com/AnalyseDeCircuit/oxideterm-plugins/tree/main/plugins/language-hcl",
+  "author": "Taim",
+  "repository": "https://github.com/taim-apps/taim-extensions/tree/main/plugins/language-hcl",
   "runtime": {
     "kind": "language",
     "entry": "parser.wasm"

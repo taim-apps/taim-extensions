@@ -8,7 +8,7 @@ on:
         required: true
         default: elixir
       host_ref:
-        description: OxideTerm ref with the language loader and package verifier
+        description: Taim ref with the language loader and package verifier
         required: true
         default: main
       publish:
@@ -30,7 +30,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
         with:
-          repository: AnalyseDeCircuit/oxideterm
+          repository: taim-apps/taim
           ref: ${{ inputs.host_ref }}
           path: host
       - uses: actions/setup-node@v4

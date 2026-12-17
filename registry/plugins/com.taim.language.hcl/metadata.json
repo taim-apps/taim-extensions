@@ -1,0 +1,15 @@
+{
+  "id": "com.taim.language.hcl",
+  "listedAt": "2026-10-05T04:31:45.000Z",
+  "name": "Terraform / HCL Language Support",
+  "description": "Syntax highlighting and folding for Terraform / HCL.",
+  "author": "Taim",
+  "license": "Apache-2.0",
+  "licenseUrl": "https://github.com/taim-apps/taim-extensions/blob/main/plugins/language-hcl/LICENSE",
+  "homepage": "https://github.com/taim-apps/taim-extensions/tree/main/plugins/language-hcl",
+  "tags": [
+    "language"
+  ],
+  "updatedAt": "2026-10-05T04:29:31.992Z",
+  "order": 29
+}

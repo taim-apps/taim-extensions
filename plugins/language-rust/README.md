@@ -1,10 +1,10 @@
 # Rust Language Support
 
-Tree-sitter syntax support for Rust. Requires OxideTerm `>2.2.0`.
+Tree-sitter syntax support for Rust. Requires Taim `>2.2.0`.
 
 - `plugin.json`: plugin identity, version, and host compatibility.
 - `grammar.json`: pinned upstream source, license, and verification sample.
-- Build: `node scripts/build-language-plugins.mjs rust --host-repo ../OxideTerm` from the repository root.
+- Build: `node scripts/build-language-plugins.mjs rust --host-repo ../Taim` from the repository root.
 - Release tag: `language-rust-v<plugin version>`.
 
 Build and release instructions: [English](../../docs/language-plugins.en.md) · [简体中文](../../docs/language-plugins.md).

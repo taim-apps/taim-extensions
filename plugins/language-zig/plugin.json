@@ -1,10 +1,10 @@
 {
-  "id": "com.oxideterm.language.zig",
+  "id": "com.taim.language.zig",
   "name": "Zig Language Support",
   "version": "0.1.0",
   "description": "Syntax highlighting and folding for Zig.",
-  "author": "OxideTerm",
-  "repository": "https://github.com/AnalyseDeCircuit/oxideterm-plugins/tree/main/plugins/language-zig",
+  "author": "Taim",
+  "repository": "https://github.com/taim-apps/taim-extensions/tree/main/plugins/language-zig",
   "runtime": {
     "kind": "language",
     "entry": "parser.wasm"

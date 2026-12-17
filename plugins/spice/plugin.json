@@ -1,11 +1,11 @@
 {
-  "id": "com.oxideterm.remote-desktop.spice",
+  "id": "com.taim.remote-desktop.spice",
   "name": "SPICE",
   "version": "0.1.7",
   "description": "SPICE virtual machine consoles using OxideSpice with TLS, WebDAV folder sharing, virtual USB CD-ROM, clipboard, audio and file upload.",
-  "author": "OxideTerm",
+  "author": "Taim",
   "license": "GPL-3.0-only",
-  "repository": "https://github.com/AnalyseDeCircuit/oxideterm-plugins/tree/main/plugins/spice",
+  "repository": "https://github.com/taim-apps/taim-extensions/tree/main/plugins/spice",
   "tags": [
     "remote-connections"
   ],

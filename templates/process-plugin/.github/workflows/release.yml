@@ -24,11 +24,11 @@ jobs:
           node-version: "22"
       - uses: actions/checkout@v4
         with:
-          repository: AnalyseDeCircuit/oxideterm-plugins
-          path: .oxideterm-catalog
-      - run: npm --prefix .oxideterm-catalog ci --ignore-scripts
+          repository: taim-apps/taim-extensions
+          path: .taim-catalog
+      - run: npm --prefix .taim-catalog ci --ignore-scripts
       - name: Prepare host compatibility
-        run: node .oxideterm-catalog/scripts/release-plugin.mjs prepare .
+        run: node .taim-catalog/scripts/release-plugin.mjs prepare .
       - name: Validate manifest and release tag
         run: node scripts/check.mjs --release-tag "${{ github.ref_name }}"
       - name: Package Unix plugin
@@ -53,10 +53,10 @@ jobs:
           node-version: "22"
       - uses: actions/checkout@v4
         with:
-          repository: AnalyseDeCircuit/oxideterm-plugins
-          path: .oxideterm-catalog
-      - run: npm --prefix .oxideterm-catalog ci --ignore-scripts
-      - run: node .oxideterm-catalog/scripts/release-plugin.mjs prepare .
+          repository: taim-apps/taim-extensions
+          path: .taim-catalog
+      - run: npm --prefix .taim-catalog ci --ignore-scripts
+      - run: node .taim-catalog/scripts/release-plugin.mjs prepare .
       - uses: actions/download-artifact@v4
         with:
           pattern: plugin-*
@@ -67,7 +67,7 @@ jobs:
           GH_REPO: ${{ github.repository }}
         run: |
           identity=$(node -p 'const m = require("./plugin.json"); m.id + "-" + m.version')
-          node .oxideterm-catalog/scripts/release-plugin.mjs entry . \
+          node .taim-catalog/scripts/release-plugin.mjs entry . \
             --release-url "https://github.com/$GH_REPO/releases/download/$GITHUB_REF_NAME" \
             --package "x86_64-unknown-linux-gnu=dist/$identity-unix.zip" \
             --package "x86_64-pc-windows-msvc=dist/$identity-windows.zip" \
@@ -76,4 +76,4 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
-        run: gh release create "$GITHUB_REF_NAME" dist/*.zip dist/catalog-entry.json --generate-notes --notes-file .oxideterm-catalog/docs/catalog-upgrade-notice.md --verify-tag
+        run: gh release create "$GITHUB_REF_NAME" dist/*.zip dist/catalog-entry.json --generate-notes --notes-file .taim-catalog/docs/catalog-upgrade-notice.md --verify-tag

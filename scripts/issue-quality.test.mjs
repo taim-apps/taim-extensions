@@ -8,14 +8,14 @@ const bugBody = `### Plugin name or ID / 插件名称或 ID
 VNC
 ### Plugin version / 插件版本
 0.1.0
-### OxideTerm version / 应用版本
+### Taim version / 应用版本
 2.2.2
 ### OS version and architecture / 系统版本与架构
 Windows 11 x64
 ### Related environment and configuration / 相关环境与配置
 TigerVNC 1.14, password authentication, direct connection to port 5900.
 ### Steps to reproduce / 复现步骤
-1. Open OxideTerm and install VNC.
+1. Open Taim and install VNC.
 2. Create a VNC connection with password authentication.
 3. Connect to the server.
 ### Expected and actual behavior / 预期与实际结果
@@ -53,7 +53,7 @@ https://github.com/example/preview
 MIT
 ### Submitted version / 提交版本
 1.0.0
-### Supported OxideTerm range / 宿主兼容范围
+### Supported Taim range / 宿主兼容范围
 >=2.2.2
 ### Packages, targets, sizes, and SHA-256 / 安装包、目标、大小和 SHA-256
 Package data is unchanged.
@@ -216,5 +216,5 @@ test("workflow covers edits and label changes without running contributor code",
   assert.equal(workflow.concurrency["cancel-in-progress"], false);
   const config = parse(fs.readFileSync(new URL("../.github/ISSUE_TEMPLATE/config.yml", import.meta.url), "utf8"));
   assert.equal(config.blank_issues_enabled, false);
-  assert.equal(config.contact_links[0].url, "https://github.com/AnalyseDeCircuit/oxideterm/issues/new/choose");
+  assert.equal(config.contact_links[0].url, "https://github.com/taim-apps/taim/issues/new/choose");
 });

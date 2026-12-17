@@ -12,7 +12,7 @@ const packages = fs.readdirSync(path.join(root, 'dist')).filter(file => file.sta
 assert.equal(packages.length, 1, 'Verify one native target package per runner');
 const files = unzipSync(fs.readFileSync(path.join(root, 'dist', packages[0])));
 const archived = JSON.parse(Buffer.from(files['plugin.json']).toString());
-assert.equal(archived.id, 'com.oxideterm.terminal.et');
+assert.equal(archived.id, 'com.taim.terminal.et');
 assert.equal(archived.runtime.kind, 'helper');
 assert.deepEqual(archived.tags, ['remote-connections']);
 assert.equal(archived.engines.taim, '>=0.0.1');

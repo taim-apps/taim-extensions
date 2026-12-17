@@ -21,7 +21,7 @@ export async function readHostVersion(repository) {
     ], { cwd: path.resolve(repository), encoding: "utf8", maxBuffer: 16 * 1024 * 1024 }));
     version = metadata.packages.find(pkg => pkg.name === "oxideterm-gpui-app")?.version;
   } else {
-    const response = await fetch("https://api.github.com/repos/AnalyseDeCircuit/oxideterm/releases/latest", {
+    const response = await fetch("https://api.github.com/repos/taim-apps/taim/releases/latest", {
       signal: AbortSignal.timeout(15000),
       headers: { Accept: "application/vnd.github+json" },
     });

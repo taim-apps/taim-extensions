@@ -6,7 +6,7 @@ Install and authenticate OpenCode using its [official documentation](https://ope
 
 The default executable is `opencode` (`opencode.exe` on Windows), launched with `acp`. To select another installation, begin the argument list with `--command` followed by its full executable path. Remaining arguments retain their original boundaries and are passed to OpenCode.
 
-Requires OxideTerm 2.2.2 or later with ACP plugin support. On Unix the launcher replaces itself with the agent. On Windows an exit-owned process job terminates the agent tree when the host stops the launcher.
+Requires Taim 2.2.2 or later with ACP plugin support. On Unix the launcher replaces itself with the agent. On Windows an exit-owned process job terminates the agent tree when the host stops the launcher.
 
 ```sh
 node scripts/build-acp-agent.mjs opencode-acp

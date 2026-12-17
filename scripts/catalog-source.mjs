@@ -88,7 +88,8 @@ export function loadCatalogSources(directory = sourceDirectory) {
     const { order, ...display } = metadata;
     const publicationDates = new Map();
     if (!Number.isSafeInteger(order) || order < 0) throw new Error('Invalid catalog order');
-    const releases = fs.readdirSync(path.join(root, 'releases')).filter(file => file.endsWith('.json')).map(file => {
+    const releaseDirectory = path.join(root, 'releases');
+    const releases = !fs.existsSync(releaseDirectory) ? [] : fs.readdirSync(releaseDirectory).filter(file => file.endsWith('.json')).map(file => {
       const record = read(path.join(root, 'releases', file));
       if (file !== `${record.release.version}.json`) throw new Error('Release filename and version differ');
       const release = structuredClone(record.release);
@@ -110,10 +111,11 @@ export function loadCatalogSources(directory = sourceDirectory) {
       display.latestReleaseAt = publicationDates.get(releases.at(-1).version);
     }
     const baseline = releases.find(release => release.version === display.version);
-    if (!baseline) throw new Error('Catalog entry version has no matching release');
+    // 尚未重新发布的条目只有展示信息，等首次发布写入 releases 后再绑定包与历史。
+    if (!baseline) return { order, plugin: { ...display, packages: [], releases } };
     return { order, plugin: { ...display, packages: baseline.packages, releases } };
   }).sort((a,b)=>a.order-b.order || a.plugin.id.localeCompare(b.plugin.id)).map(record=>record.plugin);
-  const catalog = { version: 1, plugins };
+  const catalog = { plugins };
   validateRegistry(catalog);
   return catalog;
 }
@@ -127,7 +129,7 @@ export function importCatalogEntry(entry, directory = sourceDirectory) {
   if (withdrawnPluginIds().has(entry.id)) throw new Error('Cannot import a withdrawn plugin');
   const previous = loadCatalogSources(directory);
   const current = previous.plugins.find(plugin => plugin.id === entry.id);
-  validateRegistry({ version: 1, plugins: [entry] });
+  validateRegistry({ plugins: [entry] });
   const categories = new Set(read(path.join(repository,'registry/categories.json')));
   if (entry.tags?.length > 2 || entry.tags?.some(tag=>!categories.has(tag))) throw new Error('Unregistered marketplace category');
   const merged = structuredClone(current ?? entry);
@@ -137,8 +139,8 @@ export function importCatalogEntry(entry, directory = sourceDirectory) {
       if (entry.language) merged.language = entry.language;
       else delete merged.language;
     }
-    const probe = { version: 1, plugins: [{...entry, releases: current.releases}] };
-    validateHistory({version:1,plugins:[current]}, probe);
+    const probe = { plugins: [{...entry, releases: current.releases}] };
+    validateHistory({plugins:[current]}, probe);
     for (const incoming of entry.releases ?? []) {
       const stored = merged.releases.find(release => release.version === incoming.version);
       if (!stored) merged.releases.push(incoming);
@@ -150,7 +152,7 @@ export function importCatalogEntry(entry, directory = sourceDirectory) {
       }
     }
   }
-  const next = {version:1,plugins:previous.plugins.filter(plugin=>plugin.id!==entry.id).concat(merged)};
+  const next = {plugins:previous.plugins.filter(plugin=>plugin.id!==entry.id).concat(merged)};
   validateHistory(previous,next);
   const root = path.join(directory,entry.id);
   if (!current) writeImmutable(path.join(root,'metadata.json'),metadataFor({
@@ -173,36 +175,39 @@ export function importCatalogEntry(entry, directory = sourceDirectory) {
   return loadCatalogSources(directory);
 }
 
-export function catalogOutputs(catalog, baseUrl = 'https://raw.githubusercontent.com/AnalyseDeCircuit/oxideterm-plugins/main/registry/v2/') {
+export const catalogBaseUrl = 'https://raw.githubusercontent.com/taim-apps/taim-extensions/develop/registry/';
+
+export function catalogOutputs(catalog, baseUrl = catalogBaseUrl) {
   validateRegistry(catalog);
   const files = new Map();
-  const plugins = catalog.plugins.map(entry => {
+  // 只有展示信息的条目没有可引用的历史，等首次发布后再进入索引。
+  const plugins = catalog.plugins.filter(entry => entry.releases.length).map(entry => {
     const bytes = json(entry);
     if (Buffer.byteLength(bytes) > 8*1024*1024) throw new Error(`Plugin history exceeds the client 8 MiB limit: ${entry.id}`);
     const hash = digest(bytes);
-    const file = `v2/plugins/${entry.id}/${hash}.json`;
+    const file = `history/${entry.id}/${hash}.json`;
     files.set(file,bytes);
     const latest = [...entry.releases].sort((a,b)=>semver.rcompare(a.version,b.version))[0];
     const { packages, releases, minTaimVersion, downloadUrl, checksum, size, ...summary } = entry;
     return {
       ...summary, version: latest.version,
       engines: latest.compatibilityCorrections?.at(-1)?.engines ?? latest.engines,
-      history: {downloadUrl: new URL(file.slice(3),baseUrl).href, checksum:`sha256:${hash}`, size:Buffer.byteLength(bytes)},
+      history: {downloadUrl: new URL(file,baseUrl).href, checksum:`sha256:${hash}`, size:Buffer.byteLength(bytes)},
     };
   });
-  files.set('v2/index.json',json({version:2,plugins}));
+  files.set('index.json',json({plugins}));
   return files;
 }
 
 export function generateCatalog({ directory = sourceDirectory, output = path.join(repository,'registry'), check = false } = {}) {
   const files = catalogOutputs(loadCatalogSources(directory));
-  if (Buffer.byteLength(files.get('v2/index.json')) > 2*1024*1024) throw new Error('v2 summary catalog exceeds the client 2 MiB limit');
+  if (Buffer.byteLength(files.get('index.json')) > 2*1024*1024) throw new Error('Summary catalog exceeds the client 2 MiB limit');
   for (const [name,bytes] of files) {
     const file = path.join(output,name);
     if (check) {
       if (!fs.existsSync(file) || fs.readFileSync(file,'utf8') !== bytes) throw new Error(`Generated catalog is stale: ${name}`);
     } else {
-      if (name !== 'v2/index.json' && fs.existsSync(file) && fs.readFileSync(file,'utf8') !== bytes) throw new Error('Immutable history artifact changed');
+      if (name !== 'index.json' && fs.existsSync(file) && fs.readFileSync(file,'utf8') !== bytes) throw new Error('Immutable history artifact changed');
       fs.mkdirSync(path.dirname(file),{recursive:true});
       fs.writeFileSync(file,bytes);
     }

@@ -1,9 +1,9 @@
 ---
 name: oxideterm-plugin-release
-description: Create, update, package, or prepare OxideTerm marketplace plugins using the release automation, or correct published host compatibility. Use for plugin manifests, catalog releases, and publishing workflows; not for unrelated plugin UI styling or main-app version bumps.
+description: Create, update, package, or prepare Taim marketplace plugins using the release automation, or correct published host compatibility. Use for plugin manifests, catalog releases, and publishing workflows; not for unrelated plugin UI styling or main-app version bumps.
 ---
 
-# OxideTerm Plugin Releases
+# Taim Plugin Releases
 
 Run commands from the plugin marketplace repository. The maintained workflow is in
 [PUBLISHING.md](../../../docs/PUBLISHING.md) and
@@ -51,31 +51,26 @@ Inspect the generated diff before using the result in a publication.
 Maintain `registry/plugins/<id>/metadata.json`, immutable
 `releases/<version>.json`, and append-only `corrections/<version>/<sequence>.json`.
 Register functional categories in `registry/categories.json`. Do not edit the
-generated v2 catalogs or content-addressed histories by hand. `record` and
-`correct` update the authoritative sources and generate only v2. v1 is permanently
-frozen: preserve its original URL, exact bytes, and referenced assets. Do not add
-plugins, releases, metadata changes, or compatibility corrections to v1.
+generated `registry/index.json` or the content-addressed histories under
+`registry/history/` by hand. `record` and `correct` update the authoritative
+sources and regenerate both.
 
 For a CI producer, use `entry <plugin-directory> --release-url URL
 --packages-dir DIRECTORY --output catalog-entry.json`. Upload this record with
 all verified ZIPs to the same immutable Release. The maintained publisher
 reconciles published first-party Releases, verifies the actual asset manifests,
-sizes and SHA-256 values, merges each version, and commits the generated v2 catalog
+sizes and SHA-256 values, merges each version, and commits the generated catalog
 under one serialized job. Third-party submissions still require maintainer review.
 Use `node scripts/sync-catalog.mjs --repository OWNER/NAME --dry-run` to verify
 reconciliation without registering releases or publishing an index.
 
-Keep the historical top-level snapshot and every published release unchanged.
-v2 roots contain display summaries and checksum-bound history references; clients
-load histories only for installed plugins and the current marketplace page. Keep
-old content-addressed histories served for cached roots. Run `catalog.mjs generate`
-and `catalog.mjs check` after source edits. Both commands verify the frozen v1
-checksum; CI also requires its exact bytes to match the previous commit. Validate
-release immutability against the previous v2 histories, using original v1 for the
-initial migration only. The v2 summary limit is 2 MiB and each history limit is
-8 MiB. Include `docs/catalog-upgrade-notice.md` in new plugin release notes:
-existing clients see no subsequent plugins or updates until they upgrade to a
-host supporting v2. Do not set an expiration date for the retained v1 catalog.
+Keep every published release unchanged. Index roots contain display summaries
+and checksum-bound history references; clients load histories only for installed
+plugins and the current marketplace page. Keep old content-addressed histories
+served for cached roots. Run `catalog.mjs generate` and `catalog.mjs check` after
+source edits. Validate release immutability against the previous histories in
+`registry/index.json`. The summary limit is 2 MiB and each history limit is
+8 MiB.
 
 ## Preserve compatibility
 
@@ -85,8 +80,8 @@ host supporting v2. Do not set an expiration date for the retained v1 catalog.
   requirement, not evidence for arbitrary upper bounds or older-host support.
 - Use Cargo-compatible explicit comparators, such as `>=2.3.0, <3.0.0`;
   npm OR and hyphen syntax are not supported.
-- Keep all published release records, immutable assets, and the top-level legacy
-  snapshot. Add releases and correction records; do not overwrite prior entries.
+- Keep all published release records and immutable assets. Add releases and
+  correction records; do not overwrite prior entries.
 - New plugin types and Tree-sitter grammars also need host loader/API/grammar ABI
   checks. A version range alone does not make an older client understand them.
 - ACP agent packages use `runtime.kind: "acp"` and the `acp` category. Their
@@ -102,7 +97,7 @@ host supporting v2. Do not set an expiration date for the retained v1 catalog.
   native package with `build-remote-desktop.mjs` and `verify-remote-desktop.mjs`;
   `.github/workflows/remote-desktop.yml` covers all six platforms.
 - Mosh uses `runtime.kind: "terminal-transport"`, `contributes.terminalTransport`
-  and the same `remote-connections` category. It requires OxideTerm 2.2.2 or later.
+  and the same `remote-connections` category. It requires Taim 2.2.2 or later.
   Use `build-remote-desktop.mjs mosh` and `verify-mosh.mjs`; the same workflow
   builds all six platforms. Keep the pipe protocol version synchronized with the
   host and verify real UDP with the host's `plugin_process` test before publishing.

@@ -1,6 +1,6 @@
 {
   "id": "com.example.oxideterm-manifest-starter",
-  "name": "OxideTerm Manifest Plugin",
+  "name": "Taim Manifest Plugin",
   "version": "0.1.0",
   "description": "A manifest-only plugin with host-managed settings.",
   "author": "Your Name",
@@ -12,9 +12,9 @@
       {
         "id": "displayLabel",
         "type": "string",
-        "default": "My OxideTerm plugin",
+        "default": "My Taim plugin",
         "title": "Display label",
-        "description": "Example setting stored and rendered by OxideTerm."
+        "description": "Example setting stored and rendered by Taim."
       },
       {
         "id": "showDetails",

@@ -1,11 +1,11 @@
 {
-  "id": "com.oxideterm.acp.antigravity",
+  "id": "com.taim.acp.antigravity",
   "name": "Antigravity",
   "version": "0.1.2",
   "description": "Launch the installed official Antigravity ACP Server. Requires the local ACP Server executable.",
-  "author": "OxideTerm",
+  "author": "Taim",
   "license": "GPL-3.0-only",
-  "repository": "https://github.com/AnalyseDeCircuit/oxideterm-plugins/tree/main/plugins/antigravity-acp",
+  "repository": "https://github.com/taim-apps/taim-extensions/tree/main/plugins/antigravity-acp",
   "tags": [
     "acp"
   ],

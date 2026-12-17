@@ -1,0 +1,22 @@
+{
+  "id": "com.taim.language.dtd",
+  "listedAt": "2026-10-07T05:43:17.000Z",
+  "name": "DTD Language Support",
+  "description": "Syntax highlighting for DTD files.",
+  "author": "Taim",
+  "homepage": "https://github.com/taim-apps/taim-extensions/tree/main/plugins/language-dtd",
+  "license": "Apache-2.0",
+  "tags": [
+    "language"
+  ],
+  "language": {
+    "id": "dtd",
+    "displayName": "DTD",
+    "grammarName": "dtd",
+    "extensions": [
+      "dtd"
+    ]
+  },
+  "updatedAt": "2026-10-07T05:43:05.811Z",
+  "order": 46
+}

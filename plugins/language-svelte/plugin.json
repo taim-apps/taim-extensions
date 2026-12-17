@@ -1,10 +1,10 @@
 {
-  "id": "com.oxideterm.language.svelte",
+  "id": "com.taim.language.svelte",
   "name": "Svelte Language Support",
   "version": "0.1.0",
   "description": "Svelte template highlighting with bundled JavaScript, TypeScript and CSS support.",
-  "author": "OxideTerm",
-  "repository": "https://github.com/AnalyseDeCircuit/oxideterm-plugins/tree/main/plugins/language-svelte",
+  "author": "Taim",
+  "repository": "https://github.com/taim-apps/taim-extensions/tree/main/plugins/language-svelte",
   "runtime": {
     "kind": "language",
     "entry": "parser.wasm"

@@ -1,9 +1,9 @@
 {
-  "id": "com.oxideterm.preview.csv",
+  "id": "com.taim.preview.csv",
   "name": "CSV Preview",
   "version": "0.1.0",
-  "description": "CSV Preview for OxideTerm.",
-  "author": "OxideTerm",
+  "description": "CSV Preview for Taim.",
+  "author": "Taim",
   "runtime": {
     "kind": "process",
     "entry": "bin/plugin"

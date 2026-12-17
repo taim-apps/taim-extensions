@@ -5,7 +5,7 @@
 
 "use strict";
 const readline = require("node:readline");
-const PLUGIN_ID = "com.oxideterm.examples.host-tools-dashboard";
+const PLUGIN_ID = "com.taim.examples.host-tools-dashboard";
 const TAB_ID = "dashboard";
 const pendingHostCalls = new Map();
 let nextHostRequestId = 1;

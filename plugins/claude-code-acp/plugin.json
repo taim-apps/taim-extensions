@@ -1,11 +1,11 @@
 {
-  "id": "com.oxideterm.acp.claude-code",
+  "id": "com.taim.acp.claude-code",
   "name": "Claude Code",
   "version": "0.1.1",
-  "description": "Connect the local Claude Code CLI to OxideTerm through ACP, with streaming output and resumable sessions.",
-  "author": "OxideTerm",
+  "description": "Connect the local Claude Code CLI to Taim through ACP, with streaming output and resumable sessions.",
+  "author": "Taim",
   "license": "GPL-3.0-only",
-  "repository": "https://github.com/AnalyseDeCircuit/oxideterm-plugins/tree/main/plugins/claude-code-acp",
+  "repository": "https://github.com/taim-apps/taim-extensions/tree/main/plugins/claude-code-acp",
   "tags": [
     "acp"
   ],

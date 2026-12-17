@@ -1,6 +1,6 @@
 # Ansible Inventory
 
-Discover SSH hosts and review them in OxideTerm's native connection form. Authentication, connection creation, saving and session ownership remain in the host. This plugin registers one tab and no sidebar.
+Discover SSH hosts and review them in Taim's native connection form. Authentication, connection creation, saving and session ownership remain in the host. This plugin registers one tab and no sidebar.
 
 Requires Node.js 22+ and Ansible with the ansible-inventory command. Current packages use a Unix launcher for macOS and Linux.
 

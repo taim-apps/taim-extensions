@@ -1,10 +1,10 @@
 {
-  "id": "com.oxideterm.language.swift",
+  "id": "com.taim.language.swift",
   "name": "Swift Language Support",
   "version": "0.1.0",
   "description": "Syntax highlighting and folding for Swift.",
-  "author": "OxideTerm",
-  "repository": "https://github.com/AnalyseDeCircuit/oxideterm-plugins/tree/main/plugins/language-swift",
+  "author": "Taim",
+  "repository": "https://github.com/taim-apps/taim-extensions/tree/main/plugins/language-swift",
   "runtime": {
     "kind": "language",
     "entry": "parser.wasm"

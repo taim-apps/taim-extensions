@@ -95,7 +95,7 @@ pub(super) async fn stream_claude_code_provider(
 }
 
 fn claude_mcp_allowed_tools(servers: &[McpServer]) -> Vec<String> {
-    // OxideTerm applies its own immutable tool-call policy after the provider
+    // Taim applies its own immutable tool-call policy after the provider
     // reaches this bridge, so Claude must not add a second interactive gate.
     servers
         .iter()
@@ -469,7 +469,7 @@ mod tests {
         const MCP_URL: &str = "http://127.0.0.1:43127/mcp";
         const AUTHORIZATION: &str = "Bearer session-token";
         let server = McpServer::Http(
-            McpServerHttp::new("OxideTerm Application Tools", MCP_URL)
+            McpServerHttp::new("Taim Application Tools", MCP_URL)
                 .headers(vec![HttpHeader::new("Authorization", AUTHORIZATION)]),
         );
 

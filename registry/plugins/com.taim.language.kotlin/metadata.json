@@ -1,0 +1,23 @@
+{
+  "id": "com.taim.language.kotlin",
+  "listedAt": "2026-10-07T05:44:07.000Z",
+  "name": "Kotlin Language Support",
+  "description": "Syntax highlighting for Kotlin files.",
+  "author": "Taim",
+  "homepage": "https://github.com/taim-apps/taim-extensions/tree/main/plugins/language-kotlin",
+  "license": "Apache-2.0",
+  "tags": [
+    "language"
+  ],
+  "language": {
+    "id": "kotlin",
+    "displayName": "Kotlin",
+    "grammarName": "kotlin",
+    "extensions": [
+      "kt",
+      "kts"
+    ]
+  },
+  "updatedAt": "2026-10-07T05:43:40.293Z",
+  "order": 51
+}

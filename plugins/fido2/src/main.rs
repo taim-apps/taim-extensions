@@ -8,7 +8,7 @@ use protocol::*;
 
 fn main() {
     if std::env::args().skip(1).collect::<Vec<_>>() != ["--stdio"] {
-        eprintln!("Use --stdio for the private OxideTerm signing protocol.");
+        eprintln!("Use --stdio for the private Taim signing protocol.");
         std::process::exit(2);
     }
     let mut input = std::io::stdin().lock();

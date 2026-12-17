@@ -82,7 +82,7 @@ pub(crate) fn submit(expected_name: &str, expected_driver: &str) -> io::Result<(
     if name != expected_name || queue.driver()? != expected_driver {
         return Err(io::ErrorKind::InvalidData.into());
     }
-    let mut title: Vec<_> = "OxideTerm\0".encode_utf16().collect();
+    let mut title: Vec<_> = "Taim\0".encode_utf16().collect();
     let mut datatype: Vec<_> = "RAW\0".encode_utf16().collect();
     let doc = DOC_INFO_1W {
         pDocName: title.as_mut_ptr(),

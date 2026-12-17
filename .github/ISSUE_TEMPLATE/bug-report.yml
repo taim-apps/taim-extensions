@@ -25,7 +25,7 @@ body:
   - type: input
     id: host_version
     attributes:
-      label: OxideTerm version / 应用版本
+      label: Taim version / 应用版本
     validations:
       required: true
   - type: input

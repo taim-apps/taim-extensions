@@ -1,0 +1,13 @@
+{
+  "id": "com.taim.ide.agent",
+  "name": "Taim Remote Agent",
+  "description": "On-demand Linux remote agent binaries (x86_64 and aarch64 musl) uploaded to SSH hosts for fast remote IDE file operations.",
+  "author": "AnalyseDeCircuit",
+  "license": "GPL-3.0-only",
+  "tags": [
+    "remote-connections"
+  ],
+  "updatedAt": "2026-12-06T06:42:03Z",
+  "listedAt": "2026-12-06T06:42:18.665Z",
+  "order": 74
+}

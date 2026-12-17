@@ -1,11 +1,11 @@
 {
-  "id": "com.oxideterm.toolbox",
+  "id": "com.taim.toolbox",
   "name": "Toolbox",
   "version": "0.2.3",
   "description": "Local encoding, JSON, time, text, digest and random generation tools with native editors.",
   "license": "MIT",
-  "repository": "https://github.com/AnalyseDeCircuit/oxideterm-plugins/tree/main/plugins/toolbox",
-  "author": "OxideTerm",
+  "repository": "https://github.com/taim-apps/taim-extensions/tree/main/plugins/toolbox",
+  "author": "Taim",
   "runtime": {
     "kind": "wasm",
     "entry": "plugin.wasm"

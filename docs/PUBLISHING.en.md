@@ -2,11 +2,11 @@
 
 [简体中文](PUBLISHING.md) | **English**
 
-This guide is for authors who want to publish a plugin in the OxideTerm marketplace. Authors maintain source and Release assets in their own repositories. The OxideTerm catalog stores only the metadata needed for discovery, verification, and installation.
+This guide is for authors who want to publish a plugin in the Taim marketplace. Authors maintain source and Release assets in their own repositories. The Taim catalog stores only the metadata needed for discovery, verification, and installation.
 
-This repository does not accept Pull Requests. Submit new listings, package updates, and metadata changes through a [Plugin listing request](https://github.com/AnalyseDeCircuit/oxideterm-plugins/issues/new?template=plugin-submission.yml) Issue. The maintainer reviews the request and updates the catalog directly.
+This repository does not accept Pull Requests. Submit new listings, package updates, and metadata changes through a [Plugin listing request](https://github.com/taim-apps/taim-extensions/issues/new?template=plugin-submission.yml) Issue. The maintainer reviews the request and updates the catalog directly.
 
-Submission issues, including closed ones, carry `catalog: listed` or `catalog: not listed` according to the plugin ID in the published v2 catalog. An update to a listed plugin also gets `catalog: version missing` if the requested version is absent from its published history. These labels describe the marketplace; they do not approve metadata changes, close issues or publish third-party packages.
+Submission issues, including closed ones, carry `catalog: listed` or `catalog: not listed` according to the plugin ID in the published catalog. An update to a listed plugin also gets `catalog: version missing` if the requested version is absent from its published history. These labels describe the marketplace; they do not approve metadata changes, close issues or publish third-party packages.
 
 ## First release
 
@@ -79,10 +79,10 @@ PowerShell:
 For every platform you intend to claim:
 
 1. download the final asset from the Release instead of using the source directory;
-2. install it through the OxideTerm Plugin Manager;
+2. install it through the Taim Plugin Manager;
 3. review and approve its permissions;
 4. enable it and verify its primary interface and operations;
-5. restart OxideTerm and confirm that discovery and activation still work;
+5. restart Taim and confirm that discovery and activation still work;
 6. uninstall it and confirm that it does not depend on files from the development checkout.
 
 List only platforms that you actually tested.
@@ -117,7 +117,7 @@ Clients with release-history support select the highest compatible semantic vers
 
 ### Release history and host compatibility
 
-Plugin versions advance independently of OxideTerm versions. Each new package must declare its supported host range in `plugin.json`, and its catalog release must repeat that range:
+Plugin versions advance independently of Taim versions. Each new package must declare its supported host range in `plugin.json`, and its catalog release must repeat that range:
 
 ```json
 { "engines": { "taim": ">=0.0.1, <1.0.0" } }
@@ -127,19 +127,19 @@ This is an example, not a compatibility claim. Use explicit comparators with com
 
 Append each published version to `releases` with its `version`, `engines`, and `packages`. Keep the original declaration and assets unchanged. Compatibility corrections are appended separately with a reason and timestamp. For an existing listing, retain the top-level `version`, `minTaimVersion`, and `packages` as the legacy snapshot and include that same package record in the history. Do not overwrite the snapshot with each new release.
 
-OxideTerm checks compatibility during installation and startup, including after app upgrades and downgrades. Startup refreshes the official catalog with a bounded wait before runtime activation; offline startup uses the last valid cached catalog. The latest correction for an exact plugin ID and version takes precedence over the packaged declaration without changing the package on disk. Incompatible plugins retain their files, settings, and enable preference. Manual marketplace refreshes also save the catalog for the next startup. Unlisted legacy packages without a declared range remain permitted.
+Taim checks compatibility during installation and startup, including after app upgrades and downgrades. Startup refreshes the official catalog with a bounded wait before runtime activation; offline startup uses the last valid cached catalog. The latest correction for an exact plugin ID and version takes precedence over the packaged declaration without changing the package on disk. Incompatible plugins retain their files, settings, and enable preference. Manual marketplace refreshes also save the catalog for the next startup. Unlisted legacy packages without a declared range remain permitted.
 
 ### Automated release preparation
 
 The catalog tools require Node.js 22. Run `npm ci --ignore-scripts` once in this repository.
 
-- Creation defaults to the latest stable OxideTerm version. Pass `--host-repo /path/to/OxideTerm` to read a local checkout through Cargo metadata, or `--host-range` for an explicitly tested range.
+- Creation defaults to the latest stable Taim version. Pass `--host-repo /path/to/Taim` to read a local checkout through Cargo metadata, or `--host-range` for an explicitly tested range.
 - Ordinary updates inherit the last published range, including corrections. An explicitly changed manifest range is respected.
 - Using a new host capability requires an explicit `--requires-current-app` flag or range change. No upper bound is inferred from publication dates.
 
 ```sh
 node scripts/release-plugin.mjs prepare ../my-plugin
-node scripts/release-plugin.mjs prepare ../my-plugin --requires-current-app --host-repo ../OxideTerm
+node scripts/release-plugin.mjs prepare ../my-plugin --requires-current-app --host-repo ../Taim
 ```
 
 Prepare before packaging. The tool writes `engines.taim` to the source manifest; it never rewrites an existing ZIP. After packaging, generate the marketplace record from the actual archives:
@@ -194,14 +194,14 @@ Several targets may reference the same package only when its runtime entry and d
 - `minTaimVersion` is the legacy snapshot's minimum complete semantic version.
 - `releases[].engines.taim` is the release's supported host range.
 - `releases[].packages` contains that version's platform packages, URLs, digests, and sizes.
-- `description`, `tags`, and `capabilitiesSummary` are shown inside OxideTerm.
-- In v2, `listedAt` records initial listing and stays unchanged after registration;
+- `description`, `tags`, and `capabilitiesSummary` are shown inside Taim.
+- `listedAt` records initial listing and stays unchanged after registration;
   existing entries are backfilled from catalog commit history.
-- In v2, `latestReleaseAt` records publication of the highest semantic version.
+- `latestReleaseAt` records publication of the highest semantic version.
   Automation uses GitHub's published timestamp. Description edits and later
   publication of older versions do not change it; `updatedAt` remains metadata edit time.
 
-See the [JSON Schema](../schema/registry-v1.schema.json) and [example entry](../examples/plugin-entry.json) for the complete structure.
+See the [JSON Schema](../schema/registry.schema.json) and [example entry](../examples/plugin-entry.json) for the complete structure.
 
 ## Maintainer review
 
@@ -216,11 +216,11 @@ registry/categories.json                         marketplace categories
 registry/plugins/<id>/metadata.json               display metadata and current version
 registry/plugins/<id>/releases/<version>.json      immutable release record
 registry/plugins/<id>/corrections/<version>/000001.json  append-only correction sequence
-registry/v2/index.json                            generated summaries and history references
-registry/v2/plugins/<id>/<sha256>.json             generated complete history for one plugin
+registry/index.json                            generated summaries and history references
+registry/history/<id>/<sha256>.json             generated complete history for one plugin
 ```
 
-`record` and `correct` update the sources and generate only v2 by default.
+`record` and `correct` update the sources and generate the index.
 Edit the corresponding `metadata.json` for display changes and register category
 IDs in `categories.json`. Do not edit generated files or remove older history
 artifacts. Each reference binds the exact history size and SHA-256; clients load
@@ -241,10 +241,10 @@ Successful publication jobs call `Publish plugin catalog` directly; build-only
 runs do not. Source changes, manually published Releases, and manual dispatch
 also trigger catalog synchronization.
 It verifies actual remote manifests, sizes, and digests, merges new versions, and
-commits the v2 catalog. A single publisher serializes registration, catches up in
+commits the catalog. A single publisher serializes registration, catches up in
 publication order, and safely repeats without losing later releases to stale
 producer snapshots. Third-party submissions still require listing review.
-Release workflows include the shared [catalog upgrade notice](catalog-upgrade-notice.md).
+
 
 Ordinary pushes validate catalogs and scripts without starting multi-platform
 plugin builds. Changes confined to root README files, `docs/`, `AGENTS.md`, or
@@ -259,11 +259,11 @@ workflow run on the corresponding tag when needed.
 node scripts/catalog.mjs generate
 node scripts/catalog.mjs check
 node scripts/catalog.mjs import /path/to/reviewed-catalog-entry.json
-node scripts/sync-catalog.mjs --repository AnalyseDeCircuit/oxideterm-plugins --dry-run
+node scripts/sync-catalog.mjs --repository taim-apps/taim-extensions --dry-run
 ```
 
-The catalog has a single v2 output: the summary index has a 2 MiB limit and
+The catalog has a single output: the summary index has a 2 MiB limit and
 individual histories have an 8 MiB limit. Keep published remote histories
 available so references in cached root catalogs continue to work.
 
-Compare the downloaded manifest's version and host range with the submitted release record. Run `npm ci --ignore-scripts`, `npm test`, and `npm run check`. To verify history against a previous commit, set `REGISTRY_BASE_REF` to its full SHA when running `node scripts/validate-registry.mjs`; CI compares with the previous v2 history. Removed or modified releases and deleted published history files fail validation.
+Compare the downloaded manifest's version and host range with the submitted release record. Run `npm ci --ignore-scripts`, `npm test`, and `npm run check`. To verify history against a previous commit, set `REGISTRY_BASE_REF` to its full SHA when running `node scripts/validate-registry.mjs`; CI compares with the previous catalog history. Removed or modified releases and deleted published history files fail validation.

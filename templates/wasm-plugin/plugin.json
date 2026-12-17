@@ -1,6 +1,6 @@
 {
   "id": "com.example.oxideterm-wasm-starter",
-  "name": "OxideTerm WASM Plugin",
+  "name": "Taim WASM Plugin",
   "version": "0.1.0",
   "description": "A portable WASM plugin with a host-rendered interactive tab.",
   "author": "Your Name",

@@ -47,7 +47,7 @@ Erlang 识别 `.erl/.hrl/.app/.app.src/.escript` 及 `rebar.config`、`rebar.con
 文件名是字面值，不能使用路径或通配符。匹配忽略 ASCII 大小写。
 构建脚本继续写入 `highlights`、`parserSha256`、`highlightsSha256`，不需要人工维护索引中的对应字段。
 
-发布工具从实际安装包提取元数据，写入 v2 的摘要与版本历史。
+发布工具从实际安装包提取元数据，写入摘要与版本历史。
 安装前，客户端从兼容的索引条目识别文件并提供对应插件的安装入口；安装后优先使用本地清单。
 精确文件名优先于扩展名，较长扩展名优先于较短扩展名；同等匹配按插件 ID 排序。
 内置语言保留现有扩展名优先级，例如 `.tf.json` 仍使用内置 JSON。
@@ -55,7 +55,7 @@ Erlang 识别 `.erl/.hrl/.app/.app.src/.escript` 及 `rebar.config`、`rebar.con
 
 新声明要求宿主 `>=0.0.1`。现有语言增加这些字段时，准备发布使用
 `--requires-current-app --host-repo <主程序源码目录>` 或明确的 `--host-range '>=0.0.1'`。旧语言包无需重新发布。
-v1 索引保持冻结，所有新增语言与更新只写入 v2。
+所有新增语言与更新都写入同一份目录。
 
 混合语言插件在 `grammar.json` 中声明 `injections`，每项指定 `language` 和本地选择查询 `query`，
 可用 `highlightsInclude` 合并基础高亮规则。查询用 `@injection.content` 选择原文区域。
@@ -71,7 +71,7 @@ v1 索引保持冻结，所有新增语言与更新只写入 v2。
 ```sh
 npm ci --ignore-scripts
 npm install --prefix .language-tools tree-sitter-cli@0.27.0
-node scripts/build-language-plugins.mjs all --host-repo ../OxideTerm --tree-sitter ./.language-tools/node_modules/.bin/tree-sitter
+node scripts/build-language-plugins.mjs all --host-repo ../Taim --tree-sitter ./.language-tools/node_modules/.bin/tree-sitter
 ```
 
 也可以把 `all` 换成单个语言标识。产物位于 `dist/languages/`：
@@ -108,4 +108,4 @@ cargo run -p oxideterm-editor-syntax --example check_language_plugin -- ../oxide
 安装时验证资源校验值，首次使用时验证语法接口并编译查询。
 文件识别不依赖安装状态；未安装或禁用时保持文本可编辑。
 
-源码、查询与许可证来自配方指定的上游及 OxideTerm；没有引入 Navop 的源码或资产。
+源码、查询与许可证来自配方指定的上游及 Taim；没有引入 Navop 的源码或资产。

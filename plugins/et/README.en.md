@@ -1,10 +1,10 @@
 # Eternal Terminal
 
-Persistent Eternal Terminal (ET) remote connections using OxideTerm's native terminal, saved profiles, full scrollback, `tmux -CC`, local/reverse port forwarding (`-t`/`-r`), and ET jumphost support. The remote host needs `etserver`/`etterminal` and reachable ET TCP (port `2022` by default).
+Persistent Eternal Terminal (ET) remote connections using Taim's native terminal, saved profiles, full scrollback, `tmux -CC`, local/reverse port forwarding (`-t`/`-r`), and ET jumphost support. The remote host needs `etserver`/`etterminal` and reachable ET TCP (port `2022` by default).
 
 The plugin owns ET v6 encryption, sequence-backed catchup recovery, keepalive RTT, and ET tunnel forwarding. The host retains SSH authentication, bootstrap, terminal rendering, recording, and UI. No additional tab or sidebar entry is registered.
 
-Requires an OxideTerm release newer than 2.5.0 (`>2.5.0`). The runtime is `helper` (`feature: "terminal-transport"`, `protocol: "oxideterm-et"`, `protocolVersion: 1`). Session `client_id` and `passkey` travel through the private binary pipe only, never command-line arguments or environment variables. Updating, disabling, or removing the plugin stops active ET helper processes.
+Requires an Taim release newer than 2.5.0 (`>2.5.0`). The runtime is `helper` (`feature: "terminal-transport"`, `protocol: "oxideterm-et"`, `protocolVersion: 1`). Session `client_id` and `passkey` travel through the private binary pipe only, never command-line arguments or environment variables. Updating, disabling, or removing the plugin stops active ET helper processes.
 
 From the marketplace root:
 

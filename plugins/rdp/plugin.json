@@ -1,11 +1,11 @@
 {
-  "id": "com.oxideterm.remote-desktop.rdp",
+  "id": "com.taim.remote-desktop.rdp",
   "name": "RDP",
   "version": "0.3.7",
-  "description": "RDP connections using OxideTerm's native viewer, clipboard, audio and SSH gateways.",
-  "author": "OxideTerm",
+  "description": "RDP connections using Taim's native viewer, clipboard, audio and SSH gateways.",
+  "author": "Taim",
   "license": "GPL-3.0-only",
-  "repository": "https://github.com/AnalyseDeCircuit/oxideterm-plugins/tree/main/plugins/rdp",
+  "repository": "https://github.com/taim-apps/taim-extensions/tree/main/plugins/rdp",
   "tags": [
     "remote-connections"
   ],

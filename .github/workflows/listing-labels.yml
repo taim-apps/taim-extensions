@@ -5,7 +5,7 @@ on:
     types: [opened, edited, reopened, closed, transferred]
   push:
     branches: [main]
-    paths: ['registry/v2/index.json', 'scripts/listing-labels.mjs', '.github/workflows/listing-labels.yml']
+    paths: ['registry/index.json', 'scripts/listing-labels.mjs', '.github/workflows/listing-labels.yml']
   # The catalog publisher pushes with GITHUB_TOKEN, which does not trigger push workflows.
   workflow_run:
     workflows: ['Publish plugin catalog']

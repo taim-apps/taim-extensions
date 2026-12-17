@@ -9,7 +9,7 @@ import { zipSync, strToU8 } from "fflate";
 import { prepareManifest, recordRelease, correctCompatibility } from "./release-plugin.mjs";
 import { validateHistory } from "./validate-registry.mjs";
 
-const empty = { version: 1, plugins: [] };
+const empty = { plugins: [] };
 const manifest = { id: "com.example.release", name: "Release", version: "1.0.0", license: "MIT", licenseUrl: "https://example.com/LICENSE", engines: { taim: ">=0.0.1" } };
 
 test("creation reads the host and ordinary updates inherit without consulting a newer host", async t => {

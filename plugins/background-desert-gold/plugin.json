@@ -1,12 +1,12 @@
 {
-  "id": "com.oxideterm.background.desert-gold",
+  "id": "com.taim.background.desert-gold",
   "name": "Desert Gold",
   "version": "1.0.0",
   "description": "One original 4K looping background with layered sand, gold, and oxide-orange curves.",
-  "author": "OxideTerm Contributors",
+  "author": "Taim Contributors",
   "license": "CC-BY-4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/legalcode",
-  "repository": "https://github.com/AnalyseDeCircuit/oxideterm-plugins",
+  "repository": "https://github.com/taim-apps/taim-extensions",
   "tags": [
     "backgrounds"
   ],

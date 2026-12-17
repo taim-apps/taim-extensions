@@ -1,4 +1,4 @@
-; Adapted from the pinned upstream queries for OxideTerm's syntax scopes.
+; Adapted from the pinned upstream queries for Taim's syntax scopes.
 ; SPDX-License-Identifier: MIT
 ; See NOTICE and LICENSE-grammar for source and attribution.
 (call

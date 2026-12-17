@@ -1,9 +1,9 @@
 {
-  "id": "com.oxideterm.preview.sqlite",
+  "id": "com.taim.preview.sqlite",
   "name": "SQLite Preview",
   "version": "0.1.1",
   "description": "Browse SQLite tables and read-only paginated data from the file preview.",
-  "author": "OxideTerm",
+  "author": "Taim",
   "license": "MIT",
   "runtime": {
     "kind": "process",

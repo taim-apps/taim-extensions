@@ -1,10 +1,10 @@
 {
-  "id": "com.oxideterm.language.tsx",
+  "id": "com.taim.language.tsx",
   "name": "TSX Language Support",
   "version": "0.1.0",
   "description": "Syntax highlighting and folding for TSX.",
-  "author": "OxideTerm",
-  "repository": "https://github.com/AnalyseDeCircuit/oxideterm-plugins/tree/main/plugins/language-tsx",
+  "author": "Taim",
+  "repository": "https://github.com/taim-apps/taim-extensions/tree/main/plugins/language-tsx",
   "runtime": {
     "kind": "language",
     "entry": "parser.wasm"

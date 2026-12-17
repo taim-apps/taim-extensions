@@ -1,0 +1,26 @@
+{
+  "id": "com.taim.language.ini",
+  "listedAt": "2026-10-07T05:43:17.000Z",
+  "name": "INI Language Support",
+  "description": "Syntax highlighting for INI files.",
+  "author": "Taim",
+  "homepage": "https://github.com/taim-apps/taim-extensions/tree/main/plugins/language-ini",
+  "license": "Apache-2.0",
+  "tags": [
+    "language"
+  ],
+  "language": {
+    "id": "ini",
+    "displayName": "INI",
+    "grammarName": "ini",
+    "extensions": [
+      "ini"
+    ],
+    "fileNames": [
+      ".editorconfig",
+      ".gitconfig"
+    ]
+  },
+  "updatedAt": "2026-10-07T05:42:56.367Z",
+  "order": 45
+}

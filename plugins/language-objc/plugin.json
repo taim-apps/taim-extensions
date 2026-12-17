@@ -1,10 +1,10 @@
 {
-  "id": "com.oxideterm.language.objc",
+  "id": "com.taim.language.objc",
   "name": "Objective-C Language Support",
   "version": "0.1.0",
   "description": "Syntax highlighting and folding for Objective-C.",
-  "author": "OxideTerm",
-  "repository": "https://github.com/AnalyseDeCircuit/oxideterm-plugins/tree/main/plugins/language-objc",
+  "author": "Taim",
+  "repository": "https://github.com/taim-apps/taim-extensions/tree/main/plugins/language-objc",
   "runtime": {
     "kind": "language",
     "entry": "parser.wasm"

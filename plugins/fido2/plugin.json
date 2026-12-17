@@ -1,11 +1,11 @@
 {
-  "id": "com.oxideterm.auth.fido2",
+  "id": "com.taim.auth.fido2",
   "name": "FIDO Security Key",
   "version": "0.1.1",
   "description": "Authenticate SSH with existing ed25519-sk and ecdsa-sk hardware-backed keys.",
-  "author": "OxideTerm",
+  "author": "Taim",
   "license": "MIT",
-  "repository": "https://github.com/AnalyseDeCircuit/oxideterm-plugins/tree/main/plugins/fido2",
+  "repository": "https://github.com/taim-apps/taim-extensions/tree/main/plugins/fido2",
   "runtime": {
     "kind": "helper",
     "entry": "bin/fido2"

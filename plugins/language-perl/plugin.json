@@ -1,10 +1,10 @@
 {
-  "id": "com.oxideterm.language.perl",
+  "id": "com.taim.language.perl",
   "name": "Perl Language Support",
   "version": "0.1.0",
   "description": "Syntax highlighting and folding for Perl.",
-  "author": "OxideTerm",
-  "repository": "https://github.com/AnalyseDeCircuit/oxideterm-plugins/tree/main/plugins/language-perl",
+  "author": "Taim",
+  "repository": "https://github.com/taim-apps/taim-extensions/tree/main/plugins/language-perl",
   "runtime": {
     "kind": "language",
     "entry": "parser.wasm"

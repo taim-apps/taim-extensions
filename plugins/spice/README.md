@@ -1,6 +1,6 @@
 # SPICE 远程桌面插件
 
-基于 [OxideSpice](https://github.com/AnalyseDeCircuit/OxideSpice) 的 OxideTerm 原生 SPICE 虚拟机控制台插件。
+基于 [OxideSpice](https://github.com/AnalyseDeCircuit/OxideSpice) 的 Taim 原生 SPICE 虚拟机控制台插件。
 
 ## 支持能力
 - 原生 SPICE 画面显示（LZ / GLZ / QUIC / LZ4 / JPEG / MJPEG）、光标形状与动态分辨率/多显示器布局

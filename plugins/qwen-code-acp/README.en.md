@@ -1,6 +1,6 @@
 # Qwen Code ACP launcher
 
-Reuse the installed Qwen Code through `qwen --acp` in OxideTerm chat. This plugin packages only the launcher; it does not download the agent or any model.
+Reuse the installed Qwen Code through `qwen --acp` in Taim chat. This plugin packages only the launcher; it does not download the agent or any model.
 
 Install the official Qwen Code CLI, then authenticate or configure your model provider. The current npm package requires Node.js 22 or later; native standalone installations do not require an external Node.js. This plugin does not enable experimental features by default. See the [official installation guide](https://qwenlm.github.io/qwen-code-docs/en/users/overview/) and [ACP entry documentation](https://github.com/agentclientprotocol/registry/blob/main/qwen-code/agent.json).
 
@@ -12,7 +12,7 @@ On Windows, the launcher discovers the native `qwen.exe` or the npm `qwen.cmd` e
 
 Copilot and Qwen npm installations support global command directories and `node_modules/.bin` entries. Node.js must be on PATH or next to the command entry. An explicit JavaScript entry can also be passed through `--command` and is executed with local Node.js.
 
-Requires OxideTerm 2.2.2 or later. Plugin and official CLI versions advance independently. Users manage the official program, authentication, and model configuration. The launcher never invokes a shell or downloads programs with npx. Unix replaces the launcher process; Windows uses a process job that retires descendants when the host stops the agent.
+Requires Taim 2.2.2 or later. Plugin and official CLI versions advance independently. Users manage the official program, authentication, and model configuration. The launcher never invokes a shell or downloads programs with npx. Unix replaces the launcher process; Windows uses a process job that retires descendants when the host stops the agent.
 
 ```sh
 node scripts/build-acp-agent.mjs qwen-code-acp

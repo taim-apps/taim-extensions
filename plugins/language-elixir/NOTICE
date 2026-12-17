@@ -1,7 +1,7 @@
 Elixir Language Support
 Copyright 2026 AnalyseDeCircuit
 
-OxideTerm plugin files and original highlight queries are licensed under Apache-2.0.
+Taim plugin files and original highlight queries are licensed under Apache-2.0.
 
 The parser and upstream queries are derived from tree-sitter-elixir 0.3.5.
 Source: https://github.com/elixir-lang/tree-sitter-elixir

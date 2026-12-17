@@ -1,11 +1,11 @@
 {
-  "id": "com.oxideterm.acp.copilot",
+  "id": "com.taim.acp.copilot",
   "name": "GitHub Copilot CLI",
   "version": "0.1.2",
   "description": "Launch the installed GitHub Copilot CLI through its ACP stdio server.",
-  "author": "OxideTerm",
+  "author": "Taim",
   "license": "GPL-3.0-only",
-  "repository": "https://github.com/AnalyseDeCircuit/oxideterm-plugins/tree/main/plugins/copilot-acp",
+  "repository": "https://github.com/taim-apps/taim-extensions/tree/main/plugins/copilot-acp",
   "tags": [
     "acp"
   ],

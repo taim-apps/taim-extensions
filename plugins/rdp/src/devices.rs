@@ -69,7 +69,7 @@ pub(super) fn attach(
     }
     #[cfg(unix)]
     if print {
-        channel = channel.with_printer(1, "OxideTerm".into());
+        channel = channel.with_printer(1, "Taim".into());
     }
     #[cfg(windows)]
     if let Some((queue, driver)) = win_queue {
@@ -228,7 +228,7 @@ impl RdpdrBackend for Devices {
                             #[cfg(unix)]
                             command.args([
                                 "-t",
-                                "OxideTerm",
+                                "Taim",
                                 "-o",
                                 "document-format=application/postscript",
                             ]);

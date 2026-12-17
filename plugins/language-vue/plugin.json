@@ -1,10 +1,10 @@
 {
-  "id": "com.oxideterm.language.vue",
+  "id": "com.taim.language.vue",
   "name": "Vue Language Support",
   "version": "0.1.0",
   "description": "Vue template highlighting with bundled JavaScript, TypeScript and CSS support.",
-  "author": "OxideTerm",
-  "repository": "https://github.com/AnalyseDeCircuit/oxideterm-plugins/tree/main/plugins/language-vue",
+  "author": "Taim",
+  "repository": "https://github.com/taim-apps/taim-extensions/tree/main/plugins/language-vue",
   "runtime": {
     "kind": "language",
     "entry": "parser.wasm"

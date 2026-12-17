@@ -1,12 +1,12 @@
 {
-  "id": "com.oxideterm.background.dawn-mist",
+  "id": "com.taim.background.dawn-mist",
   "name": "Dawn Mist",
   "version": "1.0.0",
   "description": "One original 4K looping background with warm white and teal surfaces for light appearances.",
-  "author": "OxideTerm Contributors",
+  "author": "Taim Contributors",
   "license": "CC-BY-4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/legalcode",
-  "repository": "https://github.com/AnalyseDeCircuit/oxideterm-plugins",
+  "repository": "https://github.com/taim-apps/taim-extensions",
   "tags": [
     "backgrounds"
   ],

@@ -836,7 +836,7 @@ fn cleanup_stale_remote_clipboard_directories(root: &std::path::Path) {
             .and_then(|modified| modified.elapsed().ok())
             .is_some_and(|age| age >= RDP_CLIPBOARD_STAGING_MAX_AGE);
         if stale {
-            // Only session UUID directories under OxideTerm's dedicated temp
+            // Only session UUID directories under Taim's dedicated temp
             // root are eligible for retention cleanup.
             let _ = std::fs::remove_dir_all(path);
         }

@@ -1,10 +1,10 @@
 {
-  "id": "com.oxideterm.language.c-sharp",
+  "id": "com.taim.language.c-sharp",
   "name": "C# Language Support",
   "version": "0.1.0",
   "description": "Syntax highlighting and folding for C#.",
-  "author": "OxideTerm",
-  "repository": "https://github.com/AnalyseDeCircuit/oxideterm-plugins/tree/main/plugins/language-c-sharp",
+  "author": "Taim",
+  "repository": "https://github.com/taim-apps/taim-extensions/tree/main/plugins/language-c-sharp",
   "runtime": {
     "kind": "language",
     "entry": "parser.wasm"

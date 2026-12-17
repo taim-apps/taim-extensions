@@ -1,9 +1,9 @@
 {
   "editShortcuts": "Customize shortcuts",
   "done": "Done",
-  "hostUpgradeRequired": "Update OxideTerm to a version that supports the work overview.",
+  "hostUpgradeRequired": "Update Taim to a version that supports the work overview.",
   "title": "Work overview",
-  "description": "Continue work, follow active tasks and handle issues across OxideTerm.",
+  "description": "Continue work, follow active tasks and handle issues across Taim.",
   "refresh": "Refresh",
   "refreshing": "Refreshing",
   "continue": "Continue work",

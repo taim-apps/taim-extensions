@@ -1,6 +1,6 @@
 # Workspace Dashboard
 
-A workspace overview for OxideTerm, continuing the existing Host Tools Dashboard
+A workspace overview for Taim, continuing the existing Host Tools Dashboard
 plugin identity. Version 0.4.2 requires the host APIs introduced after 2.2.0.
 It may be listed before that host release, while older clients retain the published
 0.3.0 package and download record.
@@ -16,7 +16,7 @@ It may be listed before that host release, while older clients retain the publis
 - **Shortcuts:** pinned connections and built-in pages, stored through the host's
   plugin-scoped storage. Click a page name to add or remove its shortcut.
 
-The dashboard opens in a tab using the shared OxideTerm page header and native
+The dashboard opens in a tab using the shared Taim page header and native
 controls. Its activity-bar icon opens or focuses the dashboard tab. It does not
 register a sidebar panel; the Refresh button remains inside the dashboard.
 All UI copy has 11 locale bundles.
@@ -42,7 +42,7 @@ summary API; other transport histories are not returned by that API.
 
 Node.js must be on PATH. Packages cover x64/ARM64 macOS, Linux, and Windows;
 Windows packages use a dedicated `bin/plugin.cmd` launcher. Install the complete plugin directory, including
-`locales/`, using a compatible OxideTerm release. The process entry must be
+`locales/`, using a compatible Taim release. The process entry must be
 executable on macOS and Linux. A source checkout still reporting 2.2.0 is correctly
 rejected by the release manifest; do not weaken the range for publication.
 Activation also checks the host API catalog before registering views or reading

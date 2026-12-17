@@ -1,7 +1,7 @@
 {
   "editShortcuts": "管理入口",
   "done": "完成",
-  "hostUpgradeRequired": "请升级到支持工作概览的 OxideTerm 版本。",
+  "hostUpgradeRequired": "请升级到支持工作概览的 Taim 版本。",
   "title": "工作概览",
   "description": "继续最近的工作，查看进行中的任务和需要处理的问题。",
   "refresh": "刷新",

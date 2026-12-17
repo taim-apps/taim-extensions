@@ -1278,7 +1278,7 @@ fn upgrade_vencrypt_tls(
     stream: CancellableTcpStream,
 ) -> VncResult<native_tls::TlsStream<CancellableTcpStream>> {
     let mut builder = TlsConnector::builder();
-    // OxideTerm performs endpoint-scoped fingerprint confirmation before
+    // Taim performs endpoint-scoped fingerprint confirmation before
     // credentials are released, so the platform validator cannot reject the
     // self-signed certificates commonly used by VNC servers first.
     builder.danger_accept_invalid_certs(true);

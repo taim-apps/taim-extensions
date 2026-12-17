@@ -1,6 +1,6 @@
 # PDF Preview
 
-View PDF files in OxideTerm's local file browser and SFTP preview window.
+View PDF files in Taim's local file browser and SFTP preview window.
 The plugin contributes a file renderer only, without tabs, sidebar panels or host monitors.
 
 Supports page navigation, jumping through the page slider, zoom and fit-to-width.
@@ -29,7 +29,7 @@ and verifies its SHA-256. Packages include the native executable, shared library
 and all upstream license notices. List only platforms tested with the final
 package. Generate release records with the marketplace's `scripts/release-plugin.mjs`.
 
-The new `filePreviews` host capability requires OxideTerm `>2.2.0` in the release
+The new `filePreviews` host capability requires Taim `>2.2.0` in the release
 manifest. Local development copies for a source checkout still reporting 2.2.0
 may use a separate range; never weaken the published package's requirement.
 

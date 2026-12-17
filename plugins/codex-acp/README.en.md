@@ -1,8 +1,8 @@
 # Codex ACP integration
 
-Connect the local Codex CLI to OxideTerm's agent chat. After installing and enabling the plugin, select Codex in the agent list. The executable speaks standard ACP directly to the host.
+Connect the local Codex CLI to Taim's agent chat. After installing and enabling the plugin, select Codex in the agent list. The executable speaks standard ACP directly to the host.
 
-Requires an ACP-plugin-capable OxideTerm release (>2.2.1) and an installed, authenticated Codex CLI. The package includes a native Rust adapter and does not require Node.js; installation and authentication of the upstream CLI remain user-managed.
+Requires an ACP-plugin-capable Taim release (>2.2.1) and an installed, authenticated Codex CLI. The package includes a native Rust adapter and does not require Node.js; installation and authentication of the upstream CLI remain user-managed.
 
 Working directory, environment and permissions use the application's agent settings. Adapter arguments accept `--command` for the CLI path and `--arg` for additional upstream arguments. Disabling, uninstalling or updating the plugin ends its active sessions and preserves chat history.
 

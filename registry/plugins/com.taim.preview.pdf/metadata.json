@@ -1,0 +1,18 @@
+{
+  "id": "com.taim.preview.pdf",
+  "listedAt": "2026-10-04T18:52:38.000Z",
+  "name": "PDF Preview",
+  "description": "Preview PDF documents with page navigation and zoom in the file browser.",
+  "homepage": "https://github.com/taim-apps/taim-extensions/tree/main/plugins/pdf-preview",
+  "tags": [
+    "preview"
+  ],
+  "capabilitiesSummary": [
+    "PDF page preview",
+    "Page navigation and zoom"
+  ],
+  "author": "Taim",
+  "licenseUrl": "https://github.com/taim-apps/taim-extensions/blob/main/plugins/pdf-preview/LICENSE",
+  "updatedAt": "2026-10-04T18:51:47.704Z",
+  "order": 22
+}

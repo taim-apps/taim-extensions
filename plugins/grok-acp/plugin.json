@@ -1,11 +1,11 @@
 {
-  "id": "com.oxideterm.acp.grok",
+  "id": "com.taim.acp.grok",
   "name": "Grok Build",
   "version": "0.1.2",
   "description": "Launch the installed official Grok Build CLI through ACP. Requires a local Grok installation.",
-  "author": "OxideTerm",
+  "author": "Taim",
   "license": "GPL-3.0-only",
-  "repository": "https://github.com/AnalyseDeCircuit/oxideterm-plugins/tree/main/plugins/grok-acp",
+  "repository": "https://github.com/taim-apps/taim-extensions/tree/main/plugins/grok-acp",
   "tags": [
     "acp"
   ],

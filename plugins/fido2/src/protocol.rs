@@ -7,7 +7,7 @@ use zeroize::Zeroizing;
 
 pub const SECURITY_KEY_PROTOCOL_VERSION: u32 = 1;
 pub const SECURITY_KEY_MAX_FRAME_BYTES: usize = 64 * 1024;
-pub const SECURITY_KEY_PLUGIN_ID: &str = "com.oxideterm.auth.fido2";
+pub const SECURITY_KEY_PLUGIN_ID: &str = "com.taim.auth.fido2";
 
 // Do not derive Debug: handles and PINs are credential material, including in failures.
 #[derive(Serialize, Deserialize)]

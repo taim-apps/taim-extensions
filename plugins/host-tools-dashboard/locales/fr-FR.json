@@ -1,9 +1,9 @@
 {
   "editShortcuts": "Personnaliser les raccourcis",
   "done": "Terminé",
-  "hostUpgradeRequired": "Mettez OxideTerm à jour vers une version prenant en charge la vue d’ensemble du travail.",
+  "hostUpgradeRequired": "Mettez Taim à jour vers une version prenant en charge la vue d’ensemble du travail.",
   "title": "Vue d’ensemble du travail",
-  "description": "Reprenez votre travail, suivez les tâches actives et traitez les problèmes dans OxideTerm.",
+  "description": "Reprenez votre travail, suivez les tâches actives et traitez les problèmes dans Taim.",
   "refresh": "Actualiser",
   "refreshing": "Actualisation",
   "continue": "Reprendre le travail",

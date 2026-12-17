@@ -17,7 +17,7 @@ thread_local! {
     static OUTBOUND_BUFFER: RefCell<Vec<u8>> = const { RefCell::new(Vec::new()) };
 }
 
-/// Initializes runtime-owned contributions when OxideTerm instantiates the module.
+/// Initializes runtime-owned contributions when Taim instantiates the module.
 #[unsafe(no_mangle)]
 pub extern "C" fn _start() {
     OUTBOUND_MESSAGES.with(|messages| {
@@ -142,8 +142,8 @@ fn registration_message() -> Value {
                 "schema": {
                     "componentVersion": 1,
                     "kind": "form",
-                    "title": "OxideTerm WASM Plugin",
-                    "description": "This interface is rendered and themed by OxideTerm.",
+                    "title": "Taim WASM Plugin",
+                    "description": "This interface is rendered and themed by Taim.",
                     "sections": [{
                         "id": "wasm-content",
                         "title": "Portable interaction",
@@ -154,7 +154,7 @@ fn registration_message() -> Value {
                             "children": [
                                 {
                                     "kind": "markdown",
-                                    "text": "Edit `src/lib.rs` to build a portable OxideTerm plugin."
+                                    "text": "Edit `src/lib.rs` to build a portable Taim plugin."
                                 },
                                 {
                                     "kind": "keyValue",

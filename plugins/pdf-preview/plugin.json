@@ -1,9 +1,9 @@
 {
-  "id": "com.oxideterm.preview.pdf",
+  "id": "com.taim.preview.pdf",
   "name": "PDF Preview",
   "version": "0.1.0",
   "description": "Preview PDF documents with page navigation and zoom in the file browser.",
-  "author": "OxideTerm",
+  "author": "Taim",
   "runtime": {
     "kind": "process",
     "entry": "bin/plugin"

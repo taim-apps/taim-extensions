@@ -1,10 +1,10 @@
 # Eternal Terminal
 
-为 OxideTerm 提供 Eternal Terminal (ET) 持久化远程连接，支持断网、切网与休眠后的自动续传、完整滚屏、tmux `-CC` 以及本地/反向端口转发（`-t`/`-r`）与 ET Jumphost。远端需要安装 `etserver` / `etterminal` 并允许 ET TCP 端口（默认 `2022`）通信。
+为 Taim 提供 Eternal Terminal (ET) 持久化远程连接，支持断网、切网与休眠后的自动续传、完整滚屏、tmux `-CC` 以及本地/反向端口转发（`-t`/`-r`）与 ET Jumphost。远端需要安装 `etserver` / `etterminal` 并允许 ET TCP 端口（默认 `2022`）通信。
 
 插件只负责 ET v6 协议加密、序列号续传、心跳 RTT 与端口转发。SSH 认证、跳板引导、终端渲染、录制和界面由主程序管理。插件没有额外标签页或侧边栏入口。
 
-需要 OxideTerm 2.5.0 之后的更新版本（`>2.5.0`）。插件运行时为 `helper`（`feature: "terminal-transport"`, `protocol: "oxideterm-et"`, `protocolVersion: 1`）；会话 `client_id` 与 `passkey` 仅通过私有二进制管道传入，不进入命令行参数或环境变量。更新、禁用、卸载会停止当前 ET 会话并回收子进程。
+需要 Taim 2.5.0 之后的更新版本（`>2.5.0`）。插件运行时为 `helper`（`feature: "terminal-transport"`, `protocol: "oxideterm-et"`, `protocolVersion: 1`）；会话 `client_id` 与 `passkey` 仅通过私有二进制管道传入，不进入命令行参数或环境变量。更新、禁用、卸载会停止当前 ET 会话并回收子进程。
 
 在市场仓库根目录运行：
 

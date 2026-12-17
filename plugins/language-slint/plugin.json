@@ -1,10 +1,10 @@
 {
-  "id": "com.oxideterm.language.slint",
+  "id": "com.taim.language.slint",
   "name": "Slint Language Support",
   "version": "0.1.0",
   "description": "Syntax highlighting for Slint files.",
-  "author": "OxideTerm",
-  "repository": "https://github.com/AnalyseDeCircuit/oxideterm-plugins/tree/main/plugins/language-slint",
+  "author": "Taim",
+  "repository": "https://github.com/taim-apps/taim-extensions/tree/main/plugins/language-slint",
   "runtime": {
     "kind": "language",
     "entry": "parser.wasm"

@@ -8,7 +8,7 @@ The default command is `grok` (`grok.exe` on Windows). To select another install
 
 On Windows, use the official native `grok.exe`. For npm installations, select the package's native executable instead of `grok.cmd`. The launcher never invokes a shell or downloads programs through npx. The official native installer defaults to `~/.grok/bin` (`%USERPROFILE%\.grok\bin` on Windows).
 
-Requires OxideTerm 2.2.2 or later. Grok and the plugin update independently; this plugin's `0.1.0` version does not identify the installed Grok version. The launch arguments follow the [official ACP registry entry](https://github.com/agentclientprotocol/registry/blob/main/grok-build/agent.json).
+Requires Taim 2.2.2 or later. Grok and the plugin update independently; this plugin's `0.1.0` version does not identify the installed Grok version. The launch arguments follow the [official ACP registry entry](https://github.com/agentclientprotocol/registry/blob/main/grok-build/agent.json).
 
 The ACP workflow builds and verifies six native platforms. On Unix the launcher replaces itself with Grok. On Windows an exit-owned process job retires the agent tree when the host stops the launcher. Authentication and sessions use the existing host ACP flow and Grok's implementation.
 

@@ -45,9 +45,9 @@ jobs:
         run: rustup target add wasm32-wasip1
       - name: Create standalone plugins
         run: |
-          node scripts/create-plugin.mjs generated-manifest --type manifest --id com.example.generated-manifest --name "Generated Manifest Plugin" --author "OxideTerm CI" --host-range ">=2.0.0"
-          node scripts/create-plugin.mjs generated-process --type process --id com.example.generated-process --name "Generated Process Plugin" --author "OxideTerm CI" --host-range ">=2.0.0"
-          node scripts/create-plugin.mjs generated-wasm --type wasm --id com.example.generated-wasm --name "Generated WASM Plugin" --author "OxideTerm CI" --host-range ">=2.0.0"
+          node scripts/create-plugin.mjs generated-manifest --type manifest --id com.example.generated-manifest --name "Generated Manifest Plugin" --author "Taim CI" --host-range ">=2.0.0"
+          node scripts/create-plugin.mjs generated-process --type process --id com.example.generated-process --name "Generated Process Plugin" --author "Taim CI" --host-range ">=2.0.0"
+          node scripts/create-plugin.mjs generated-wasm --type wasm --id com.example.generated-wasm --name "Generated WASM Plugin" --author "Taim CI" --host-range ">=2.0.0"
       - name: Validate standalone plugins
         run: |
           npm --prefix generated-manifest run check

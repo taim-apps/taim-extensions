@@ -1,10 +1,10 @@
 {
-  "id": "com.oxideterm.language.ocaml",
+  "id": "com.taim.language.ocaml",
   "name": "OCaml Language Support",
   "version": "0.1.0",
   "description": "Syntax highlighting for OCaml files.",
-  "author": "OxideTerm",
-  "repository": "https://github.com/AnalyseDeCircuit/oxideterm-plugins/tree/main/plugins/language-ocaml",
+  "author": "Taim",
+  "repository": "https://github.com/taim-apps/taim-extensions/tree/main/plugins/language-ocaml",
   "runtime": {
     "kind": "language",
     "entry": "parser.wasm"

@@ -1,10 +1,10 @@
 {
-  "id": "com.oxideterm.language.css",
+  "id": "com.taim.language.css",
   "name": "CSS Language Support",
   "version": "0.1.0",
   "description": "Syntax highlighting and folding for CSS.",
-  "author": "OxideTerm",
-  "repository": "https://github.com/AnalyseDeCircuit/oxideterm-plugins/tree/main/plugins/language-css",
+  "author": "Taim",
+  "repository": "https://github.com/taim-apps/taim-extensions/tree/main/plugins/language-css",
   "runtime": {
     "kind": "language",
     "entry": "parser.wasm"

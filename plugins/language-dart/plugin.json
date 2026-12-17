@@ -1,10 +1,10 @@
 {
-  "id": "com.oxideterm.language.dart",
+  "id": "com.taim.language.dart",
   "name": "Dart Language Support",
   "version": "0.1.0",
   "description": "Syntax highlighting for Dart files.",
-  "author": "OxideTerm",
-  "repository": "https://github.com/AnalyseDeCircuit/oxideterm-plugins/tree/main/plugins/language-dart",
+  "author": "Taim",
+  "repository": "https://github.com/taim-apps/taim-extensions/tree/main/plugins/language-dart",
   "runtime": {
     "kind": "language",
     "entry": "parser.wasm"

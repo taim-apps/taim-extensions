@@ -1,10 +1,10 @@
 {
-  "id": "com.oxideterm.language.typescript",
+  "id": "com.taim.language.typescript",
   "name": "TypeScript Language Support",
   "version": "0.1.0",
   "description": "Syntax highlighting and folding for TypeScript.",
-  "author": "OxideTerm",
-  "repository": "https://github.com/AnalyseDeCircuit/oxideterm-plugins/tree/main/plugins/language-typescript",
+  "author": "Taim",
+  "repository": "https://github.com/taim-apps/taim-extensions/tree/main/plugins/language-typescript",
   "runtime": {
     "kind": "language",
     "entry": "parser.wasm"

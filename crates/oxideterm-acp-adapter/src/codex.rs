@@ -42,7 +42,7 @@ pub(super) async fn discover_codex_models(
             json!({
                 "clientInfo": {
                     "name": "oxideterm",
-                    "title": "OxideTerm",
+                    "title": "Taim",
                     "version": env!("CARGO_PKG_VERSION"),
                 },
                 "capabilities": { "experimentalApi": true },
@@ -535,7 +535,7 @@ async fn run_codex_app_server_turn(
             json!({
                 "clientInfo": {
                     "name": "oxideterm",
-                    "title": "OxideTerm",
+                    "title": "Taim",
                     "version": env!("CARGO_PKG_VERSION"),
                 },
                 "capabilities": {
@@ -803,7 +803,7 @@ async fn respond_to_codex_server_request(
     };
     let method = message.get("method").and_then(Value::as_str).unwrap_or("");
     // Approval and dynamic-tool callbacks are host authority boundaries. Until
-    // OxideTerm has a dedicated Codex permission UI, default to the least
+    // Taim has a dedicated Codex permission UI, default to the least
     // privileged response rather than implicitly granting app-server requests.
     match method {
         "item/commandExecution/requestApproval" => {
@@ -839,7 +839,7 @@ async fn respond_to_codex_server_request(
                         "success": false,
                         "contentItems": [{
                             "type": "inputText",
-                            "text": "OxideTerm Codex app-server bridge does not expose client dynamic tools yet.",
+                            "text": "Taim Codex app-server bridge does not expose client dynamic tools yet.",
                         }],
                     }),
                 )
@@ -1127,7 +1127,7 @@ mod tests {
         const MCP_URL: &str = "http://127.0.0.1:43127/mcp";
         const AUTHORIZATION: &str = "Bearer session-token";
         let server = McpServer::Http(
-            McpServerHttp::new("OxideTerm Application Tools", MCP_URL)
+            McpServerHttp::new("Taim Application Tools", MCP_URL)
                 .headers(vec![HttpHeader::new("Authorization", AUTHORIZATION)]),
         );
 

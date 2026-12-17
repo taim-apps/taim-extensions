@@ -30,12 +30,12 @@ for(const release of published) {
     const asset=release.assets.find(asset=>asset.name==='catalog-entry.json');
     if(!asset) continue;
     if(asset.size>1024*1024 || !/^[A-Za-z0-9_.-]+$/.test(release.tag_name)) throw new Error('Invalid release metadata asset');
-    const temporary=fs.mkdtempSync(path.join(os.tmpdir(),'oxideterm-catalog-sync-'));
+    const temporary=fs.mkdtempSync(path.join(os.tmpdir(),'taim-catalog-sync-'));
     try {
       gh(['release','download',release.tag_name,'--repo',values.repository,'--pattern','catalog-entry.json','--dir',temporary]);
       const entry=JSON.parse(fs.readFileSync(path.join(temporary,'catalog-entry.json')));
       if(withdrawn.has(entry.id)) continue;
-      validateRegistry({version:1,plugins:[entry]});
+      validateRegistry({plugins:[entry]});
       const known=catalog.plugins.find(plugin=>plugin.id===entry.id);
       const missing=(entry.releases??[]).filter(record=>!known?.releases?.some(stored=>stored.version===record.version));
       if(!missing.length && known) continue;
@@ -59,7 +59,7 @@ for(const release of published) {
         manifest??=packaged;
         packageArguments.push(`${pkg.target}=${file}`);
       }
-      const verifiedEntry=recordRelease({version:1,plugins:[]},manifest,base,packageArguments).plugins[0];
+      const verifiedEntry=recordRelease({plugins:[]},manifest,base,packageArguments).plugins[0];
       const verified=verifiedEntry.releases[0];
       const byTarget=packages=>[...packages].sort((a,b)=>a.target.localeCompare(b.target));
       if(!isDeepStrictEqual(byTarget(verified.packages),byTarget(record.packages))) throw new Error('Uploaded asset checksum or size differs from catalog record');

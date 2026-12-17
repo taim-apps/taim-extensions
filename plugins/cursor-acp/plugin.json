@@ -1,11 +1,11 @@
 {
-  "id": "com.oxideterm.acp.cursor",
+  "id": "com.taim.acp.cursor",
   "name": "Cursor",
   "version": "0.1.2",
-  "description": "Launch the installed Cursor CLI through ACP, including question selection and plan approval in OxideTerm chat.",
-  "author": "OxideTerm",
+  "description": "Launch the installed Cursor CLI through ACP, including question selection and plan approval in Taim chat.",
+  "author": "Taim",
   "license": "GPL-3.0-only",
-  "repository": "https://github.com/AnalyseDeCircuit/oxideterm-plugins/tree/main/plugins/cursor-acp",
+  "repository": "https://github.com/taim-apps/taim-extensions/tree/main/plugins/cursor-acp",
   "tags": [
     "acp"
   ],

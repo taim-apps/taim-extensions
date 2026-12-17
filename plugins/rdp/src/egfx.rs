@@ -123,7 +123,7 @@ pub(super) fn new_egfx_channel(
     let bridge = EgfxSessionBridge {
         renderer: Some(renderer.clone()),
     };
-    let handler = OxideTermGraphicsPipelineHandler {
+    let handler = TaimGraphicsPipelineHandler {
         renderer,
         output_tx,
         reported_lock_failure: false,
@@ -136,14 +136,14 @@ pub(super) fn new_egfx_channel(
     )
 }
 
-struct OxideTermGraphicsPipelineHandler {
+struct TaimGraphicsPipelineHandler {
     renderer: Arc<Mutex<EgfxRenderer>>,
     output_tx: ClientRdpOutputSender,
     reported_lock_failure: bool,
     h264_available: bool,
 }
 
-impl OxideTermGraphicsPipelineHandler {
+impl TaimGraphicsPipelineHandler {
     fn update_renderer(&mut self, update: impl FnOnce(&mut EgfxRenderer) -> Result<(), String>) {
         let Ok(mut renderer) = self.renderer.lock() else {
             if !self.reported_lock_failure {
@@ -165,7 +165,7 @@ impl OxideTermGraphicsPipelineHandler {
     }
 }
 
-impl GraphicsPipelineHandler for OxideTermGraphicsPipelineHandler {
+impl GraphicsPipelineHandler for TaimGraphicsPipelineHandler {
     fn capabilities(&self) -> Vec<CapabilitySet> {
         let mut capabilities = Vec::with_capacity(2);
         if self.h264_available {
@@ -327,7 +327,7 @@ impl EgfxRenderer {
                 if flags.contains(CapabilitiesV81Flags::AVC420_ENABLED) => {}
             _ => {
                 return Err(
-                    "RDP server confirmed an EGFX capability OxideTerm did not advertise."
+                    "RDP server confirmed an EGFX capability Taim did not advertise."
                         .to_string(),
                 );
             }
@@ -1178,7 +1178,7 @@ mod tests {
         ] {
             let (output_tx, _output_rx) = client_rdp_output_channel(4);
             let renderer = Arc::new(Mutex::new(EgfxRenderer::new(output_tx.clone())));
-            let handler = OxideTermGraphicsPipelineHandler {
+            let handler = TaimGraphicsPipelineHandler {
                 renderer,
                 output_tx,
                 reported_lock_failure: false,

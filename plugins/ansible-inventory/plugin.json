@@ -1,9 +1,9 @@
 {
-  "id": "com.oxideterm.sources.ansible",
+  "id": "com.taim.sources.ansible",
   "name": "Ansible Inventory",
   "version": "0.1.1",
   "description": "Discover SSH hosts using Ansible inventory and prepare native connections.",
-  "author": "OxideTerm",
+  "author": "Taim",
   "license": "MIT",
   "runtime": {
     "kind": "process",

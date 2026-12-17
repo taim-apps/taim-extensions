@@ -1,9 +1,9 @@
 {
-  "id": "com.oxideterm.preview.redb",
+  "id": "com.taim.preview.redb",
   "name": "redb Preview",
   "version": "0.1.0",
-  "description": "redb Preview for OxideTerm.",
-  "author": "OxideTerm",
+  "description": "redb Preview for Taim.",
+  "author": "Taim",
   "runtime": {
     "kind": "process",
     "entry": "bin/plugin"

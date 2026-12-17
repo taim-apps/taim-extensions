@@ -1,5 +1,5 @@
 {
-  "name": "oxideterm-plugin-catalog",
+  "name": "taim-plugin-catalog",
   "private": true,
   "type": "module",
   "engines": { "node": ">=22" },

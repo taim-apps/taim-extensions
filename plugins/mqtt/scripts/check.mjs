@@ -10,5 +10,5 @@ for (const [locale, dictionary] of Object.entries(manifest.contributes.connectio
 }
 assert.equal(manifest.engines.oxideterm, '>2.2.4');
 assert.equal(manifest.runtime.kind, 'process');
-assert.equal(manifest.id, 'com.oxideterm.mqtt');
+assert.equal(manifest.id, 'com.taim.mqtt');
 console.log('MQTT manifest and all 11 locale dictionaries checked.');

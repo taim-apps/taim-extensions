@@ -1,0 +1,15 @@
+{
+  "id": "com.taim.preview.certificate",
+  "listedAt": "2026-10-05T04:31:45.000Z",
+  "name": "Certificate Viewer",
+  "description": "Inspect certificates in PEM and DER files without displaying private keys.",
+  "author": "Taim",
+  "license": "MIT",
+  "licenseUrl": "https://github.com/taim-apps/taim-extensions/blob/main/plugins/certificate-preview/LICENSE",
+  "homepage": "https://github.com/taim-apps/taim-extensions/tree/main/plugins/certificate-preview",
+  "tags": [
+    "preview"
+  ],
+  "updatedAt": "2026-10-05T04:29:31.734Z",
+  "order": 25
+}

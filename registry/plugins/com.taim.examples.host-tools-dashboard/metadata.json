@@ -1,0 +1,19 @@
+{
+  "id": "com.taim.examples.host-tools-dashboard",
+  "listedAt": "2026-08-16T13:09:58.000Z",
+  "name": "Workspace Dashboard",
+  "description": "Continue recent work, follow active tasks, and handle workspace issues in one place.",
+  "author": "AnalyseDeCircuit",
+  "license": "GPL-3.0-only",
+  "licenseUrl": "https://github.com/taim-apps/taim-extensions/blob/main/plugins/host-tools-dashboard/LICENSE",
+  "tags": [
+    "workspace"
+  ],
+  "capabilitiesSummary": [
+    "Recent work and pinned shortcuts",
+    "Active tasks and workspace issues"
+  ],
+  "homepage": "https://github.com/taim-apps/taim-extensions/tree/main/plugins/host-tools-dashboard",
+  "updatedAt": "2026-10-05T11:06:26.799Z",
+  "order": 0
+}

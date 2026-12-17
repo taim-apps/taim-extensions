@@ -58,8 +58,8 @@ function starterTabSchema() {
   return {
     componentVersion: 1,
     kind: "form",
-    title: "OxideTerm Starter Plugin",
-    description: "This interface is rendered and themed by OxideTerm.",
+    title: "Taim Starter Plugin",
+    description: "This interface is rendered and themed by Taim.",
     sections: [
       {
         id: "starter-content",

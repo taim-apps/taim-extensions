@@ -1,0 +1,15 @@
+{
+  "id": "com.taim.remote-desktop.vnc",
+  "listedAt": "2026-10-05T15:46:16.000Z",
+  "name": "VNC",
+  "description": "VNC connections using Taim's native viewer, clipboard, audio and SSH gateways.",
+  "author": "Taim",
+  "license": "GPL-3.0-only",
+  "licenseUrl": "https://github.com/taim-apps/taim-extensions/blob/main/plugins/vnc/LICENSE",
+  "homepage": "https://github.com/taim-apps/taim-extensions/tree/main/plugins/vnc",
+  "tags": [
+    "remote-connections"
+  ],
+  "updatedAt": "2026-10-05T15:45:21.510Z",
+  "order": 34
+}

@@ -69,7 +69,7 @@ try {
   });
   const initialized = await request('initialize', { protocolVersion: 1, clientCapabilities: {}, clientInfo: { name: 'package-verifier', version: '1' } });
   assert.equal(initialized.protocolVersion, 1);
-  assert.equal(initialized.agentInfo.name, plugin === 'codex-acp' ? 'OxideTerm Codex ACP Adapter' : 'OxideTerm Claude Code ACP Adapter');
+  assert.equal(initialized.agentInfo.name, plugin === 'codex-acp' ? 'Taim Codex ACP Adapter' : 'Taim Claude Code ACP Adapter');
   const session = await request('session/new', { cwd: temporary, mcpServers: [] });
   if (plugin === 'codex-acp') {
     assert.equal(session.configOptions[0].currentValue, 'fixture-model');

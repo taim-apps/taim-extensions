@@ -75,7 +75,7 @@ body:
   - type: input
     id: host_version_range
     attributes:
-      label: Supported OxideTerm range / 宿主兼容范围
+      label: Supported Taim range / 宿主兼容范围
       description: Must match engines.oxideterm in the released plugin.json. / 必须与发布包中 plugin.json 的 engines.oxideterm 一致。
       placeholder: ">=2.3.0, <3.0.0"
     validations:

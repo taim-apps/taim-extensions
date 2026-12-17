@@ -2,8 +2,8 @@ import fs from 'node:fs';
 import { sectionsIn } from './issue-quality.mjs';
 
 const labels = {
-  'catalog: listed': ['1a7f37', 'The plugin ID is in the published v2 marketplace.'],
-  'catalog: not listed': ['d4c5f9', 'The plugin ID is not in the published v2 marketplace.'],
+  'catalog: listed': ['1a7f37', 'The plugin ID is in the published marketplace.'],
+  'catalog: not listed': ['d4c5f9', 'The plugin ID is not in the published marketplace.'],
   'catalog: version missing': ['fbca04', 'This update requests a version not in the published release history.'],
 };
 
@@ -28,7 +28,7 @@ export function listingLabels(issue, catalog, versionsOf) {
 export async function syncListingLabels({ github, context }) {
   const api = github.rest.issues;
   const repo = context.repo;
-  const root = new URL('../registry/v2/', import.meta.url);
+  const root = new URL('../registry/', import.meta.url);
   const read = file => JSON.parse(fs.readFileSync(new URL(file, root), 'utf8'));
   const catalog = new Map(read('index.json').plugins.map(p => [p.id, p]));
   const histories = new Map();

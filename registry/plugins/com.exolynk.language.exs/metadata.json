@@ -19,11 +19,5 @@
   },
   "updatedAt": "2026-11-27T06:21:20.082Z",
   "listedAt": "2026-11-27T06:21:20.091Z",
-  "latestReleaseAt": "2026-12-16T09:40:37.252Z",
-  "order": 69,
-  "version": "0.1.0",
-  "engines": {
-    "taim": ">=0.0.1"
-  },
-  "minTaimVersion": "0.0.1"
+  "order": 69
 }

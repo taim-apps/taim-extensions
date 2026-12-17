@@ -13,9 +13,9 @@ const release = version => ({version,engines:{taim:'>=0.0.1'},packages:[{
   target:'any',downloadUrl:`https://example.com/releases/${version}/plugin.zip`,checksum:'a'.repeat(64),size:128,
 }]});
 const plugin = id => ({id,name:id,version:'0.1.0',engines:{taim:'>=0.0.1'},tags:['utilities'],packages:release('0.1.0').packages,releases:[release('0.1.0')]});
-const initial = {version:1,plugins:[plugin('com.example.z'),plugin('com.example.a')]};
+const initial = {plugins:[plugin('com.example.z'),plugin('com.example.a')]};
 
-test('generation publishes plugin metadata, releases and corrections to v2 history', t => {
+test('generation publishes plugin metadata, releases and corrections to plugin history', t => {
   const root=fs.mkdtempSync(path.join(os.tmpdir(),'taim-catalog-'));
   t.after(()=>fs.rmSync(root,{recursive:true,force:true}));
   const source=path.join(root,'sources');
@@ -33,18 +33,18 @@ test('generation publishes plugin metadata, releases and corrections to v2 histo
   importCatalogEntry(updated,source);
   importCatalogEntry(plugin('com.example.new'),source);
   generateCatalog({directory:source,output});
-  const summary=JSON.parse(fs.readFileSync(path.join(output,'v2/index.json')));
+  const summary=JSON.parse(fs.readFileSync(path.join(output,'index.json')));
   assert.equal(summary.plugins[0].license,'MIT');
   assert.equal(summary.plugins[0].licenseUrl,'https://example.com/LICENSE');
   assert.deepEqual(summary.plugins[0].language,updated.language);
   assert.deepEqual(summary.plugins.map(entry=>[entry.id,entry.version]),[['com.example.z','0.2.0'],['com.example.a','0.1.0'],['com.example.new','0.1.0']]);
   const referenced=summary.plugins[0].history.checksum.slice('sha256:'.length);
-  const history=JSON.parse(fs.readFileSync(path.join(output,'v2/plugins/com.example.z',referenced+'.json')));
+  const history=JSON.parse(fs.readFileSync(path.join(output,'history/com.example.z',referenced+'.json')));
   assert.equal(history.license,'MIT');
   assert.equal(history.licenseUrl,'https://example.com/LICENSE');
   assert.deepEqual(history.language,updated.language);
   assert.deepEqual(history.releases[0].compatibilityCorrections,updated.releases[0].compatibilityCorrections);
-  fs.writeFileSync(path.join(output,'v2/index.json'),'{}');
+  fs.writeFileSync(path.join(output,'index.json'),'{}');
   assert.throws(()=>generateCatalog({directory:source,output,check:true}),/stale/);
 });
 
@@ -72,30 +72,29 @@ test('sorting dates separate initial listing, version publication and metadata e
   assert.equal(entry.updatedAt,'2099-01-01T00:00:00Z');
   assert.equal(entry.listedAt,'2026-01-01T00:00:00Z');
   assert.equal(entry.latestReleaseAt,'2026-02-02T00:00:00Z');
-  const summary=JSON.parse(catalogOutputs(loadCatalogSources(root)).get('v2/index.json')).plugins[0];
+  const summary=JSON.parse(catalogOutputs(loadCatalogSources(root)).get('index.json')).plugins[0];
   assert.equal(summary.listedAt,entry.listedAt);
   assert.equal(summary.latestReleaseAt,entry.latestReleaseAt);
 });
 
-test('v2 history can grow beyond the old full-index size limit', () => {
+test('plugin history can grow beyond the old full-index size limit', () => {
   const expanded=structuredClone(initial.plugins[0]);
   expanded.releases.push(...Array.from({length:6000},(_,index)=>release(`0.2.${index}`)));
-  assert.ok(Buffer.byteLength(JSON.stringify({version:1,plugins:[expanded]},null,2))>2*1024*1024);
-  const files=catalogOutputs({version:1,plugins:[expanded]});
-  const index=JSON.parse(files.get('v2/index.json'));
+  assert.ok(Buffer.byteLength(JSON.stringify({plugins:[expanded]},null,2))>2*1024*1024);
+  const files=catalogOutputs({plugins:[expanded]});
+  const index=JSON.parse(files.get('index.json'));
   assert.equal(index.plugins[0].version,'0.2.5999');
   assert.ok(index.plugins[0].history.size>2*1024*1024);
 });
 
-test('migration preserves the catalog contract and v2 binds summaries to immutable histories', t => {
+test('migration preserves the catalog contract and summaries bind to immutable histories', t => {
   const root=fs.mkdtempSync(path.join(os.tmpdir(),'taim-catalog-'));
   t.after(()=>fs.rmSync(root,{recursive:true,force:true}));
   const source=path.join(root,'sources');
   migrateCatalog(initial,source);
   assert.deepEqual(loadCatalogSources(source),initial);
   const files=catalogOutputs(initial);
-  const compact=JSON.parse(files.get('v2/index.json'));
-  assert.equal(compact.version,2);
+  const compact=JSON.parse(files.get('index.json'));
   assert.deepEqual(compact.plugins.map(entry=>entry.id),['com.example.z','com.example.a']);
   for(const entry of compact.plugins) {
     assert.equal(entry.packages,undefined);
@@ -109,7 +108,7 @@ test('migration preserves the catalog contract and v2 binds summaries to immutab
   const output=path.join(root,'generated');
   generateCatalog({directory:source,output});
   generateCatalog({directory:source,output,check:true});
-  fs.writeFileSync(path.join(output,'v2/index.json'),'{}');
+  fs.writeFileSync(path.join(output,'index.json'),'{}');
   assert.throws(()=>generateCatalog({directory:source,output,check:true}),/stale/);
 });
 
@@ -151,7 +150,7 @@ test('publisher catches up multiple versions, validates uploaded bytes, and entr
   fs.copyFileSync(new URL('../registry/categories.json',import.meta.url),path.join(root,'registry/categories.json'));
   fs.symlinkSync(path.resolve(import.meta.dirname,'../node_modules'),path.join(root,'node_modules'),'dir');
   const repository='example/plugins';
-  let producer={version:1,plugins:[]};
+  let producer={plugins:[]};
   const releases=[];
   function publish(version, day, {staleProducer=false}={}) {
     const tag=`demo-v${version}`;
@@ -165,7 +164,7 @@ test('publisher catches up multiple versions, validates uploaded bytes, and entr
     }
     const file=path.join(directory,`demo-${version}-any.zip`);
     fs.writeFileSync(file,zipSync({'plugin.json':strToU8(JSON.stringify(manifest)),'payload.txt':strToU8('payload-unchanged')},{level:0}));
-    const baseline = staleProducer ? {version:1,plugins:[]} : producer;
+    const baseline = staleProducer ? {plugins:[]} : producer;
     const generated = recordRelease(baseline,manifest,`https://github.com/${repository}/releases/download/${tag}`,[`any=${file}`]);
     if(!staleProducer) producer = generated;
     const entry=generated.plugins[0];
@@ -203,15 +202,15 @@ else throw new Error('Unexpected gh command');
   execFileSync('git',['config','user.email','catalog-test@example.invalid'],{cwd:root});
   execFileSync('git',['config','commit.gpgsign','false'],{cwd:root});
   execFileSync('git',['add','registry'],{cwd:root});
-  execFileSync('git',['commit','--no-verify','-m','Published v2 fixture'],{cwd:root,stdio:'ignore'});
+  execFileSync('git',['commit','--no-verify','-m','Published catalog fixture'],{cwd:root,stdio:'ignore'});
   const baseline=execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim();
   const validate=()=>execFileSync(process.execPath,[path.join(root,'scripts/validate-registry.mjs')],{cwd:root,env:{...environment,REGISTRY_BASE_REF:baseline},encoding:'utf8',stdio:['ignore','pipe','pipe']});
   assert.match(validate(),/Validated 1 Taim plugin entries/);
-  const publishedSummary=JSON.parse(fs.readFileSync(path.join(root,'registry/v2/index.json'))).plugins[0];
-  const historyFile=path.join(root,'registry/v2/plugins',publishedSummary.id,publishedSummary.history.checksum.slice('sha256:'.length)+'.json');
+  const publishedSummary=JSON.parse(fs.readFileSync(path.join(root,'registry/index.json'))).plugins[0];
+  const historyFile=path.join(root,'registry/history',publishedSummary.id,publishedSummary.history.checksum.slice('sha256:'.length)+'.json');
   const historicalBytes=fs.readFileSync(historyFile);
   fs.rmSync(historyFile);
-  assert.throws(validate,/Published v2 history artifacts cannot be deleted/);
+  assert.throws(validate,/Published history artifacts cannot be deleted/);
   fs.writeFileSync(historyFile,historicalBytes);
   const originalSource=fs.readFileSync(path.join(root,'registry/plugins/com.example.demo/releases/2.0.0.json'));
   const changedSource=JSON.parse(originalSource);
@@ -238,10 +237,10 @@ else throw new Error('Unexpected gh command');
     id:'com.example.demo',reason:'Replaced by separate packages',withdrawnAt:'2026-10-14T00:00:00Z',
   }]));
   fs.rmSync(path.join(root,'registry/plugins/com.example.demo'),{recursive:true});
-  fs.rmSync(path.join(root,'registry/v2/plugins/com.example.demo'),{recursive:true});
+  fs.rmSync(path.join(root,'registry/history/com.example.demo'),{recursive:true});
   generateCatalog({directory:path.join(root,'registry/plugins'),output:path.join(root,'registry')});
   assert.match(validate(),/Validated 0 Taim plugin entries/);
   assert.match(sync(),/Imported 0 unpublished/);
   assert.deepEqual(loadCatalogSources(path.join(root,'registry/plugins')).plugins,[]);
-  assert.deepEqual(JSON.parse(fs.readFileSync(path.join(root,'registry/v2/index.json'))).plugins,[]);
+  assert.deepEqual(JSON.parse(fs.readFileSync(path.join(root,'registry/index.json'))).plugins,[]);
 });

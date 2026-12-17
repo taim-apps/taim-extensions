@@ -1,0 +1,15 @@
+{
+  "id": "com.taim.acp.claude-code",
+  "listedAt": "2026-10-05T15:46:16.000Z",
+  "name": "Claude Code",
+  "description": "Connect the local Claude Code CLI to Taim through ACP, with streaming output and resumable sessions.",
+  "author": "Taim",
+  "license": "GPL-3.0-only",
+  "licenseUrl": "https://github.com/taim-apps/taim-extensions/blob/main/plugins/claude-code-acp/LICENSE",
+  "homepage": "https://github.com/taim-apps/taim-extensions/tree/main/plugins/claude-code-acp",
+  "tags": [
+    "acp"
+  ],
+  "updatedAt": "2026-10-05T15:45:21.499Z",
+  "order": 33
+}

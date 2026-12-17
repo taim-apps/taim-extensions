@@ -13,7 +13,7 @@
 
 ## 安装与使用
 
-需要 OxideTerm 2.2.3 或更高版本。在“设置 → 外观 → 获取更多背景”打开插件市场，安装 Dawn Mist，再返回素材库选择晨雾。
+需要 Taim 2.2.3 或更高版本。在“设置 → 外观 → 获取更多背景”打开插件市场，安装 Dawn Mist，再返回素材库选择晨雾。
 
 安装不会改变当前外观。素材导入当前配置的数据目录，便携版使用自己的数据目录；卸载插件后已导入的视频仍保留，可在素材库单独删除。已安装旧双背景包的用户无须重复安装同一张背景。
 
@@ -21,4 +21,4 @@
 
 在本目录运行 `npm run check` 检查实际视频，使用 `npm run package:unix` 或 `npm run package:windows` 生成只含这一张背景的跨平台 ZIP。各背景拥有独立插件标识和版本，发行标签为 `background-dawn-mist-v1.0.0`。
 
-视频由 OxideTerm Contributors 原创，按 CC BY 4.0 授权；完整许可见 [LICENSE](LICENSE)。
+视频由 Taim Contributors 原创，按 CC BY 4.0 授权；完整许可见 [LICENSE](LICENSE)。

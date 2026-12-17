@@ -1,6 +1,6 @@
 # SPICE Remote Desktop Plugin
 
-Native SPICE virtual machine console plugin for OxideTerm powered by [OxideSpice](https://github.com/AnalyseDeCircuit/OxideSpice).
+Native SPICE virtual machine console plugin for Taim powered by [OxideSpice](https://github.com/AnalyseDeCircuit/OxideSpice).
 
 ## Capabilities
 - Native SPICE display (LZ / GLZ / QUIC / LZ4 / JPEG / MJPEG), hardware cursor shapes, dynamic resize and multi-monitor layout

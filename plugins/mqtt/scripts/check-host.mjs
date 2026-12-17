@@ -6,7 +6,7 @@ import { execFileSync } from 'node:child_process';
 const root = fileURLToPath(new URL('..', import.meta.url));
 const host = path.resolve(process.argv[2] ?? '');
 if (!process.argv[2] || !fs.existsSync(path.join(host, 'crates/oxideterm-plugin-registry/Cargo.toml'))) {
-  throw new Error('Usage: node scripts/check-host.mjs /path/to/OxideTerm');
+  throw new Error('Usage: node scripts/check-host.mjs /path/to/Taim');
 }
 const dir = path.join(root, 'target/host-contract-check');
 fs.mkdirSync(path.join(dir, 'src'), { recursive: true });

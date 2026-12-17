@@ -2,7 +2,7 @@
 
 [English](README.en.md)
 
-在 OxideTerm 中订阅、查看和发布 MQTT 消息，可与串口或 SSH 终端分屏使用。
+在 Taim 中订阅、查看和发布 MQTT 消息，可与串口或 SSH 终端分屏使用。
 
 ## 使用
 
@@ -24,7 +24,7 @@
 - 保存的连接配置、凭据安全存储、云同步及 `.oxide` 导入导出由宿主负责；凭据同步遵循宿主开关。
 - 首版不提供 MQTT 5、WebSocket、双向 TLS、自动发布或服务器管理接口。
 
-**需要包含插件连接与持续推送能力、版本高于 2.2.4 的 OxideTerm。正式版 2.2.4 不兼容。** 开发中的宿主即使已有代码，版本仍为 2.2.4 时也会被版本门槛阻止；不要降低正式插件的兼容范围。
+**需要包含插件连接与持续推送能力、版本高于 2.2.4 的 Taim。正式版 2.2.4 不兼容。** 开发中的宿主即使已有代码，版本仍为 2.2.4 时也会被版本门槛阻止；不要降低正式插件的兼容范围。
 
 ## 构建与验证
 
@@ -34,7 +34,7 @@
 npm ci --ignore-scripts
 npm run check
 npm test
-node scripts/check-host.mjs /path/to/OxideTerm
+node scripts/check-host.mjs /path/to/Taim
 npm run package
 node scripts/verify-package.mjs
 ```

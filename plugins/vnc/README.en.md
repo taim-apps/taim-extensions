@@ -1,8 +1,8 @@
 # VNC
 
-An independently updated remote desktop engine. Install and enable it, then use the existing connection form. OxideTerm owns the native viewer, input, credentials and SSH gateway.
+An independently updated remote desktop engine. Install and enable it, then use the existing connection form. Taim owns the native viewer, input, credentials and SSH gateway.
 
-Requires OxideTerm >2.2.1. Native x64 and ARM64 packages for macOS, Linux and Windows.
+Requires Taim >2.2.1. Native x64 and ARM64 packages for macOS, Linux and Windows.
 
 From the repository root with Rust 1.97.0, run node scripts/build-remote-desktop.mjs vnc followed by node scripts/verify-remote-desktop.mjs vnc.
 
@@ -10,6 +10,6 @@ Choose direct, SOCKS5, UltraVNC Mode II repeater, or reverse listening according
 
 RealVNC RSA-AES supports 128- and 256-bit keys. Compare the server’s public-key fingerprint on first connection. Authentication-only RA2ne and RAne256 leave the desktop unencrypted and require legacy mode and confirmation for each session.
 
-For local development, place the `OxideTerm` checkout next to this repository and use the matching host and helper.
+For local development, place the `Taim` checkout next to this repository and use the matching host and helper.
 
 License: GPL-3.0-only.

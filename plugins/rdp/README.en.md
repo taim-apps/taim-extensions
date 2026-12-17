@@ -1,8 +1,8 @@
 # RDP
 
-An independently updated remote desktop engine. Install and enable it, then use the existing connection form. OxideTerm owns the native viewer, input, credentials and SSH gateway.
+An independently updated remote desktop engine. Install and enable it, then use the existing connection form. Taim owns the native viewer, input, credentials and SSH gateway.
 
-Requires OxideTerm >2.2.1. Native x64 and ARM64 packages for macOS, Linux and Windows.
+Requires Taim >2.2.1. Native x64 and ARM64 packages for macOS, Linux and Windows.
 
 ## 0.1.3
 
@@ -21,7 +21,7 @@ The connection form accepts a domain, start program and working directory, inclu
 
 In the RDP connection form, choose a read-only folder to expose as `\\tsclient\Shared` for this connection. Saving, exporting or reopening the profile does not share the folder. Enable **Share the default printer** to send print jobs to the local queue. macOS and Linux use CUPS `lp`; Windows uses the default spooler queue and requires a matching printer driver on the remote server.
 
-For local development, place the `OxideTerm` checkout next to this repository and use the matching host and helper.
+For local development, place the `Taim` checkout next to this repository and use the matching host and helper.
 
 On macOS and Linux, a concurrent local save takes precedence over restoring a file after a failed remote deletion. If the original name is taken, the preserved item keeps its name inside a hidden `.oxideterm-delete-<UUID>` folder in the same local directory.
 

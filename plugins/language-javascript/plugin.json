@@ -1,10 +1,10 @@
 {
-  "id": "com.oxideterm.language.javascript",
+  "id": "com.taim.language.javascript",
   "name": "JavaScript Language Support",
   "version": "0.1.0",
   "description": "Syntax highlighting and folding for JavaScript.",
-  "author": "OxideTerm",
-  "repository": "https://github.com/AnalyseDeCircuit/oxideterm-plugins/tree/main/plugins/language-javascript",
+  "author": "Taim",
+  "repository": "https://github.com/taim-apps/taim-extensions/tree/main/plugins/language-javascript",
   "runtime": {
     "kind": "language",
     "entry": "parser.wasm"

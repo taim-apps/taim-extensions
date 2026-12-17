@@ -1,7 +1,7 @@
 // Copyright (C) 2026 AnalyseDeCircuit
 // SPDX-License-Identifier: GPL-3.0-only
 
-//! Standalone Eternal Terminal v6 helper engine for the OxideTerm marketplace plugin.
+//! Standalone Eternal Terminal v6 helper engine for the Taim marketplace plugin.
 
 mod backed;
 mod client;

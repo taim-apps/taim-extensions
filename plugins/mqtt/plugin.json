@@ -1,5 +1,5 @@
 {
-  "id": "com.oxideterm.mqtt",
+  "id": "com.taim.mqtt",
   "name": "MQTT Workbench",
   "version": "0.1.1",
   "description": "Subscribe, inspect and publish MQTT messages beside your terminals.",

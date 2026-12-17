@@ -1,0 +1,26 @@
+{
+  "id": "com.taim.language.clojure",
+  "listedAt": "2026-10-07T06:17:26.000Z",
+  "name": "Clojure / ClojureScript Language Support",
+  "description": "Syntax highlighting for Clojure / ClojureScript files.",
+  "author": "Taim",
+  "homepage": "https://github.com/taim-apps/taim-extensions/tree/main/plugins/language-clojure",
+  "license": "Apache-2.0",
+  "tags": [
+    "language"
+  ],
+  "language": {
+    "id": "clojure",
+    "displayName": "Clojure / ClojureScript",
+    "grammarName": "clojure",
+    "extensions": [
+      "clj",
+      "cljs",
+      "cljc",
+      "edn",
+      "bb"
+    ]
+  },
+  "updatedAt": "2026-10-07T06:17:06.723Z",
+  "order": 61
+}

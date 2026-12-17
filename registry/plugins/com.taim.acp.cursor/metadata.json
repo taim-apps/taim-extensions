@@ -1,0 +1,15 @@
+{
+  "id": "com.taim.acp.cursor",
+  "listedAt": "2026-10-06T09:07:17.000Z",
+  "name": "Cursor",
+  "description": "Launch the installed Cursor CLI through ACP, including question selection and plan approval in Taim chat.",
+  "author": "Taim",
+  "license": "GPL-3.0-only",
+  "licenseUrl": "https://github.com/taim-apps/taim-extensions/blob/main/plugins/cursor-acp/LICENSE",
+  "homepage": "https://github.com/taim-apps/taim-extensions/tree/main/plugins/cursor-acp",
+  "tags": [
+    "acp"
+  ],
+  "updatedAt": "2026-10-06T09:06:49.211Z",
+  "order": 38
+}

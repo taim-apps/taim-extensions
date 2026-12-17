@@ -1,0 +1,15 @@
+{
+  "id": "com.taim.sources.tailscale",
+  "listedAt": "2026-10-05T04:31:45.000Z",
+  "name": "Tailscale Hosts",
+  "homepage": "https://github.com/taim-apps/taim-extensions/tree/main/plugins/tailscale-hosts",
+  "tags": [
+    "host-sources"
+  ],
+  "description": "Discover devices visible to the local Tailscale client and prepare SSH connections.",
+  "author": "Taim",
+  "license": "MIT",
+  "licenseUrl": "https://github.com/taim-apps/taim-extensions/blob/main/plugins/tailscale-hosts/LICENSE",
+  "updatedAt": "2026-10-05T11:06:26.726Z",
+  "order": 27
+}

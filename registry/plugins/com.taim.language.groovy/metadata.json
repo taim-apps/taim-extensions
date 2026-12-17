@@ -1,0 +1,29 @@
+{
+  "id": "com.taim.language.groovy",
+  "listedAt": "2026-10-07T06:17:00.000Z",
+  "name": "Groovy Language Support",
+  "description": "Syntax highlighting for Groovy files.",
+  "author": "Taim",
+  "homepage": "https://github.com/taim-apps/taim-extensions/tree/main/plugins/language-groovy",
+  "license": "Apache-2.0",
+  "tags": [
+    "language"
+  ],
+  "language": {
+    "id": "groovy",
+    "displayName": "Groovy",
+    "grammarName": "groovy",
+    "extensions": [
+      "groovy",
+      "gvy",
+      "gy",
+      "gsh",
+      "gradle"
+    ],
+    "fileNames": [
+      "Jenkinsfile"
+    ]
+  },
+  "updatedAt": "2026-10-07T06:16:36.268Z",
+  "order": 55
+}

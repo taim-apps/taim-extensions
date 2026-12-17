@@ -1,12 +1,12 @@
 <div align="center">
 
-# ⚡ OxideTerm Plugins
+# ⚡ Taim Plugins
 
-**[OxideTerm](https://github.com/AnalyseDeCircuit/oxideterm) 官方插件市场、开发模板与一方扩展仓库。**
+**[Taim](https://github.com/taim-apps/taim) 官方插件市场、开发模板与一方扩展仓库。**
 
 AI 编程 Agent (ACP) · RDP / VNC / Mosh · FIDO2 · 文件预览 · 43 种语言 · 4K 动态背景
 
-[![Validate plugin registry](https://github.com/AnalyseDeCircuit/oxideterm-plugins/actions/workflows/validate.yml/badge.svg)](https://github.com/AnalyseDeCircuit/oxideterm-plugins/actions/workflows/validate.yml)
+[![Validate plugin registry](https://github.com/taim-apps/taim-extensions/actions/workflows/validate.yml/badge.svg)](https://github.com/taim-apps/taim-extensions/actions/workflows/validate.yml)
 [![Marketplace](https://img.shields.io/badge/marketplace-69%20plugins-blue)](#插件市场一览)
 [![License](https://img.shields.io/badge/license-GPL--3.0-blue)](LICENSE)
 
@@ -14,13 +14,13 @@ AI 编程 Agent (ACP) · RDP / VNC / Mosh · FIDO2 · 文件预览 · 43 种语�
 [**安装插件**](#安装插件) ·
 [**5 分钟开发**](#五分钟创建插件) ·
 [**申请上架**](#发布到插件市场) ·
-[**插件开发文档**](https://github.com/AnalyseDeCircuit/oxideterm/blob/main/docs/user-guide/zh-Hans/plugin-development.md)
+[**插件开发文档**](https://github.com/taim-apps/taim/blob/main/docs/user-guide/zh-Hans/plugin-development.md)
 
 [English](README.md) | **简体中文**
 
 <br>
 
-<img src="https://raw.githubusercontent.com/AnalyseDeCircuit/oxideterm/main/docs/screenshots/plugin-manager.png" alt="OxideTerm 插件管理器" width="900">
+<img src="https://raw.githubusercontent.com/taim-apps/taim/main/docs/screenshots/plugin-manager.png" alt="Taim 插件管理器" width="900">
 
 </div>
 
@@ -28,7 +28,7 @@ AI 编程 Agent (ACP) · RDP / VNC / Mosh · FIDO2 · 文件预览 · 43 种语�
 
 ## 安装插件
 
-在 OxideTerm 中打开 **插件管理器 → 插件市场** 即可浏览与安装。
+在 Taim 中打开 **插件管理器 → 插件市场** 即可浏览与安装。
 
 应用会自动匹配当前操作系统、CPU 架构与主程序版本，校验安装包 SHA-256 与插件身份，并在启用前清晰展示插件申请的权限。
 
@@ -41,7 +41,7 @@ AI 编程 Agent (ACP) · RDP / VNC / Mosh · FIDO2 · 文件预览 · 43 种语�
 
 ### AI 编程 Agent（ACP）
 
-把你本地已经装好的 CLI 编程 Agent 直接接入 OxideTerm 原生 ACP 对话工作区，复用现有登录状态与配置：
+把你本地已经装好的 CLI 编程 Agent 直接接入 Taim 原生 ACP 对话工作区，复用现有登录状态与配置：
 
 | 插件 | 说明 | 源码 |
 | --- | --- | --- |
@@ -50,7 +50,7 @@ AI 编程 Agent (ACP) · RDP / VNC / Mosh · FIDO2 · 文件预览 · 43 种语�
 | **Cursor** | 通过 ACP 启动本地 Cursor Agent CLI | [`plugins/cursor-acp`](plugins/cursor-acp) |
 | **GitHub Copilot CLI** | 通过 ACP 启动官方 GitHub Copilot CLI | [`plugins/copilot-acp`](plugins/copilot-acp) |
 | **OpenCode** | 通过 ACP 启动已安装的 OpenCode CLI | [`plugins/opencode-acp`](plugins/opencode-acp) |
-| **Antigravity** | 在 OxideTerm 中接入 Antigravity ACP Agent | [`plugins/antigravity-acp`](plugins/antigravity-acp) |
+| **Antigravity** | 在 Taim 中接入 Antigravity ACP Agent | [`plugins/antigravity-acp`](plugins/antigravity-acp) |
 | **Grok Build** | 通过 ACP 接入 Grok Build | [`plugins/grok-acp`](plugins/grok-acp) |
 | **Qwen Code** | 通过 ACP 启动官方 Qwen Code CLI | [`plugins/qwen-code-acp`](plugins/qwen-code-acp) |
 | **Kimi CLI** | 通过 ACP 启动 Kimi CLI，复用已有登录状态 | [`plugins/kimi-acp`](plugins/kimi-acp) |
@@ -59,7 +59,7 @@ AI 编程 Agent (ACP) · RDP / VNC / Mosh · FIDO2 · 文件预览 · 43 种语�
 
 | 插件 | 说明 | 源码 |
 | --- | --- | --- |
-| **RDP** | 使用 OxideTerm 原生桌面视图、音频与剪贴板连接 RDP 远程桌面 | [`plugins/rdp`](plugins/rdp) |
+| **RDP** | 使用 Taim 原生桌面视图、音频与剪贴板连接 RDP 远程桌面 | [`plugins/rdp`](plugins/rdp) |
 | **VNC** | 使用原生桌面视图与剪贴板支持连接 VNC | [`plugins/vnc`](plugins/vnc) |
 | **Mosh** | 支持网络切换漫游的 Mosh 原生终端连接 | [`plugins/mosh`](plugins/mosh) |
 | **FIDO Security Key** | 使用 `ed25519-sk` 与 `ecdsa-sk` 硬件安全密钥进行 SSH 认证 | [`plugins/fido2`](plugins/fido2) |
@@ -85,7 +85,7 @@ AI 编程 Agent (ACP) · RDP / VNC / Mosh · FIDO2 · 文件预览 · 43 种语�
 
 ### 4K 动态背景
 
-专为 OxideTerm 原生窗口打造的原创 4K 循环动态背景：
+专为 Taim 原生窗口打造的原创 4K 循环动态背景：
 
 - [**Dawn Mist**](plugins/background-dawn-mist) — 暖白与青绿层次
 - [**Desert Gold**](plugins/background-desert-gold) — 沙色与流金光影
@@ -93,7 +93,7 @@ AI 编程 Agent (ACP) · RDP / VNC / Mosh · FIDO2 · 文件预览 · 43 种语�
 
 ### 语言高亮支持（43 种语言）
 
-为 OxideTerm 内置编辑器按需安装 Tree-sitter 语法高亮与代码折叠支持。构建配方与发布流程见[语言插件说明](docs/language-plugins.md)。
+为 Taim 内置编辑器按需安装 Tree-sitter 语法高亮与代码折叠支持。构建配方与发布流程见[语言插件说明](docs/language-plugins.md)。
 
 <details>
 <summary><b>展开查看全部 43 个语言插件</b></summary>
@@ -112,13 +112,13 @@ AI 编程 Agent (ACP) · RDP / VNC / Mosh · FIDO2 · 文件预览 · 43 种语�
 | [**Docker Discovery**](https://github.com/BilityLeu/oxideterm-discovery-plugins/tree/docker-v0.1.1/plugins/docker) | `BilityLeu` | 按 Compose 项目浏览运行中的容器，打开容器 Shell |
 | [**JumpServer Discovery**](https://github.com/BilityLeu/oxideterm-discovery-plugins/tree/jumpserver-v0.1.1/plugins/jumpserver) | `BilityLeu` | 浏览已授权资产，选择有权限的账号通过 SSH 连接 |
 
-收录申请：[市场尚未收录](https://github.com/AnalyseDeCircuit/oxideterm-plugins/issues?q=is%3Aissue+label%3A%22catalog%3A+not+listed%22) · [市场已收录](https://github.com/AnalyseDeCircuit/oxideterm-plugins/issues?q=is%3Aissue+label%3A%22catalog%3A+listed%22)。
+收录申请：[市场尚未收录](https://github.com/taim-apps/taim-extensions/issues?q=is%3Aissue+label%3A%22catalog%3A+not+listed%22) · [市场已收录](https://github.com/taim-apps/taim-extensions/issues?q=is%3Aissue+label%3A%22catalog%3A+listed%22)。
 
 ---
 
 ## 开发你的插件
 
-OxideTerm 插件界面由宿主原生渲染——主题、焦点、权限与敏感数据边界统一由 OxideTerm 负责，插件只需通过清单与类型化协议声明能力与交互。
+Taim 插件界面由宿主原生渲染——主题、焦点、权限与敏感数据边界统一由 Taim 负责，插件只需通过清单与类型化协议声明能力与交互。
 
 | 形态 | 适用场景 | 模板 |
 | --- | --- | --- |
@@ -131,17 +131,17 @@ OxideTerm 插件界面由宿主原生渲染——主题、焦点、权限与敏�
 需要 Git 与 Node.js 22 或更新版本（开发 WASM 插件还需 Rust 与 `wasm32-wasip1` target）。
 
 ```bash
-git clone https://github.com/AnalyseDeCircuit/oxideterm-plugins.git
-cd oxideterm-plugins
+git clone https://github.com/taim-apps/taim-extensions.git
+cd taim-extensions
 npm ci --ignore-scripts
 
-node scripts/create-plugin.mjs ../my-oxideterm-plugin \
+node scripts/create-plugin.mjs ../my-taim-plugin \
   --type process \
   --id com.example.my-plugin \
   --name "My Plugin" \
   --author "Your Name"
 
-cd ../my-oxideterm-plugin
+cd ../my-taim-plugin
 npm run check
 ```
 
@@ -157,7 +157,7 @@ npm run check && npm run package:unix
 npm run check; npm run package:windows
 ```
 
-三套模板均自带双语说明、校验脚本、打包命令、MIT 许可证与基于 tag 触发的 GitHub Release 工作流。完整宿主 API 与原生组件用法请见[插件开发文档](https://github.com/AnalyseDeCircuit/oxideterm/blob/main/docs/user-guide/zh-Hans/plugin-development.md)。
+三套模板均自带双语说明、校验脚本、打包命令、MIT 许可证与基于 tag 触发的 GitHub Release 工作流。完整宿主 API 与原生组件用法请见[插件开发文档](https://github.com/taim-apps/taim/blob/main/docs/user-guide/zh-Hans/plugin-development.md)。
 
 ---
 
@@ -168,7 +168,7 @@ npm run check; npm run package:windows
 1. 更新 `plugin.json` 版本号并推送 `v<version>` 标签；
 2. 等待模板工作流生成不可变的 GitHub Release 安装包；
 3. 在声明支持的各个平台上完成实际安装验证；
-4. 提交 [**Plugin listing request**](https://github.com/AnalyseDeCircuit/oxideterm-plugins/issues/new?template=plugin-submission.yml)，附上版本、平台、SHA-256 摘要、权限与更新说明。
+4. 提交 [**Plugin listing request**](https://github.com/taim-apps/taim-extensions/issues/new?template=plugin-submission.yml)，附上版本、平台、SHA-256 摘要、权限与更新说明。
 
 若仅调整名称、描述、主页或标签，无需新发版本号，可在 Issue 表单中选择“仅更新展示信息”。完整规范与自动发布命令见[插件发布与更新指南](docs/PUBLISHING.md)。
 
@@ -178,11 +178,12 @@ npm run check; npm run package:windows
 <summary><b>仓库结构与维护者校验</b></summary>
 
 ```text
-plugins/                   OxideTerm 维护的一方插件
+plugins/                   Taim 维护的一方插件
 templates/                 三套开发模板（process / manifest / wasm）
 registry/plugins/<id>/     分插件维护的展示信息、版本和兼容记录
 registry/categories.json   市场分类定义
-registry/v2/               自动生成的 v2 索引与独立版本历史
+registry/index.json         自动生成的摘要索引
+registry/history/           自动生成的独立版本历史
 schema/                    市场目录校验 Schema
 scripts/                   脚手架、校验与发布辅助脚本
 docs/                      插件发布与语言插件构建说明

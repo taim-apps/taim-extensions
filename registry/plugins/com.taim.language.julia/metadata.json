@@ -1,0 +1,22 @@
+{
+  "id": "com.taim.language.julia",
+  "listedAt": "2026-10-07T05:44:27.000Z",
+  "name": "Julia Language Support",
+  "description": "Syntax highlighting for Julia files.",
+  "author": "Taim",
+  "homepage": "https://github.com/taim-apps/taim-extensions/tree/main/plugins/language-julia",
+  "license": "Apache-2.0",
+  "tags": [
+    "language"
+  ],
+  "language": {
+    "id": "julia",
+    "displayName": "Julia",
+    "grammarName": "julia",
+    "extensions": [
+      "jl"
+    ]
+  },
+  "updatedAt": "2026-10-07T05:44:06.017Z",
+  "order": 54
+}

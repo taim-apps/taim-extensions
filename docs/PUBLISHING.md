@@ -2,11 +2,11 @@
 
 **简体中文** | [English](PUBLISHING.en.md)
 
-本文面向希望将插件发布到 OxideTerm 插件市场的作者。插件源码和 Release 资产由作者自己的仓库维护；OxideTerm 插件目录只保存用于发现、校验和安装的元数据。
+本文面向希望将插件发布到 Taim 插件市场的作者。插件源码和 Release 资产由作者自己的仓库维护；Taim 插件目录只保存用于发现、校验和安装的元数据。
 
-本仓库不接受 Pull Request。首次收录、版本更新和展示信息修改都通过 [Plugin listing request](https://github.com/AnalyseDeCircuit/oxideterm-plugins/issues/new?template=plugin-submission.yml) Issue 提交，目录由维护者审核并直接更新。
+本仓库不接受 Pull Request。首次收录、版本更新和展示信息修改都通过 [Plugin listing request](https://github.com/taim-apps/taim-extensions/issues/new?template=plugin-submission.yml) Issue 提交，目录由维护者审核并直接更新。
 
-申请单上的 `catalog: listed` 和 `catalog: not listed` 按已发布 v2 目录中的插件 ID 自动更新，包括已关闭的申请。已收录插件申请更新时，如果所报版本尚未发布，会额外标记 `catalog: version missing`。标签只说明市场现状，不会批准展示信息变更、关闭申请或自动上架第三方包。
+申请单上的 `catalog: listed` 和 `catalog: not listed` 按已发布目录中的插件 ID 自动更新，包括已关闭的申请。已收录插件申请更新时，如果所报版本尚未发布，会额外标记 `catalog: version missing`。标签只说明市场现状，不会批准展示信息变更、关闭申请或自动上架第三方包。
 
 ## 首次发布
 
@@ -79,10 +79,10 @@ PowerShell：
 在准备声明支持的每个平台上：
 
 1. 从 Release 下载最终资产，而不是使用本地源码目录；
-2. 通过 OxideTerm 插件管理器安装；
+2. 通过 Taim 插件管理器安装；
 3. 审阅并批准权限；
 4. 启用插件并验证主要界面和操作；
-5. 重启 OxideTerm，确认插件仍能发现和启动；
+5. 重启 Taim，确认插件仍能发现和启动；
 6. 卸载插件，确认没有依赖开发目录中的文件。
 
 只声明实际验证过的平台。
@@ -133,13 +133,13 @@ Issue 需要提供：
 
 目录工具需要 Node.js 22，首次使用先在本仓库运行 `npm ci --ignore-scripts`。
 
-- 首次创建默认读取主程序最新正式版；使用 `--host-repo /path/to/OxideTerm` 可通过 Cargo 元数据读取本地源码版本，使用 `--host-range` 可指定经过验证的范围。
+- 首次创建默认读取主程序最新正式版；使用 `--host-repo /path/to/Taim` 可通过 Cargo 元数据读取本地源码版本，使用 `--host-range` 可指定经过验证的范围。
 - 普通更新继承最近发布版本的范围，包括后续纠错；清单中明确改动的范围会被保留。
 - 使用了新版宿主能力时，明确传入 `--requires-current-app` 或修改范围。工具不会根据发布时间推断旧插件的版本上限。
 
 ```sh
 node scripts/release-plugin.mjs prepare ../my-plugin
-node scripts/release-plugin.mjs prepare ../my-plugin --requires-current-app --host-repo ../OxideTerm
+node scripts/release-plugin.mjs prepare ../my-plugin --requires-current-app --host-repo ../Taim
 ```
 
 应在打包前执行准备步骤。工具将 `engines.taim` 写入源码清单，不会修改已生成的 ZIP。打包后，从实际安装包生成市场记录：
@@ -195,11 +195,11 @@ node scripts/release-plugin.mjs correct com.example.my-plugin \
 - `releases[].engines.taim` 声明该发布版本的宿主兼容范围。
 - `releases[].packages` 保存该版本各平台的下载地址、校验值和大小。
 - `description`、`tags` 和 `capabilitiesSummary` 是应用内展示信息。
-- v2 的 `listedAt` 是首次收录时间，首次写入目录后保持不变；已有插件按索引提交记录回填。
-- v2 的 `latestReleaseAt` 是最新语义版本的发布时间，自动发布任务使用 GitHub 的正式发布时间。
+- `listedAt` 是首次收录时间，首次写入目录后保持不变；已有插件按索引提交记录回填。
+- `latestReleaseAt` 是最新语义版本的发布时间，自动发布任务使用 GitHub 的正式发布时间。
   修改介绍或补发较旧版本不会改变它；`updatedAt` 仍用于展示信息的修改时间。
 
-完整结构见 [JSON Schema](../schema/registry-v1.schema.json) 和 [条目示例](../examples/plugin-entry.json)。
+完整结构见 [JSON Schema](../schema/registry.schema.json) 和 [条目示例](../examples/plugin-entry.json)。
 
 ## 维护者审核流程
 
@@ -214,11 +214,11 @@ registry/categories.json                         市场分类
 registry/plugins/<id>/metadata.json               展示信息和当前版本
 registry/plugins/<id>/releases/<version>.json      不可变版本记录
 registry/plugins/<id>/corrections/<version>/000001.json  顺序追加的兼容纠错
-registry/v2/index.json                            自动生成，只含展示摘要和历史引用
-registry/v2/plugins/<id>/<sha256>.json             自动生成，单个插件的完整历史
+registry/index.json                            自动生成，只含展示摘要和历史引用
+registry/history/<id>/<sha256>.json             自动生成，单个插件的完整历史
 ```
 
-`record` 和 `correct` 默认维护源记录，只生成 v2 索引。展示信息修改直接编辑对应的 `metadata.json`；分类标识登记在 `categories.json`。不要手动改生成文件或删除旧历史文件。摘要引用包含历史文件的精确大小和摘要，客户端只读取已安装插件及当前页插件的历史，离线启动仍检查当前已安装版本的兼容纠错。
+`record` 和 `correct` 维护源记录并生成索引。展示信息修改直接编辑对应的 `metadata.json`；分类标识登记在 `categories.json`。不要手动改生成文件或删除旧历史文件。摘要引用包含历史文件的精确大小和摘要，客户端只读取已安装插件及当前页插件的历史，离线启动仍检查当前已安装版本的兼容纠错。
 
 一方插件流水线用以下命令生成发布记录，随最终安装包一起上传到同一个 Release：
 
@@ -228,7 +228,7 @@ node scripts/release-plugin.mjs entry plugins/my-plugin \
   --packages-dir dist/packages --output dist/catalog-entry.json
 ```
 
-生成记录不会提前收录插件。发布任务成功后直接调用 `Publish plugin catalog`；只构建、不发布时不调用。源记录变动、人工发布 Release 或手动触发也可运行目录同步。同步任务重新核对远端资产的清单、大小和校验值，再合并新版本并提交 v2 索引。登记任务串行执行，补登按发布时间排序；重跑不会重复登记，旧流水线快照不会删掉后来发布的版本。第三方插件仍通过收录申请审核。发布流水线会将[目录升级说明](catalog-upgrade-notice.md)加入新插件版本的发布说明。
+生成记录不会提前收录插件。发布任务成功后直接调用 `Publish plugin catalog`；只构建、不发布时不调用。源记录变动、人工发布 Release 或手动触发也可运行目录同步。同步任务重新核对远端资产的清单、大小和校验值，再合并新版本并提交索引。登记任务串行执行，补登按发布时间排序；重跑不会重复登记，旧流水线快照不会删掉后来发布的版本。第三方插件仍通过收录申请审核。
 
 普通推送运行目录和脚本校验，不触发插件的多平台构建；仅修改根目录 README、`docs/`、`AGENTS.md` 或 `.agents/` 时跳过校验。同分支的新校验取消尚未完成的旧校验。原生插件构建由对应的发布标签或手动运行触发；Dashboard、PDF 和语言插件沿用手动发布入口。手动构建远程连接插件默认只构建 RDP，需要全部构建时选择 `all`。批量发布标签时应分别推送，每次不超过三个标签；必要时可在对应标签上手动启动工作流。
 
@@ -236,9 +236,9 @@ node scripts/release-plugin.mjs entry plugins/my-plugin \
 node scripts/catalog.mjs generate
 node scripts/catalog.mjs check
 node scripts/catalog.mjs import /path/to/reviewed-catalog-entry.json
-node scripts/sync-catalog.mjs --repository AnalyseDeCircuit/oxideterm-plugins --dry-run
+node scripts/sync-catalog.mjs --repository taim-apps/taim-extensions --dry-run
 ```
 
-目录只有 v2 一种输出格式：摘要索引限制为 2 MiB，单个插件的独立历史限制为 8 MiB。已发布的历史文件应继续保留，保证已缓存摘要中的下载引用可用。
+目录只有一种输出格式：摘要索引限制为 2 MiB，单个插件的独立历史限制为 8 MiB。已发布的历史文件应继续保留，保证已缓存摘要中的下载引用可用。
 
-核对下载包清单中的版本和宿主范围与发布记录一致。运行 `npm ci --ignore-scripts`、`npm test` 和 `npm run check`。如需对照历史提交，运行 `node scripts/validate-registry.mjs` 时将环境变量 `REGISTRY_BASE_REF` 设为基准提交的完整标识；持续集成会自动与推送前的 v2 历史比较，拒绝删除或修改已发布记录、删除已发布历史文件。
+核对下载包清单中的版本和宿主范围与发布记录一致。运行 `npm ci --ignore-scripts`、`npm test` 和 `npm run check`。如需对照历史提交，运行 `node scripts/validate-registry.mjs` 时将环境变量 `REGISTRY_BASE_REF` 设为基准提交的完整标识；持续集成会自动与推送前的目录历史比较，拒绝删除或修改已发布记录、删除已发布历史文件。

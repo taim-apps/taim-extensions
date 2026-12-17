@@ -1,7 +1,7 @@
 Swift Language Support
 Copyright 2026 AnalyseDeCircuit
 
-OxideTerm plugin files and original highlight queries are licensed under Apache-2.0.
+Taim plugin files and original highlight queries are licensed under Apache-2.0.
 
 The parser and upstream queries are derived from tree-sitter-swift 0.7.2.
 Source: https://github.com/alex-pinkus/tree-sitter-swift

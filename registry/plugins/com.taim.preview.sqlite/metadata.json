@@ -1,0 +1,14 @@
+{
+  "id": "com.taim.preview.sqlite",
+  "listedAt": "2026-10-05T04:31:45.000Z",
+  "name": "SQLite Preview",
+  "description": "Browse SQLite tables and read-only paginated data from the file preview.",
+  "author": "Taim",
+  "license": "MIT",
+  "licenseUrl": "https://github.com/taim-apps/taim-extensions/blob/main/plugins/sqlite-preview/LICENSE",
+  "tags": [
+    "preview"
+  ],
+  "updatedAt": "2026-10-05T04:29:31.668Z",
+  "order": 24
+}

@@ -1,11 +1,11 @@
 {
-  "id": "com.oxideterm.acp.kimi",
+  "id": "com.taim.acp.kimi",
   "name": "Kimi CLI",
   "version": "0.1.1",
   "description": "Launch the installed Kimi CLI through ACP, reusing its existing login.",
-  "author": "OxideTerm",
+  "author": "Taim",
   "license": "GPL-3.0-only",
-  "repository": "https://github.com/AnalyseDeCircuit/oxideterm-plugins/tree/main/plugins/kimi-acp",
+  "repository": "https://github.com/taim-apps/taim-extensions/tree/main/plugins/kimi-acp",
   "tags": [
     "acp"
   ],

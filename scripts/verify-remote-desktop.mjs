@@ -14,7 +14,7 @@ const packages = fs.readdirSync(path.join(root, 'dist')).filter(file => file.sta
 if (packages.length !== 1) throw new Error('Verify exactly one native package per runner');
 const files = unzipSync(fs.readFileSync(path.join(root, 'dist', packages[0])));
 const archived = JSON.parse(Buffer.from(files['plugin.json']).toString());
-assert.equal(archived.id, `com.oxideterm.remote-desktop.${protocol}`);
+assert.equal(archived.id, `com.taim.remote-desktop.${protocol}`);
 assert.equal(archived.runtime.kind, 'remote-desktop');
 assert.equal(archived.version, manifest.version);
 assert.deepEqual(archived.engines, manifest.engines, 'Package must preserve the prepared host requirements');

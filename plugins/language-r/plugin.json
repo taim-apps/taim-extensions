@@ -1,10 +1,10 @@
 {
-  "id": "com.oxideterm.language.r",
+  "id": "com.taim.language.r",
   "name": "R Language Support",
   "version": "0.1.0",
   "description": "Syntax highlighting and folding for R.",
-  "author": "OxideTerm",
-  "repository": "https://github.com/AnalyseDeCircuit/oxideterm-plugins/tree/main/plugins/language-r",
+  "author": "Taim",
+  "repository": "https://github.com/taim-apps/taim-extensions/tree/main/plugins/language-r",
   "runtime": {
     "kind": "language",
     "entry": "parser.wasm"

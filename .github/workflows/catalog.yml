@@ -39,9 +39,9 @@ jobs:
           node scripts/sync-catalog.mjs
           npm test
           npm run check
-          git add registry/plugins registry/v2
+          git add registry/plugins registry/index.json registry/history
           if git diff --cached --quiet; then exit 0; fi
-          git commit -m 'Update generated v2 plugin catalog'
+          git commit -m 'Update generated plugin catalog'
           for attempt in 1 2 3; do
             echo "Catalog publication attempt $attempt"
             git fetch origin main
@@ -49,7 +49,7 @@ jobs:
             node scripts/sync-catalog.mjs
             node scripts/catalog.mjs check
             REGISTRY_BASE_REF=$(git rev-parse origin/main) node scripts/validate-registry.mjs
-            git add registry/plugins registry/v2
+            git add registry/plugins registry/index.json registry/history
             if ! git diff --cached --quiet; then git commit --amend --no-edit; fi
             if git push origin HEAD:main; then exit 0; fi
           done

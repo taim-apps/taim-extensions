@@ -13,7 +13,7 @@ are not classified as Nginx; `.tf.json` and `.tfvars.json` remain JSON.
 TypeScript and TSX use the same pinned source release but are built and packaged
 separately. PHP uses the grammar that accepts PHP tags.
 Each directory owns its `plugin.json`, `grammar.json`, `LICENSE`, and `NOTICE`,
-along with any OxideTerm highlight queries used by that plugin.
+along with any Taim highlight queries used by that plugin.
 
 Additional plugins cover XML, DTD, INI, Kotlin, Dart, Nix, Julia, Vue, Svelte and Slint.
 Their manifests declare `.xml/.xsd/.xsl/.xslt/.rng`, `.dtd`, `.ini` and `.editorconfig/.gitconfig`,
@@ -55,7 +55,7 @@ by underscores. Extensions have no leading dot and can be compound extensions.
 File names are literals, without paths or wildcards. Matching ignores ASCII case.
 The builder still supplies `highlights`, `parserSha256`, and `highlightsSha256`.
 
-Release tools extract metadata from actual archives into the v2 summary and history.
+Release tools extract metadata from actual archives into the summary and history.
 Before installation, compatible catalog declarations identify files and link to
 the owning plugin; installed manifests take precedence. Exact file names outrank
 extensions, longer extensions outrank shorter ones, and equal matches use plugin
@@ -65,8 +65,7 @@ preserving text and undo history.
 
 These declarations require host `>=0.0.1`. When adding them to an existing plugin,
 prepare with `--requires-current-app --host-repo <host-checkout>` or an explicit
-`--host-range '>=0.0.1'`. Existing packages do not need republication. Frozen v1 stays unchanged; new
-languages and updates are published only in v2.
+`--host-range '>=0.0.1'`. Existing packages do not need republication.
 
 Mixed-language recipes declare `injections` with a `language` and a local selector
 `query`; `highlightsInclude` can supply base highlight rules. Select source regions
@@ -85,13 +84,13 @@ compiler prepares its WebAssembly toolchain.
 ```sh
 npm ci --ignore-scripts
 npm install --prefix .language-tools tree-sitter-cli@0.27.0
-node scripts/build-language-plugins.mjs all --host-repo ../OxideTerm --tree-sitter ./.language-tools/node_modules/.bin/tree-sitter
+node scripts/build-language-plugins.mjs all --host-repo ../Taim --tree-sitter ./.language-tools/node_modules/.bin/tree-sitter
 ```
 
 Replace `all` with a language ID to build one package. Each language has a ZIP
 and an unpacked verification directory under `dist/languages/`. Packages
 contain the manifest, parser, highlight queries, Apache-2.0 `LICENSE`,
-`LICENSE-grammar`, and `NOTICE`. Plugin files and OxideTerm's own Common Lisp
+`LICENSE-grammar`, and `NOTICE`. Plugin files and Taim's own Common Lisp
 and JavaScript queries use Apache-2.0; upstream grammar licenses and copyright
 notices are retained separately.
 
@@ -135,4 +134,4 @@ ABI and compiles queries. Recognition works without installation, and text
 remains editable when support is absent or disabled.
 
 Grammar sources, queries, and licenses come from the pinned upstream projects
-and OxideTerm. No Navop source or assets are included.
+and Taim. No Navop source or assets are included.

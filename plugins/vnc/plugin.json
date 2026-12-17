@@ -1,11 +1,11 @@
 {
-  "id": "com.oxideterm.remote-desktop.vnc",
+  "id": "com.taim.remote-desktop.vnc",
   "name": "VNC",
   "version": "0.2.7",
-  "description": "VNC connections using OxideTerm's native viewer, clipboard, audio and SSH gateways.",
-  "author": "OxideTerm",
+  "description": "VNC connections using Taim's native viewer, clipboard, audio and SSH gateways.",
+  "author": "Taim",
   "license": "GPL-3.0-only",
-  "repository": "https://github.com/AnalyseDeCircuit/oxideterm-plugins/tree/main/plugins/vnc",
+  "repository": "https://github.com/taim-apps/taim-extensions/tree/main/plugins/vnc",
   "tags": [
     "remote-connections"
   ],

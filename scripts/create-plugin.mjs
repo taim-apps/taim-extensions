@@ -68,7 +68,7 @@ if (!targetWithinTemplates.startsWith("..") && !path.isAbsolute(targetWithinTemp
 // Resolve compatibility before creating files so a failed lookup leaves no partial plugin.
 const initial = await prepareManifest(
   { ...JSON.parse(fs.readFileSync(path.join(templatesRoot, templateDirectoryName, "plugin.json"), "utf8")), id: pluginId },
-  { version: 1, plugins: [] },
+  { plugins: [] },
   { hostRepository: options.get("host-repo"), hostRange: options.get("host-range") },
 );
 

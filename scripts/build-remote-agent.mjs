@@ -18,7 +18,7 @@ const TARGET_ELF_MAP = {
 };
 
 const manifest = JSON.parse(fs.readFileSync(path.join(root, 'plugin.json'), 'utf8'));
-assert.equal(manifest.id, 'com.oxideterm.ide.agent');
+assert.equal(manifest.id, 'com.taim.ide.agent');
 assert.equal(manifest.runtime, undefined, 'Remote agent packs must remain manifest-only');
 
 const files = {};
