@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 import semver from "semver";
 import { unzipSync, strFromU8 } from "fflate";
 import { requireEngines, validateRegistry, validateHistory, languageDefinition } from "./validate-registry.mjs";
-import {defaultCatalog, readCatalog, writeJson, importCatalogEntry, generateCatalog} from './catalog-source.mjs';
+import {readCatalog, writeJson, importCatalogEntry, generateCatalog} from './catalog-source.mjs';
 export {writeJson} from './catalog-source.mjs';
 
 const readJson = filename => JSON.parse(fs.readFileSync(filename, "utf8"));
@@ -25,12 +25,12 @@ export async function readHostVersion(repository) {
       signal: AbortSignal.timeout(15000),
       headers: { Accept: "application/vnd.github+json" },
     });
-    if (!response.ok) throw new Error("Cannot read the latest stable OxideTerm release: HTTP " + response.status);
+    if (!response.ok) throw new Error("Cannot read the latest stable host release: HTTP " + response.status);
     const release = await response.json();
-    if (release.draft || release.prerelease) throw new Error("Expected a stable OxideTerm release");
+    if (release.draft || release.prerelease) throw new Error("Expected a stable host release");
     version = release.tag_name?.replace(/^v/, "");
   }
-  if (!semver.valid(version)) throw new Error("Cannot determine a valid OxideTerm version");
+  if (!semver.valid(version)) throw new Error("Cannot determine a valid host version");
   return version;
 }
 
@@ -38,21 +38,9 @@ export function effectiveEngines(release) {
   return release.compatibilityCorrections?.at(-1)?.engines ?? release.engines;
 }
 
-function hostRequirement(manifest, version) {
-  // Development checkouts can still carry the last released version while a
-  // new runtime is being implemented. Exclude hosts that cannot load it.
-  const language = languageDefinition(manifest.contributes?.language);
-  if (manifest.contributes?.backgrounds?.length && semver.lte(version, "2.2.2")) return ">2.2.2";
-  if (manifest.contributes?.language?.injections?.length && semver.lt(version, "2.2.2")) return ">=2.2.2";
-  if (language && Object.keys(language).some(key => key !== 'id') && semver.lt(version, "2.2.2")) return ">=2.2.2";
-  if (manifest.runtime?.kind === "language" && semver.lte(version, "2.2.0")) return ">2.2.0";
-  if (manifest.runtime?.kind === "acp" && semver.lte(version, "2.2.1")) return ">2.2.1";
-  if (manifest.runtime?.kind === "remote-desktop" && semver.lte(version, "2.2.1")) return ">2.2.1";
-  if (manifest.contributes?.helper?.feature === "terminal-transport"
-    && manifest.contributes?.helper?.protocol === "oxideterm-et"
-    && semver.lte(version, "2.5.0")) return ">2.5.0";
-  if (manifest.runtime?.kind === "terminal-transport" && semver.lte(version, "2.2.1")) return ">=2.2.2";
-  if (manifest.runtime?.kind === "helper" && semver.lte(version, "2.2.1")) return ">=2.2.2";
+function hostRequirement(version) {
+  // 宿主版本不再用来区分特性门槛：Taim 从 0.0.1 起提供全部插件能力，
+  // 因此只声明所需的最低版本，具体能力由运行时校验决定。
   return ">=" + version;
 }
 
@@ -63,8 +51,7 @@ export async function prepareManifest(manifest, catalog, options = {}) {
   const published = catalog.plugins.find(plugin => plugin.id === manifest.id);
   const releases = published?.releases ?? (published ? [{
     version: published.version,
-    engines: published.engines ?? (published.minOxideTermVersion
-      ? { oxideterm: ">=" + published.minOxideTermVersion } : undefined),
+    engines: published.engines,
   }] : []);
   const sameVersion = releases.find(release => release.version === manifest.version);
   if (sameVersion) throw new Error("This version is already published; bump the plugin version before preparing it");
@@ -72,22 +59,22 @@ export async function prepareManifest(manifest, catalog, options = {}) {
   if (latest && !semver.gt(manifest.version, latest.version)) throw new Error("The new plugin version must exceed its published versions");
   let engines;
   if (options.hostRange) {
-    engines = { oxideterm: options.hostRange };
+    engines = { taim: options.hostRange };
   } else if (options.requiresCurrentApp) {
-    engines = { oxideterm: hostRequirement(manifest, await readHostVersion(options.hostRepository)) };
+    engines = { taim: hostRequirement(await readHostVersion(options.hostRepository)) };
   } else if (latest) {
     engines = manifest.engines && !isDeepStrictEqual(manifest.engines, latest.engines)
       ? manifest.engines : effectiveEngines(latest);
     if (!engines) throw new Error("Published plugin has no host range; use --host-range to establish it");
   } else {
-    engines = manifest.engines ?? { oxideterm: hostRequirement(manifest, await readHostVersion(options.hostRepository)) };
+    engines = manifest.engines ?? { taim: hostRequirement(await readHostVersion(options.hostRepository)) };
   }
   requireEngines(engines, manifest.id);
-  validateLanguageHost(manifest, engines);
+  validateBackgroundPack(manifest);
   return { ...manifest, engines };
 }
 
-function validateLanguageHost(manifest, engines) {
+function validateBackgroundPack(manifest) {
   if (manifest.contributes?.backgrounds !== undefined) {
     const backgrounds = manifest.contributes.backgrounds;
     if (manifest.runtime !== undefined || manifest.main !== undefined
@@ -107,30 +94,12 @@ function validateLanguageHost(manifest, engines) {
       names.add(path.posix.basename(file).toLowerCase());
     }
   }
-  if (manifest.contributes?.backgrounds?.length
-    && semver.intersects(engines.oxideterm.replaceAll(',', ' '), '<=2.2.2')) {
-    throw new Error('Background packs require a host newer than 2.2.2; prepare with --requires-current-app or --host-range');
-  }
-  if (manifest.contributes?.language?.injections?.length
-    && semver.intersects(engines.oxideterm.replaceAll(',', ' '), '<2.2.2')) {
-    throw new Error('Embedded language grammars require OxideTerm >=2.2.2; prepare with --requires-current-app or --host-range');
-  }
-  const language = languageDefinition(manifest.contributes?.language);
-  if (language && Object.keys(language).some(key => key !== 'id')
-    && semver.intersects(engines.oxideterm.replaceAll(',', ' '), '<2.2.2')) {
-    throw new Error('Dynamic language declarations require OxideTerm >=2.2.2; prepare with --requires-current-app or --host-range');
-  }
-  if (manifest.contributes?.helper?.feature === 'terminal-transport'
-    && manifest.contributes?.helper?.protocol === 'oxideterm-et'
-    && semver.intersects(engines.oxideterm.replaceAll(',', ' '), '<=2.5.0')) {
-    throw new Error('Eternal Terminal helpers require a host newer than 2.5.0; prepare with --requires-current-app or --host-range');
-  }
 }
 
 export function recordRelease(catalog, manifest, releaseUrl, packageArguments) {
   validateRegistry(catalog);
   requireEngines(manifest.engines, manifest.id);
-  validateLanguageHost(manifest, manifest.engines);
+  validateBackgroundPack(manifest);
   const language = languageDefinition(manifest.contributes?.language);
   const base = new URL(releaseUrl);
   if (base.protocol !== "https:" || base.search || base.hash) throw new Error("Use an immutable HTTPS release asset directory");
@@ -160,7 +129,7 @@ export function recordRelease(catalog, manifest, releaseUrl, packageArguments) {
       throw new Error("Packaged identity, version or host range does not match the prepared manifest");
     }
     if (manifest.contributes?.backgrounds) {
-      validateLanguageHost(packaged, packaged.engines);
+      validateBackgroundPack(packaged);
       const prefix = Object.keys(manifests)[0].slice(0, -'plugin.json'.length);
       for (const media of manifest.contributes.backgrounds) {
         if (!(archiveFiles.get(prefix + media) > 0)) throw new Error('Background pack media is missing from the archive');
@@ -184,9 +153,8 @@ export function recordRelease(catalog, manifest, releaseUrl, packageArguments) {
       author: manifest.author, homepage: manifest.repository,
       license: manifest.license, licenseUrl: manifest.licenseUrl,
       version: manifest.version, engines: manifest.engines, packages,
-      // Older native clients read this historical spelling. Do not emit both aliases.
-      minOxidetermVersion:
-        semver.minVersion(manifest.engines.oxideterm.replaceAll(",", " "))?.version,
+      minTaimVersion:
+        semver.minVersion(manifest.engines.taim.replaceAll(",", " "))?.version,
       releases: [],
     };
     next.plugins.push(plugin);
@@ -209,8 +177,7 @@ export function recordRelease(catalog, manifest, releaseUrl, packageArguments) {
     }
   }
   if (!plugin.releases) {
-    const engines = plugin.engines ?? (plugin.minOxideTermVersion
-      ? { oxideterm: ">=" + plugin.minOxideTermVersion } : undefined);
+    const engines = plugin.engines;
     requireEngines(engines, plugin.id);
     plugin.releases = [{ version: plugin.version, engines, packages: plugin.packages }];
   }
@@ -232,7 +199,7 @@ export function correctCompatibility(catalog, id, version, hostRange, reason) {
   const release = next.plugins.find(plugin => plugin.id === id)?.releases?.find(release => release.version === version);
   if (!release) throw new Error("Published release not found");
   if (!reason?.trim()) throw new Error("A compatibility correction needs a reason");
-  const engines = { oxideterm: hostRange };
+  const engines = { taim: hostRange };
   requireEngines(engines, id);
   if (isDeepStrictEqual(effectiveEngines(release), engines)) throw new Error("Compatibility range is unchanged");
   (release.compatibilityCorrections ??= []).push({
@@ -246,7 +213,7 @@ if (process.argv[1] && fs.existsSync(process.argv[1]) && fileURLToPath(import.me
   const { values, positionals } = parseArgs({
     allowPositionals: true,
     options: {
-      catalog: { type: "string", default: defaultCatalog },
+      catalog: { type: "string" },
       "host-repo": { type: "string" },
       "host-range": { type: "string" },
       "requires-current-app": { type: "boolean", default: false },
@@ -264,10 +231,12 @@ if (process.argv[1] && fs.existsSync(process.argv[1]) && fileURLToPath(import.me
   }
   const catalog = readCatalog(values.catalog);
   const save = (next, id) => {
-    if (path.resolve(values.catalog) === defaultCatalog) {
+    if (values.catalog) {
+      writeJson(values.catalog, next);
+    } else {
       importCatalogEntry(next.plugins.find(plugin=>plugin.id===id));
       generateCatalog();
-    } else writeJson(values.catalog,next);
+    }
   };
   if (command === "correct") {
     save(correctCompatibility(catalog, subject, values.version, values["host-range"], values.reason),subject);

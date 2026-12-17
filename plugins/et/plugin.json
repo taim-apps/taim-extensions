@@ -19,7 +19,7 @@
     ]
   },
   "engines": {
-    "oxideterm": ">2.5.0"
+    "taim": ">=0.0.1"
   },
   "contributes": {
     "helper": {

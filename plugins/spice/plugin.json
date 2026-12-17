@@ -19,7 +19,7 @@
     ]
   },
   "engines": {
-    "oxideterm": ">=2.4.3"
+    "taim": ">=0.0.1"
   },
   "contributes": {
     "remoteDesktop": {

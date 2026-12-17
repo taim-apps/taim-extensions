@@ -183,7 +183,6 @@ templates/                 Starter templates (process, manifest, wasm)
 registry/plugins/<id>/     Per-plugin metadata, releases, and compatibility records
 registry/categories.json   Marketplace category definitions
 registry/v2/               Generated v2 index and per-plugin version history
-registry/v1/               Frozen legacy v1 catalog (read-only)
 schema/                    JSON schemas for catalog validation
 scripts/                   Scaffolding, validation, and release helpers
 docs/                      Publishing and language-plugin guides
@@ -196,13 +195,6 @@ npm ci --ignore-scripts
 npm test
 npm run check
 ```
-
-</details>
-
-<details>
-<summary><b>Catalog v1 compatibility note</b></summary>
-
-The legacy `registry/v1/index.json` catalog is frozen and remains available at its original URL so older OxideTerm versions continue working. All new plugins, updates, and compatibility fixes are published exclusively to `registry/v2/`. Upgrade OxideTerm to a v2-capable release to receive new plugins and updates.
 
 </details>
 

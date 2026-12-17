@@ -12,12 +12,10 @@
     "acp"
   ],
   "updatedAt": "2026-10-05T15:45:21.488Z",
-  "legacy": {
-    "version": "0.1.0",
-    "engines": {
-      "oxideterm": ">2.2.1"
-    },
-    "minOxidetermVersion": "2.2.2"
+  "order": 32,
+  "version": "0.1.0",
+  "engines": {
+    "taim": ">=0.0.1"
   },
-  "order": 32
+  "minTaimVersion": "0.0.1"
 }

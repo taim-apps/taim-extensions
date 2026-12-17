@@ -15,7 +15,7 @@ const archived = JSON.parse(Buffer.from(files['plugin.json']).toString());
 assert.equal(archived.id, 'com.oxideterm.terminal.mosh');
 assert.equal(archived.runtime.kind, 'terminal-transport');
 assert.deepEqual(archived.tags, ['remote-connections']);
-assert.equal(archived.engines.oxideterm, '>=2.2.2');
+assert.equal(archived.engines.taim, '>=0.0.1');
 assert.deepEqual(archived.contributes, { terminalTransport: { protocol: 'mosh', protocolVersion: 1 } });
 assert(files['THIRD_PARTY_NOTICES.txt']);
 assert(Buffer.from(files['NOTICE']).toString().includes('FerNomade'));

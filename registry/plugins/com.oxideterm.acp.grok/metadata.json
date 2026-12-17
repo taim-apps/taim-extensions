@@ -13,11 +13,9 @@
   ],
   "updatedAt": "2026-10-06T09:08:39.418Z",
   "order": 40,
-  "legacy": {
-    "version": "0.1.1",
-    "engines": {
-      "oxideterm": ">=2.2.2"
-    },
-    "minOxidetermVersion": "2.2.2"
-  }
+  "version": "0.1.1",
+  "engines": {
+    "taim": ">=0.0.1"
+  },
+  "minTaimVersion": "0.0.1"
 }

@@ -5,7 +5,7 @@
 The individual `plugins/language-<id>/` directories independently maintain plugins: C, C++, C#, CSS, Common Lisp,
 Elixir, Go, HTML, Java, JavaScript, Objective-C, Perl, PHP, R, Ruby, Rust, Scala,
 Swift, TypeScript, TSX, and Zig. Existing packages retain their legacy file associations.
-From 2.2.2, new languages declare associations in their manifests without adding
+New languages declare associations in their manifests without adding
 host enum variants or extension mappings. Existing Markdown support stays built in.
 Nginx, Terraform/HCL, and Protobuf add recognition for Nginx-specific filenames
 and `.nginx`, `.tf/.tfvars/.hcl`, and `.proto`, respectively. Generic `.conf` files
@@ -63,10 +63,9 @@ ID order. Built-in grammars retain their extension defaults, so `.tf.json` stays
 Installation, updates, disabling and catalog refresh re-detect open files while
 preserving text and undo history.
 
-These declarations require host `>=2.2.2`. When adding them to an existing plugin,
+These declarations require host `>=0.0.1`. When adding them to an existing plugin,
 prepare with `--requires-current-app --host-repo <host-checkout>` or an explicit
-`--host-range '>=2.2.2'`; recording rejects ranges that include older hosts.
-Existing packages do not need republication. Frozen v1 stays unchanged; new
+`--host-range '>=0.0.1'`. Existing packages do not need republication. Frozen v1 stays unchanged; new
 languages and updates are published only in v2.
 
 Mixed-language recipes declare `injections` with a `language` and a local selector
@@ -122,15 +121,13 @@ from the actual ZIP through the existing release tool. Assets may be listed
 before the next host release, provided their compatibility range excludes
 unsupported hosts. Official listing follows the existing review process.
 
-Initial host requirements come from the selected checkout, with a language-runtime
-boundary strictly above `2.2.0`. Checkouts at `2.2.0` or earlier produce `>2.2.0`;
-newer checkouts use their own version as the minimum. Ordinary plugin updates
-inherit the published range instead of automatically raising its lower bound.
+Initial host requirements come from the selected checkout and are written as
+`>=<checkout version>`. Ordinary plugin updates inherit the published range
+instead of automatically raising its lower bound.
 Before publication, verify the actual parser, ABI, and highlighting with the
 target host's `check_language_plugin`.
-New language entries use the historical `minOxidetermVersion` spelling understood
-by older native clients. For `>2.2.0`, this field is `2.2.1`, blocking older hosts.
-Never emit it alongside `minOxideTermVersion`.
+New language entries record `minTaimVersion` in the top-level compatibility
+snapshot, set to the lowest version of their host range.
 
 Language plugins use `runtime.kind: "language"` without general WASI plugin
 host calls. Installation verifies asset digests; first use checks the grammar

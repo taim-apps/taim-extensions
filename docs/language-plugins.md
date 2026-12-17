@@ -6,7 +6,7 @@
 JavaScript、Objective-C、Perl、PHP、R、Ruby、Rust、Scala、Swift、TypeScript、TSX 和 Zig。
 另有 Nginx、Terraform/HCL 和 Protobuf，分别识别 Nginx 专用文件名及 `.nginx`、`.tf/.tfvars/.hcl` 和 `.proto`。
 通用 `.conf` 不会自动识别为 Nginx，`.tf.json` 和 `.tfvars.json` 仍按 JSON 处理。
-已有语言包仍兼容原来的文件识别规则。自 2.2.2 起，新语言可以在插件清单中声明文件关联，
+已有语言包仍兼容原来的文件识别规则。新语言可以在插件清单中声明文件关联，
 无需向主程序增加语言枚举或扩展名。Markdown 的现有实现保持内置。
 TypeScript 和 TSX 使用同一固定版本的源码，分别编译和打包。PHP 使用包含 PHP 标签的语法。
 每个目录都有独立的 `plugin.json`、`grammar.json`、`LICENSE` 和 `NOTICE`；自有高亮规则也放在对应插件目录内。
@@ -53,9 +53,8 @@ Erlang 识别 `.erl/.hrl/.app/.app.src/.escript` 及 `rebar.config`、`rebar.con
 内置语言保留现有扩展名优先级，例如 `.tf.json` 仍使用内置 JSON。
 安装、更新、禁用及索引刷新会重新识别已打开的文件，并保留文本与撤销历史。
 
-新声明要求宿主 `>=2.2.2`。现有语言增加这些字段时，准备发布使用
-`--requires-current-app --host-repo <主程序源码目录>` 或明确的 `--host-range '>=2.2.2'`；
-发布工具会拒绝仍包含旧宿主的范围。旧语言包无需重新发布。
+新声明要求宿主 `>=0.0.1`。现有语言增加这些字段时，准备发布使用
+`--requires-current-app --host-repo <主程序源码目录>` 或明确的 `--host-range '>=0.0.1'`。旧语言包无需重新发布。
 v1 索引保持冻结，所有新增语言与更新只写入 v2。
 
 混合语言插件在 `grammar.json` 中声明 `injections`，每项指定 `language` 和本地选择查询 `query`，
@@ -100,12 +99,10 @@ cargo run -p oxideterm-editor-syntax --example check_language_plugin -- ../oxide
 资产可在新宿主正式发布前准备并上架，但兼容范围必须排除不支持语言加载的旧版本。
 正式市场收录仍使用现有审核流程。
 
-首次创建时，宿主范围从所选源码读取；语言运行时的兼容边界为严格高于 `2.2.0`。
-源码仍为 `2.2.0` 或更早时，自动生成 `>2.2.0`；源码版本更高时，以该版本作为下限。
+首次创建时，宿主范围从所选源码读取，写为 `>=<源码版本>`。
 普通插件更新继承已发布的兼容范围，不随主程序版本自动抬高下限。
 发布前须用目标主程序的 `check_language_plugin` 验证实际解析器、语法接口和高亮。
-新语言条目使用旧原生客户端能够读取的 `minOxidetermVersion` 拼写，
-`>2.2.0` 对应此字段的值为 `2.2.1`，阻止旧版本安装。不要同时输出它与 `minOxideTermVersion`。
+新语言条目的顶层兼容记录使用 `minTaimVersion`，值为其宿主范围的最低版本。
 
 语法插件的 `runtime.kind` 为 `language`，没有通用 WASI 插件的宿主调用能力。
 安装时验证资源校验值，首次使用时验证语法接口并编译查询。

@@ -18,7 +18,7 @@ if (process.argv.includes('--package')) {
   if (isWindows) manifest.runtime.entry = 'bin/plugin.cmd';
   if (process.argv.includes('--local')) {
     manifest.version += '-local.1';
-    manifest.engines.oxideterm = '>=2.2.0';
+    manifest.engines.taim = '>=0.0.1';
   }
   const files = { 'plugin.json': strToU8(JSON.stringify(manifest, null, 2) + '\n') };
   for (const file of [manifest.runtime.entry, 'bin/plugin.js', 'source.cjs', 'generated/runtime.cjs', 'generated/client.cjs', 'LICENSE', 'README.md', 'README.en.md', ...fs.readdirSync(path.join(root, 'locales')).map(name => `locales/${name}`)]) {

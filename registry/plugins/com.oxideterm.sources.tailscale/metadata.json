@@ -12,12 +12,10 @@
   "license": "MIT",
   "licenseUrl": "https://github.com/AnalyseDeCircuit/oxideterm-plugins/blob/main/plugins/tailscale-hosts/LICENSE",
   "updatedAt": "2026-10-05T11:06:26.726Z",
-  "legacy": {
-    "version": "0.1.0",
-    "engines": {
-      "oxideterm": ">2.2.0"
-    },
-    "minOxidetermVersion": "2.2.1"
+  "order": 27,
+  "version": "0.1.0",
+  "engines": {
+    "taim": ">=0.0.1"
   },
-  "order": 27
+  "minTaimVersion": "0.0.1"
 }

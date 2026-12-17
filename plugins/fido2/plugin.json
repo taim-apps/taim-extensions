@@ -22,8 +22,10 @@
       "protocolVersion": 1
     }
   },
-  "tags": ["remote-connections"],
+  "tags": [
+    "remote-connections"
+  ],
   "engines": {
-    "oxideterm": ">=2.2.2"
+    "taim": ">=0.0.1"
   }
 }

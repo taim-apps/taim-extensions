@@ -13,11 +13,9 @@
   "listedAt": "2026-11-30T10:17:31.300Z",
   "latestReleaseAt": "2026-11-30T08:28:00Z",
   "order": 70,
-  "legacy": {
-    "version": "0.1.1",
-    "engines": {
-      "oxideterm": ">2.4.2"
-    },
-    "minOxidetermVersion": "2.4.3"
-  }
+  "version": "0.1.1",
+  "engines": {
+    "taim": ">=0.0.1"
+  },
+  "minTaimVersion": "0.0.1"
 }

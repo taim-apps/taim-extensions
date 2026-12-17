@@ -15,7 +15,7 @@ const archived = JSON.parse(Buffer.from(files['plugin.json']).toString());
 assert.equal(archived.id, 'com.oxideterm.terminal.et');
 assert.equal(archived.runtime.kind, 'helper');
 assert.deepEqual(archived.tags, ['remote-connections']);
-assert.equal(archived.engines.oxideterm, '>2.5.0');
+assert.equal(archived.engines.taim, '>=0.0.1');
 assert.deepEqual(archived.contributes, {
   helper: {
     feature: 'terminal-transport',

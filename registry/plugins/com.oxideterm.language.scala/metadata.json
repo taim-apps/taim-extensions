@@ -12,12 +12,10 @@
     "language"
   ],
   "updatedAt": "2026-10-04T14:32:43.204Z",
-  "legacy": {
-    "version": "0.1.0",
-    "engines": {
-      "oxideterm": ">2.2.0"
-    },
-    "minOxidetermVersion": "2.2.1"
+  "order": 17,
+  "version": "0.1.0",
+  "engines": {
+    "taim": ">=0.0.1"
   },
-  "order": 17
+  "minTaimVersion": "0.0.1"
 }

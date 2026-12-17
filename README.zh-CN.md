@@ -183,7 +183,6 @@ templates/                 三套开发模板（process / manifest / wasm）
 registry/plugins/<id>/     分插件维护的展示信息、版本和兼容记录
 registry/categories.json   市场分类定义
 registry/v2/               自动生成的 v2 索引与独立版本历史
-registry/v1/               冻结的旧版 v1 目录（只读保留）
 schema/                    市场目录校验 Schema
 scripts/                   脚手架、校验与发布辅助脚本
 docs/                      插件发布与语言插件构建说明
@@ -196,13 +195,6 @@ npm ci --ignore-scripts
 npm test
 npm run check
 ```
-
-</details>
-
-<details>
-<summary><b>v1 市场目录兼容说明</b></summary>
-
-旧版 `registry/v1/index.json` 已冻结，原地址与历史安装包继续保留以维持旧客户端可用；所有新插件、版本更新与兼容修复仅发布到 `registry/v2/`。请升级到支持 v2 目录的 OxideTerm 版本以获取最新插件和更新。
 
 </details>
 

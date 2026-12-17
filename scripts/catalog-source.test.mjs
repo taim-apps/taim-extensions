@@ -7,28 +7,19 @@ import {execFileSync} from 'node:child_process';
 import test from 'node:test';
 import {zipSync, strToU8} from 'fflate';
 import {recordRelease} from './release-plugin.mjs';
-import {migrateCatalog, loadCatalogSources, importCatalogEntry, catalogOutputs, generateCatalog, validateFrozenV1} from './catalog-source.mjs';
+import {migrateCatalog, loadCatalogSources, importCatalogEntry, catalogOutputs, generateCatalog} from './catalog-source.mjs';
 
-const release = version => ({version,engines:{oxideterm:'>=2.1.0'},packages:[{
+const release = version => ({version,engines:{taim:'>=0.0.1'},packages:[{
   target:'any',downloadUrl:`https://example.com/releases/${version}/plugin.zip`,checksum:'a'.repeat(64),size:128,
 }]});
-const plugin = id => ({id,name:id,version:'0.1.0',engines:{oxideterm:'>=2.1.0'},tags:['utilities'],packages:release('0.1.0').packages,releases:[release('0.1.0')]});
+const plugin = id => ({id,name:id,version:'0.1.0',engines:{taim:'>=0.0.1'},tags:['utilities'],packages:release('0.1.0').packages,releases:[release('0.1.0')]});
 const initial = {version:1,plugins:[plugin('com.example.z'),plugin('com.example.a')]};
 
-function freezeV1(directory, catalog=initial) {
-  fs.mkdirSync(path.join(directory,'v1'),{recursive:true});
-  const bytes=JSON.stringify(catalog,null,2)+'\n';
-  fs.writeFileSync(path.join(directory,'v1/index.json'),bytes);
-  fs.writeFileSync(path.join(directory,'v1/index.sha256'),createHash('sha256').update(bytes).digest('hex')+'\n');
-  return bytes;
-}
-
-test('generation leaves the frozen v1 bytes unchanged when plugins, releases and corrections advance', t => {
-  const root=fs.mkdtempSync(path.join(os.tmpdir(),'oxideterm-frozen-catalog-'));
+test('generation publishes plugin metadata, releases and corrections to v2 history', t => {
+  const root=fs.mkdtempSync(path.join(os.tmpdir(),'taim-catalog-'));
   t.after(()=>fs.rmSync(root,{recursive:true,force:true}));
   const source=path.join(root,'sources');
   const output=path.join(root,'registry');
-  const frozen=freezeV1(output);
   migrateCatalog(initial,source);
   const updated=structuredClone(initial.plugins[0]);
   const metadataPath=path.join(source,updated.id,'metadata.json');
@@ -38,11 +29,10 @@ test('generation leaves the frozen v1 bytes unchanged when plugins, releases and
   fs.writeFileSync(metadataPath,JSON.stringify(metadata));
   updated.releases.push(release('0.2.0'));
   updated.language={id:'custom-lang',displayName:'Custom Language',extensions:['custom.expr']};
-  updated.releases[0].compatibilityCorrections=[{engines:{oxideterm:'>=2.1.0, <3.0.0'},reason:'Removed API',recordedAt:'2026-10-06T00:00:00Z'}];
+  updated.releases[0].compatibilityCorrections=[{engines:{taim:'>=0.0.1, <1.0.0'},reason:'Removed API',recordedAt:'2026-10-06T00:00:00Z'}];
   importCatalogEntry(updated,source);
   importCatalogEntry(plugin('com.example.new'),source);
   generateCatalog({directory:source,output});
-  assert.equal(fs.readFileSync(path.join(output,'v1/index.json'),'utf8'),frozen);
   const summary=JSON.parse(fs.readFileSync(path.join(output,'v2/index.json')));
   assert.equal(summary.plugins[0].license,'MIT');
   assert.equal(summary.plugins[0].licenseUrl,'https://example.com/LICENSE');
@@ -54,14 +44,12 @@ test('generation leaves the frozen v1 bytes unchanged when plugins, releases and
   assert.equal(history.licenseUrl,'https://example.com/LICENSE');
   assert.deepEqual(history.language,updated.language);
   assert.deepEqual(history.releases[0].compatibilityCorrections,updated.releases[0].compatibilityCorrections);
-  fs.appendFileSync(path.join(output,'v1/index.json'),'\n');
-  assert.throws(()=>validateFrozenV1(output),/Frozen v1 catalog changed/);
-  assert.throws(()=>generateCatalog({directory:source,output}),/Frozen v1 catalog changed/);
-  assert.equal(fs.readFileSync(path.join(output,'v1/index.json'),'utf8'),frozen+'\n');
+  fs.writeFileSync(path.join(output,'v2/index.json'),'{}');
+  assert.throws(()=>generateCatalog({directory:source,output,check:true}),/stale/);
 });
 
 test('sorting dates separate initial listing, version publication and metadata edits', t => {
-  const root=fs.mkdtempSync(path.join(os.tmpdir(),'oxideterm-catalog-dates-'));
+  const root=fs.mkdtempSync(path.join(os.tmpdir(),'taim-catalog-dates-'));
   t.after(()=>fs.rmSync(root,{recursive:true,force:true}));
   migrateCatalog(initial,root);
   const file=path.join(root,initial.plugins[0].id,'metadata.json');
@@ -94,20 +82,18 @@ test('v2 history can grow beyond the old full-index size limit', () => {
   expanded.releases.push(...Array.from({length:6000},(_,index)=>release(`0.2.${index}`)));
   assert.ok(Buffer.byteLength(JSON.stringify({version:1,plugins:[expanded]},null,2))>2*1024*1024);
   const files=catalogOutputs({version:1,plugins:[expanded]});
-  assert.equal(files.has('v1/index.json'),false);
   const index=JSON.parse(files.get('v2/index.json'));
   assert.equal(index.plugins[0].version,'0.2.5999');
   assert.ok(index.plugins[0].history.size>2*1024*1024);
 });
 
-test('split migration preserves the entire v1 contract and v2 binds summaries to immutable histories', t => {
-  const root=fs.mkdtempSync(path.join(os.tmpdir(),'oxideterm-catalog-'));
+test('migration preserves the catalog contract and v2 binds summaries to immutable histories', t => {
+  const root=fs.mkdtempSync(path.join(os.tmpdir(),'taim-catalog-'));
   t.after(()=>fs.rmSync(root,{recursive:true,force:true}));
   const source=path.join(root,'sources');
   migrateCatalog(initial,source);
   assert.deepEqual(loadCatalogSources(source),initial);
   const files=catalogOutputs(initial);
-  assert.equal(files.has('v1/index.json'),false);
   const compact=JSON.parse(files.get('v2/index.json'));
   assert.equal(compact.version,2);
   assert.deepEqual(compact.plugins.map(entry=>entry.id),['com.example.z','com.example.a']);
@@ -121,7 +107,6 @@ test('split migration preserves the entire v1 contract and v2 binds summaries to
     assert.equal(JSON.parse(body).id,entry.id);
   }
   const output=path.join(root,'generated');
-  freezeV1(output);
   generateCatalog({directory:source,output});
   generateCatalog({directory:source,output,check:true});
   fs.writeFileSync(path.join(output,'v2/index.json'),'{}');
@@ -129,7 +114,7 @@ test('split migration preserves the entire v1 contract and v2 binds summaries to
 });
 
 test('stale parallel release records merge without losing other releases and refuse changed assets', t => {
-  const root=fs.mkdtempSync(path.join(os.tmpdir(),'oxideterm-catalog-import-'));
+  const root=fs.mkdtempSync(path.join(os.tmpdir(),'taim-catalog-import-'));
   t.after(()=>fs.rmSync(root,{recursive:true,force:true}));
   migrateCatalog(initial,root);
   for(const [id,version] of [['com.example.z','0.2.0'],['com.example.a','0.2.0'],['com.example.z','0.3.0']]) {
@@ -151,7 +136,7 @@ test('stale parallel release records merge without losing other releases and ref
   assert.throws(()=>importCatalogEntry(tampered,root),/immutable release/);
   assert.deepEqual(loadCatalogSources(root),catalog);
   const corrected=structuredClone(catalog.plugins[0]);
-  corrected.releases[1].compatibilityCorrections=[{engines:{oxideterm:'>=2.1.0, <3.0.0'},reason:'API removed',recordedAt:'2026-10-06T00:01:00Z'}];
+  corrected.releases[1].compatibilityCorrections=[{engines:{taim:'>=0.0.1, <1.0.0'},reason:'API removed',recordedAt:'2026-10-06T00:01:00Z'}];
   importCatalogEntry(corrected,root);
   const loaded=loadCatalogSources(root).plugins[0];
   assert.deepEqual(loaded.releases[1].compatibilityCorrections,corrected.releases[1].compatibilityCorrections);
@@ -159,12 +144,11 @@ test('stale parallel release records merge without losing other releases and ref
 });
 
 test('publisher catches up multiple versions, validates uploaded bytes, and entry generation does not register early', {skip:process.platform==='win32'}, t => {
-  const root=fs.mkdtempSync(path.join(os.tmpdir(),'oxideterm-catalog-publisher-'));
+  const root=fs.mkdtempSync(path.join(os.tmpdir(),'taim-catalog-publisher-'));
   t.after(()=>fs.rmSync(root,{recursive:true,force:true}));
   for(const directory of ['scripts','registry/plugins','fixtures','bin','plugins/demo']) fs.mkdirSync(path.join(root,directory),{recursive:true});
   for(const name of ['sync-catalog.mjs','catalog-source.mjs','release-plugin.mjs','validate-registry.mjs']) fs.copyFileSync(new URL(name,import.meta.url),path.join(root,'scripts',name));
   fs.copyFileSync(new URL('../registry/categories.json',import.meta.url),path.join(root,'registry/categories.json'));
-  freezeV1(path.join(root,'registry'),{version:1,plugins:[]});
   fs.symlinkSync(path.resolve(import.meta.dirname,'../node_modules'),path.join(root,'node_modules'),'dir');
   const repository='example/plugins';
   let producer={version:1,plugins:[]};
@@ -173,9 +157,9 @@ test('publisher catches up multiple versions, validates uploaded bytes, and entr
     const tag=`demo-v${version}`;
     const directory=path.join(root,'fixtures',tag);
     fs.mkdirSync(directory,{recursive:true});
-    const manifest={id:'com.example.demo',name:'Demo',version,engines:{oxideterm:'>=2.0.0'},tags:['utilities']};
+    const manifest={id:'com.example.demo',name:'Demo',version,engines:{taim:'>=0.0.1'},tags:['utilities']};
     if(version!=='1.0.0') {
-      manifest.engines={oxideterm:'>=2.2.2'};
+      manifest.engines={taim:'>=0.0.2'};
       manifest.runtime={kind:'language',entry:'parser.wasm'};
       manifest.contributes={language:{id:'custom-lang',displayName:'Custom Language',extensions:[`v${version.replaceAll('.','')}`]}};
     }
@@ -222,7 +206,7 @@ else throw new Error('Unexpected gh command');
   execFileSync('git',['commit','--no-verify','-m','Published v2 fixture'],{cwd:root,stdio:'ignore'});
   const baseline=execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim();
   const validate=()=>execFileSync(process.execPath,[path.join(root,'scripts/validate-registry.mjs')],{cwd:root,env:{...environment,REGISTRY_BASE_REF:baseline},encoding:'utf8',stdio:['ignore','pipe','pipe']});
-  assert.match(validate(),/Validated 1 OxideTerm plugin entries/);
+  assert.match(validate(),/Validated 1 Taim plugin entries/);
   const publishedSummary=JSON.parse(fs.readFileSync(path.join(root,'registry/v2/index.json'))).plugins[0];
   const historyFile=path.join(root,'registry/v2/plugins',publishedSummary.id,publishedSummary.history.checksum.slice('sha256:'.length)+'.json');
   const historicalBytes=fs.readFileSync(historyFile);
@@ -235,13 +219,6 @@ else throw new Error('Unexpected gh command');
   fs.writeFileSync(path.join(root,'registry/plugins/com.example.demo/releases/2.0.0.json'),JSON.stringify(changedSource));
   assert.throws(validate,/published release changed or removed/);
   fs.writeFileSync(path.join(root,'registry/plugins/com.example.demo/releases/2.0.0.json'),originalSource);
-  const v1File=path.join(root,'registry/v1/index.json');
-  const frozen=fs.readFileSync(v1File);
-  fs.appendFileSync(v1File,'\n');
-  fs.writeFileSync(path.join(root,'registry/v1/index.sha256'),createHash('sha256').update(fs.readFileSync(v1File)).digest('hex')+'\n');
-  assert.throws(validate,/Frozen v1 catalog differs from the previous commit/);
-  fs.writeFileSync(v1File,frozen);
-  fs.writeFileSync(path.join(root,'registry/v1/index.sha256'),createHash('sha256').update(frozen).digest('hex')+'\n');
   const {manifest,file}=publish('3.0.0','03');
   fs.writeFileSync(path.join(root,'plugins/demo/plugin.json'),JSON.stringify(manifest));
   const output=path.join(root,'entry.json');
@@ -263,7 +240,7 @@ else throw new Error('Unexpected gh command');
   fs.rmSync(path.join(root,'registry/plugins/com.example.demo'),{recursive:true});
   fs.rmSync(path.join(root,'registry/v2/plugins/com.example.demo'),{recursive:true});
   generateCatalog({directory:path.join(root,'registry/plugins'),output:path.join(root,'registry')});
-  assert.match(validate(),/Validated 0 OxideTerm plugin entries/);
+  assert.match(validate(),/Validated 0 Taim plugin entries/);
   assert.match(sync(),/Imported 0 unpublished/);
   assert.deepEqual(loadCatalogSources(path.join(root,'registry/plugins')).plugins,[]);
   assert.deepEqual(JSON.parse(fs.readFileSync(path.join(root,'registry/v2/index.json'))).plugins,[]);

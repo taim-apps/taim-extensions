@@ -16,9 +16,7 @@
   ],
   "homepage": "https://github.com/AnalyseDeCircuit/oxideterm-plugins/tree/main/plugins/host-tools-dashboard",
   "updatedAt": "2026-10-05T11:06:26.799Z",
-  "legacy": {
-    "version": "0.3.0",
-    "minOxideTermVersion": "2.0.20"
-  },
-  "order": 0
+  "order": 0,
+  "version": "0.3.0",
+  "minTaimVersion": "0.0.1"
 }

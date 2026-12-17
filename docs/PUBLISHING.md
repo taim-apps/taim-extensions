@@ -93,7 +93,7 @@ Issue 需要提供：
 
 - 插件 ID、展示名称、作者、客观的一句话描述；
 - 源码仓库、主页和许可证；
-- 插件版本，以及 `plugin.json` 中声明的宿主兼容范围（`engines.oxideterm`）；
+- 插件版本，以及 `plugin.json` 中声明的宿主兼容范围（`engines.taim`）；
 - 每个平台的 target、不可变下载地址、SHA-256 和准确字节数；
 - `plugin.json` 申请的全部能力；
 - 已实际验证的平台；
@@ -120,12 +120,12 @@ Issue 需要提供：
 插件版本与主应用版本独立递增。新发布的安装包必须在 `plugin.json` 中声明宿主兼容范围，目录中对应的发布记录必须填写同一范围：
 
 ```json
-{ "engines": { "oxideterm": ">=2.3.0, <3.0.0" } }
+{ "engines": { "taim": ">=0.0.1, <1.0.0" } }
 ```
 
 这只是格式示例，不代表实际兼容承诺。使用明确的比较符和完整版本，多个条件用逗号分隔，表示必须同时满足。不支持 npm 的 `||` 或连字符范围写法。应验证声明的兼容边界；宿主版本范围不能替代语法解析器的二进制接口或插件接口兼容检查。
 
-每次发布都向 `releases` 添加包含 `version`、`engines` 和 `packages` 的记录，保留原始声明及资产。兼容性纠错通过追加记录完成，并填写原因和时间。现有条目的顶层 `version`、`minOxideTermVersion` 和 `packages` 保留为旧客户端读取的版本记录，同一安装包记录也应纳入历史。不要随着新版发布覆盖顶层记录。
+每次发布都向 `releases` 添加包含 `version`、`engines` 和 `packages` 的记录，保留原始声明及资产。兼容性纠错通过追加记录完成，并填写原因和时间。现有条目的顶层 `version`、`minTaimVersion` 和 `packages` 是旧版记录，同一安装包记录也应纳入历史。不要随着新版发布覆盖顶层记录。
 
 主应用会在安装和启动时检查兼容性，应用升级和降级后同样生效。启动时限时刷新官方目录，再激活运行时；离线时使用上次有效的缓存。根据插件标识和版本精确匹配到的最新纠错声明优先于安装包声明，但不会改写磁盘上的安装包。不兼容插件保留文件、设置和启用偏好。手动刷新市场也会保存目录，供下次启动使用。未被目录收录且未声明范围的旧插件仍允许使用。
 
@@ -142,7 +142,7 @@ node scripts/release-plugin.mjs prepare ../my-plugin
 node scripts/release-plugin.mjs prepare ../my-plugin --requires-current-app --host-repo ../OxideTerm
 ```
 
-应在打包前执行准备步骤。工具将 `engines.oxideterm` 写入源码清单，不会修改已生成的 ZIP。打包后，从实际安装包生成市场记录：
+应在打包前执行准备步骤。工具将 `engines.taim` 写入源码清单，不会修改已生成的 ZIP。打包后，从实际安装包生成市场记录：
 
 ```sh
 node scripts/release-plugin.mjs record ../my-plugin \
@@ -158,13 +158,13 @@ node scripts/release-plugin.mjs record ../my-plugin \
 
 ```sh
 node scripts/release-plugin.mjs correct com.example.my-plugin \
-  --version 1.0.0 --host-range ">=2.2.0, <3.0.0" \
+  --version 1.0.0 --host-range ">=0.0.1, <1.0.0" \
   --reason "主程序 3.0 已移除旧接口"
 ```
 
 此命令追加 `compatibilityCorrections`，保留原始范围、安装包及此前纠错记录。客户端采用最后一条纠错声明；持续集成拒绝改写或删除旧纠错记录。
 
-旧客户端继续读取顶层记录，不会因此获得版本历史选择或运行时检查能力。部分旧原生客户端还存在字段名大小写不一致、未读取 `minOxideTermVersion` 的问题。不能只靠该字段向旧客户端隐藏新插件类型；发布新的语言插件前，须确认对应的目录发布方案。
+旧客户端继续读取顶层记录，不会因此获得版本历史选择或运行时检查能力。不能只靠 `minTaimVersion` 向旧客户端隐藏新插件类型；发布新的语言插件前，须确认对应的目录发布方案。
 
 ## 只更新市场文案
 
@@ -191,8 +191,8 @@ node scripts/release-plugin.mjs correct com.example.my-plugin \
 - `downloadUrl` 必须使用 HTTPS 并指向不可变版本资产。
 - `checksum` 是 64 位十六进制 SHA-256，可带 `sha256:` 前缀。
 - `size` 是安装包的准确字节数。
-- `minOxideTermVersion` 是顶层兼容记录的最低宿主版本，使用完整语义化版本。
-- `releases[].engines.oxideterm` 声明该发布版本的宿主兼容范围。
+- `minTaimVersion` 是顶层兼容记录的最低宿主版本，使用完整语义化版本。
+- `releases[].engines.taim` 声明该发布版本的宿主兼容范围。
 - `releases[].packages` 保存该版本各平台的下载地址、校验值和大小。
 - `description`、`tags` 和 `capabilitiesSummary` 是应用内展示信息。
 - v2 的 `listedAt` 是首次收录时间，首次写入目录后保持不变；已有插件按索引提交记录回填。
@@ -211,18 +211,14 @@ node scripts/release-plugin.mjs correct com.example.my-plugin \
 
 ```text
 registry/categories.json                         市场分类
-registry/plugins/<id>/metadata.json               展示信息和固定的旧客户端版本
+registry/plugins/<id>/metadata.json               展示信息和当前版本
 registry/plugins/<id>/releases/<version>.json      不可变版本记录
 registry/plugins/<id>/corrections/<version>/000001.json  顺序追加的兼容纠错
-registry/v1/index.json                            冻结的旧客户端目录，禁止更新
-registry/v1/index.sha256                          冻结内容的校验值
 registry/v2/index.json                            自动生成，只含展示摘要和历史引用
 registry/v2/plugins/<id>/<sha256>.json             自动生成，单个插件的完整历史
 ```
 
 `record` 和 `correct` 默认维护源记录，只生成 v2 索引。展示信息修改直接编辑对应的 `metadata.json`；分类标识登记在 `categories.json`。不要手动改生成文件或删除旧历史文件。摘要引用包含历史文件的精确大小和摘要，客户端只读取已安装插件及当前页插件的历史，离线启动仍检查当前已安装版本的兼容纠错。
-
-v1 的原地址、索引内容及对应安装包持续保留，后续不接收新插件、新版本、文案修改或兼容纠错。旧客户端继续使用冻结内容，但无法从市场发现新的插件和更新；用户需要升级到支持 v2 目录的主程序版本。不得替换、删除冻结目录中引用的 Release 资产。
 
 一方插件流水线用以下命令生成发布记录，随最终安装包一起上传到同一个 Release：
 
@@ -243,6 +239,6 @@ node scripts/catalog.mjs import /path/to/reviewed-catalog-entry.json
 node scripts/sync-catalog.mjs --repository AnalyseDeCircuit/oxideterm-plugins --dry-run
 ```
 
-每次生成和校验都检查 v1 的精确字节与冻结校验值一致；持续集成还与前一提交比较，禁止通过同时改写索引和校验值解除冻结。v1 不再参与生成，后续版本历史增长不受旧版完整索引大小的限制。v2 摘要索引限制为 2 MiB，单个插件的独立历史限制为 8 MiB。远端旧历史文件应继续保留，保证已缓存摘要中的下载引用可用。
+目录只有 v2 一种输出格式：摘要索引限制为 2 MiB，单个插件的独立历史限制为 8 MiB。已发布的历史文件应继续保留，保证已缓存摘要中的下载引用可用。
 
-核对下载包清单中的版本和宿主范围与发布记录一致。运行 `npm ci --ignore-scripts`、`npm test` 和 `npm run check`。如需对照历史提交，运行 `node scripts/validate-registry.mjs` 时将环境变量 `REGISTRY_BASE_REF` 设为基准提交的完整标识；持续集成会自动与推送前的 v2 历史比较，拒绝删除或修改已发布记录、删除已发布历史文件或改动冻结的 v1。首次迁移以原 v1 中的发布记录为历史基准。
+核对下载包清单中的版本和宿主范围与发布记录一致。运行 `npm ci --ignore-scripts`、`npm test` 和 `npm run check`。如需对照历史提交，运行 `node scripts/validate-registry.mjs` 时将环境变量 `REGISTRY_BASE_REF` 设为基准提交的完整标识；持续集成会自动与推送前的 v2 历史比较，拒绝删除或修改已发布记录、删除已发布历史文件。

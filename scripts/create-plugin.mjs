@@ -22,7 +22,7 @@ const usage = `Usage:
     --author <author-name>
 
 Compatibility:
-  Defaults to the latest stable OxideTerm release.
+  Defaults to the latest stable host release.
   --host-repo <checkout> reads the local app version instead.
   --host-range ">=2.3.0, <3.0.0" declares a tested range explicitly.
 
@@ -91,7 +91,7 @@ const manifestPath = path.join(targetDirectory, "plugin.json");
 const manifest = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
 manifest.id = pluginId;
 manifest.name = pluginName;
-manifest.description = `${pluginName} for OxideTerm.`;
+manifest.description = `${pluginName} for Taim.`;
 manifest.author = pluginAuthor;
 manifest.engines = initial.engines;
 if (manifest.contributes?.tabs?.[0]) {

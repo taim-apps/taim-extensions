@@ -6,11 +6,10 @@ import { isDeepStrictEqual } from "node:util";
 import { fileURLToPath } from "node:url";
 import { createHash } from "node:crypto";
 import semver from "semver";
-import { loadCatalogSources, validateFrozenV1, withdrawnPluginIds } from './catalog-source.mjs';
+import { loadCatalogSources, withdrawnPluginIds } from './catalog-source.mjs';
 
 // Release ordering and manifest ranges use semantic versions.
 const repositoryRoot = path.resolve(import.meta.dirname, "..");
-const registryPath = path.join(repositoryRoot, "registry", "v1", "index.json");
 const supportedTargets = new Set([
   "any",
   "aarch64-apple-darwin",
@@ -58,12 +57,8 @@ export function validateRegistry(registry) {
     requireText(plugin.id, "plugin.id");
     requireText(plugin.name, `${plugin.id}.name`);
     requireVersion(plugin.version, `${plugin.id}.version`);
-    if (plugin.minOxideTermVersion !== undefined) {
-      requireVersion(plugin.minOxideTermVersion, `${plugin.id}.minOxideTermVersion`);
-    }
-    if (plugin.minOxidetermVersion !== undefined) {
-      requireVersion(plugin.minOxidetermVersion, `${plugin.id}.minOxidetermVersion`);
-      if (plugin.minOxideTermVersion !== undefined) throw new Error("Use only one minimum-host field spelling");
+    if (plugin.minTaimVersion !== undefined) {
+      requireVersion(plugin.minTaimVersion, `${plugin.id}.minTaimVersion`);
     }
     optionalText(plugin.description, `${plugin.id}.description`, 1000);
     optionalText(plugin.author, `${plugin.id}.author`, 128);
@@ -193,13 +188,13 @@ function requireHttpsUrl(value, field) {
 }
 
 export function requireEngines(engines, field) {
-  requireText(engines?.oxideterm, `${field}.engines.oxideterm`);
+  requireText(engines?.taim, `${field}.engines.taim`);
   // Use explicit comparators shared with Rust semver, avoiding npm-only range syntax.
-  const comparators = engines.oxideterm.split(",").map(value => value.trim());
+  const comparators = engines.taim.split(",").map(value => value.trim());
   if (!comparators.every(value =>
     /^(?:>=|<=|>|<|=|~|\^)\s*\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/.test(value)
     && semver.validRange(value))) {
-    throw new Error(`${field}: use explicit host comparators such as >=2.3.0, <3.0.0`);
+    throw new Error(`${field}: use explicit host comparators such as >=0.0.1, <1.0.0`);
   }
 }
 
@@ -210,8 +205,7 @@ function sortedPackages(packages) {
 function legacySnapshot(plugin) {
   return {
     version: plugin.version,
-    minOxideTermVersion: plugin.minOxideTermVersion,
-    minOxidetermVersion: plugin.minOxidetermVersion,
+    minTaimVersion: plugin.minTaimVersion,
     engines: plugin.engines,
     packages: sortedPackages(plugin.packages),
   };
@@ -242,8 +236,6 @@ export function validateHistory(previous, current) {
 
 function publishedCatalogAt(base, withdrawn) {
   const options = { cwd: repositoryRoot, encoding: "utf8", maxBuffer: 16*1024*1024 };
-  const hasV2 = execFileSync('git', ['ls-tree', '--name-only', base, '--', 'registry/v2/index.json'], options).trim();
-  if (!hasV2) return JSON.parse(execFileSync('git', ['show', `${base}:registry/v1/index.json`], options));
   const index = JSON.parse(execFileSync('git', ['show', `${base}:registry/v2/index.json`], options));
   if (index.version !== 2 || !Array.isArray(index.plugins)) throw new Error('Invalid published v2 catalog');
   const plugins = index.plugins.filter(summary => !withdrawn.has(summary.id)).map(summary => {
@@ -261,20 +253,17 @@ function publishedCatalogAt(base, withdrawn) {
 }
 
 if (process.argv[1] && fs.existsSync(process.argv[1]) && fileURLToPath(import.meta.url) === fs.realpathSync(process.argv[1])) {
-  validateFrozenV1();
   const registry = loadCatalogSources();
   validateRegistry(registry);
   const base = process.env.REGISTRY_BASE_REF;
   if (base && !/^0+$/.test(base)) {
     const withdrawn = withdrawnPluginIds();
     if (!/^[0-9a-f]{40}$/.test(base)) throw new Error("REGISTRY_BASE_REF must be a full commit SHA");
-    const previousV1 = execFileSync('git', ['show', `${base}:registry/v1/index.json`], {cwd:repositoryRoot});
-    if (!fs.readFileSync(registryPath).equals(previousV1)) throw new Error('Frozen v1 catalog differs from the previous commit');
     const removedHistories = execFileSync('git', ['diff', '--name-only', '--diff-filter=D', base, '--', 'registry/v2/plugins'], {cwd:repositoryRoot,encoding:'utf8'}).trim();
     if (removedHistories.split('\n').some(file => file && !withdrawn.has(file.split('/')[3]))) {
       throw new Error('Published v2 history artifacts cannot be deleted');
     }
     validateHistory(publishedCatalogAt(base, withdrawn), registry);
   }
-  process.stdout.write(`Validated ${registry.plugins.length} OxideTerm plugin entries.\n`);
+  process.stdout.write(`Validated ${registry.plugins.length} Taim plugin entries.\n`);
 }

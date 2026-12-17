@@ -14,7 +14,7 @@ fs.copyFileSync(path.join(root, 'target', releaseSubdir, binary), path.join(root
 if (!isWindows) fs.chmodSync(path.join(root, 'bin', binary), 0o755);
 const manifest = JSON.parse(fs.readFileSync(path.join(root, 'plugin.json')));
 manifest.runtime.entry = `bin/${binary}`;
-if (process.argv.includes('--local')) { manifest.version += '-local.1'; manifest.engines.oxideterm = '>=2.2.0'; }
+if (process.argv.includes('--local')) { manifest.version += '-local.1'; manifest.engines.taim = '>=0.0.1'; }
 const files = { 'plugin.json': strToU8(JSON.stringify(manifest, null, 2) + '\n') };
 for (const file of [`bin/${binary}`, 'LICENSE', 'README.md', 'README.en.md']) files[file] = [fs.readFileSync(path.join(root, file)), { os: 3, attrs: ((file.startsWith('bin/') ? 0o100755 : 0o100644) << 16) >>> 0 }];
 

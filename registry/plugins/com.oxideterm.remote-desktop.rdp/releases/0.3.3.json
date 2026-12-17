@@ -2,7 +2,7 @@
   "release": {
     "version": "0.3.3",
     "engines": {
-      "oxideterm": ">=2.4.3"
+      "taim": ">=0.0.1"
     },
     "packages": [
       {

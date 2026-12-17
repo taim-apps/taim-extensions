@@ -159,7 +159,7 @@ for (const source of pluginDirectories) {
   }
 }
 
-process.stdout.write(`Validated ${pluginDirectories.length} OxideTerm plugin and template directories.\n`);
+process.stdout.write(`Validated ${pluginDirectories.length} Taim plugin and template directories.\n`);
 
 function requireText(value, field) {
   if (typeof value !== "string" || value.trim().length === 0) {

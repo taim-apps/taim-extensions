@@ -4,7 +4,6 @@
   "description": "Example metadata only. This entry is not published in the official catalog.",
   "author": "Example Author",
   "version": "1.0.0",
-  "minOxideTermVersion": "2.0.21",
   "tags": [
     "sample"
   ],
@@ -25,7 +24,7 @@
     {
       "version": "1.0.0",
       "engines": {
-        "oxideterm": ">=2.0.21"
+        "taim": ">=0.0.1"
       },
       "packages": [
         {
@@ -36,5 +35,6 @@
         }
       ]
     }
-  ]
+  ],
+  "minTaimVersion": "0.0.1"
 }

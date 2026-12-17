@@ -29,7 +29,7 @@
     }
   },
   "engines": {
-    "oxideterm": ">=2.2.2"
+    "taim": ">=0.0.1"
   },
   "license": "Apache-2.0"
 }

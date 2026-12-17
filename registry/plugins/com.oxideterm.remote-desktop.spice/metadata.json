@@ -12,11 +12,9 @@
   "listedAt": "2026-11-30T10:42:48.553Z",
   "latestReleaseAt": "2026-12-06T13:14:15Z",
   "order": 72,
-  "legacy": {
-    "version": "0.1.1",
-    "engines": {
-      "oxideterm": ">=2.4.3"
-    },
-    "minOxidetermVersion": "2.4.3"
-  }
+  "version": "0.1.1",
+  "engines": {
+    "taim": ">=0.0.1"
+  },
+  "minTaimVersion": "0.0.1"
 }

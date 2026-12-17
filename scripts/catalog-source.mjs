@@ -6,7 +6,6 @@ import semver from 'semver';
 import { validateRegistry, validateHistory } from './validate-registry.mjs';
 
 export const repository = path.resolve(import.meta.dirname, '..');
-export const defaultCatalog = path.join(repository, 'registry/v1/index.json');
 export const sourceDirectory = path.join(repository, 'registry/plugins');
 const json = value => JSON.stringify(value, null, 2) + '\n';
 const read = file => JSON.parse(fs.readFileSync(file, 'utf8'));
@@ -17,16 +16,12 @@ export function withdrawnPluginIds() {
   if (!fs.existsSync(file)) return new Set();
   const entries = read(file);
   if (!Array.isArray(entries)) throw new Error('Invalid plugin withdrawals');
-  const frozen = read(path.join(repository, 'registry/v1/index.json'));
   const ids = new Set();
   for (const entry of entries) {
     if (!/^[a-z0-9][a-z0-9.-]*$/.test(entry.id ?? '') || ids.has(entry.id)
       || typeof entry.reason !== 'string' || !entry.reason.trim()
       || typeof entry.withdrawnAt !== 'string' || Number.isNaN(Date.parse(entry.withdrawnAt))) {
       throw new Error('Invalid plugin withdrawal');
-    }
-    if (frozen.plugins.some(plugin => plugin.id === entry.id)) {
-      throw new Error('Frozen v1 plugins cannot be withdrawn');
     }
     ids.add(entry.id);
   }
@@ -52,17 +47,8 @@ function writeImmutable(file, value) {
 }
 
 function metadataFor(entry, order) {
-  const { releases, version, engines, packages, minOxideTermVersion, minOxidetermVersion, ...metadata } = entry;
-  return {
-    ...metadata,
-    order,
-    legacy: {
-      version,
-      ...(engines === undefined ? {} : { engines }),
-      ...(minOxideTermVersion === undefined ? {} : { minOxideTermVersion }),
-      ...(minOxidetermVersion === undefined ? {} : { minOxidetermVersion }),
-    },
-  };
+  const { releases, packages, ...metadata } = entry;
+  return { ...metadata, order };
 }
 
 function writeRelease(root, release, publishedAt) {
@@ -99,7 +85,7 @@ export function loadCatalogSources(directory = sourceDirectory) {
     if (withdrawn.has(metadata.id)) throw new Error('Withdrawn plugin remains in catalog sources');
     if (metadata.id !== entry.name || !/^[a-z0-9][a-z0-9.-]*$/.test(metadata.id)) throw new Error('Catalog directory and identity differ');
     if (metadata.tags?.length > 2 || metadata.tags?.some(tag=>!categories.has(tag))) throw new Error('Use at most two registered marketplace categories');
-    const { legacy, order, ...display } = metadata;
+    const { order, ...display } = metadata;
     const publicationDates = new Map();
     if (!Number.isSafeInteger(order) || order < 0) throw new Error('Invalid catalog order');
     const releases = fs.readdirSync(path.join(root, 'releases')).filter(file => file.endsWith('.json')).map(file => {
@@ -123,30 +109,18 @@ export function loadCatalogSources(directory = sourceDirectory) {
     if (!display.latestReleaseAt && publicationDates.has(releases.at(-1)?.version)) {
       display.latestReleaseAt = publicationDates.get(releases.at(-1).version);
     }
-    const baseline = releases.find(release => release.version === legacy?.version);
-    if (!baseline) throw new Error('Legacy release missing');
-    return { order, plugin: { ...display, ...legacy, packages: baseline.packages, releases } };
+    const baseline = releases.find(release => release.version === display.version);
+    if (!baseline) throw new Error('Catalog entry version has no matching release');
+    return { order, plugin: { ...display, packages: baseline.packages, releases } };
   }).sort((a,b)=>a.order-b.order || a.plugin.id.localeCompare(b.plugin.id)).map(record=>record.plugin);
   const catalog = { version: 1, plugins };
   validateRegistry(catalog);
   return catalog;
 }
 
-export function readCatalog(file = defaultCatalog) {
-  if (path.resolve(file) === defaultCatalog) {
-    validateFrozenV1();
-    return loadCatalogSources();
-  }
-  return read(file);
-}
-
-export function validateFrozenV1(directory = path.join(repository, 'registry')) {
-  const bytes = fs.readFileSync(path.join(directory, 'v1/index.json'));
-  const expected = fs.readFileSync(path.join(directory, 'v1/index.sha256'), 'utf8').trim();
-  if (!/^[0-9a-f]{64}$/.test(expected) || digest(bytes) !== expected) {
-    throw new Error('Frozen v1 catalog changed; publish updates only to v2');
-  }
-  validateRegistry(JSON.parse(bytes));
+// registry/plugins 是唯一的事实来源；--catalog 仅用于指向一份导出的目录副本。
+export function readCatalog(file) {
+  return file ? read(file) : loadCatalogSources();
 }
 
 export function importCatalogEntry(entry, directory = sourceDirectory) {
@@ -209,7 +183,7 @@ export function catalogOutputs(catalog, baseUrl = 'https://raw.githubusercontent
     const file = `v2/plugins/${entry.id}/${hash}.json`;
     files.set(file,bytes);
     const latest = [...entry.releases].sort((a,b)=>semver.rcompare(a.version,b.version))[0];
-    const { packages, releases, minOxideTermVersion, minOxidetermVersion, downloadUrl, checksum, size, ...summary } = entry;
+    const { packages, releases, minTaimVersion, downloadUrl, checksum, size, ...summary } = entry;
     return {
       ...summary, version: latest.version,
       engines: latest.compatibilityCorrections?.at(-1)?.engines ?? latest.engines,
@@ -221,7 +195,6 @@ export function catalogOutputs(catalog, baseUrl = 'https://raw.githubusercontent
 }
 
 export function generateCatalog({ directory = sourceDirectory, output = path.join(repository,'registry'), check = false } = {}) {
-  validateFrozenV1(output);
   const files = catalogOutputs(loadCatalogSources(directory));
   if (Buffer.byteLength(files.get('v2/index.json')) > 2*1024*1024) throw new Error('v2 summary catalog exceeds the client 2 MiB limit');
   for (const [name,bytes] of files) {

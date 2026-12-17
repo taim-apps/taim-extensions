@@ -93,7 +93,7 @@ The Issue must include:
 
 - plugin ID, display name, author, and a concise factual description;
 - source repository, homepage, and license;
-- plugin version and the supported OxideTerm range from `plugin.json` (`engines.oxideterm`);
+- plugin version and the supported host range from `plugin.json` (`engines.taim`);
 - target, immutable download URL, SHA-256, and exact byte size for every platform package;
 - every capability requested by `plugin.json`;
 - platforms that were actually tested;
@@ -120,12 +120,12 @@ Clients with release-history support select the highest compatible semantic vers
 Plugin versions advance independently of OxideTerm versions. Each new package must declare its supported host range in `plugin.json`, and its catalog release must repeat that range:
 
 ```json
-{ "engines": { "oxideterm": ">=2.3.0, <3.0.0" } }
+{ "engines": { "taim": ">=0.0.1, <1.0.0" } }
 ```
 
 This is an example, not a compatibility claim. Use explicit comparators with complete versions, separated by commas for intersection. npm-style `||` and hyphen ranges are not supported. Test the claimed boundaries; a host range does not replace Tree-sitter grammar ABI or plugin API compatibility checks.
 
-Append each published version to `releases` with its `version`, `engines`, and `packages`. Keep the original declaration and assets unchanged. Compatibility corrections are appended separately with a reason and timestamp. For an existing listing, retain the top-level `version`, `minOxideTermVersion`, and `packages` as the legacy snapshot and include that same package record in the history. Do not overwrite the snapshot with each new release.
+Append each published version to `releases` with its `version`, `engines`, and `packages`. Keep the original declaration and assets unchanged. Compatibility corrections are appended separately with a reason and timestamp. For an existing listing, retain the top-level `version`, `minTaimVersion`, and `packages` as the legacy snapshot and include that same package record in the history. Do not overwrite the snapshot with each new release.
 
 OxideTerm checks compatibility during installation and startup, including after app upgrades and downgrades. Startup refreshes the official catalog with a bounded wait before runtime activation; offline startup uses the last valid cached catalog. The latest correction for an exact plugin ID and version takes precedence over the packaged declaration without changing the package on disk. Incompatible plugins retain their files, settings, and enable preference. Manual marketplace refreshes also save the catalog for the next startup. Unlisted legacy packages without a declared range remain permitted.
 
@@ -142,7 +142,7 @@ node scripts/release-plugin.mjs prepare ../my-plugin
 node scripts/release-plugin.mjs prepare ../my-plugin --requires-current-app --host-repo ../OxideTerm
 ```
 
-Prepare before packaging. The tool writes `engines.oxideterm` to the source manifest; it never rewrites an existing ZIP. After packaging, generate the marketplace record from the actual archives:
+Prepare before packaging. The tool writes `engines.taim` to the source manifest; it never rewrites an existing ZIP. After packaging, generate the marketplace record from the actual archives:
 
 ```sh
 node scripts/release-plugin.mjs record ../my-plugin \
@@ -158,13 +158,13 @@ To correct a published compatibility statement:
 
 ```sh
 node scripts/release-plugin.mjs correct com.example.my-plugin \
-  --version 1.0.0 --host-range ">=2.2.0, <3.0.0" \
+  --version 1.0.0 --host-range ">=0.0.1, <1.0.0" \
   --reason "The old API was removed in host 3.0"
 ```
 
 This appends `compatibilityCorrections`; it does not edit the original range, assets, or earlier corrections. Clients select the last correction. CI rejects rewriting or deleting earlier correction records.
 
-Older clients keep reading the top-level snapshot and do not gain history selection or runtime checks. Some older native clients also failed to read `minOxideTermVersion` because of a field-name mismatch. Do not rely on that field alone to hide new-only plugin types from those clients; confirm the publication strategy before listing new language packages.
+Older clients keep reading the top-level snapshot and do not gain history selection or runtime checks. Do not rely on `minTaimVersion` alone to hide new-only plugin types from those clients; confirm the publication strategy before listing new language packages.
 
 ## Update marketplace text only
 
@@ -191,8 +191,8 @@ Several targets may reference the same package only when its runtime entry and d
 - `downloadUrl` must use HTTPS and point to an immutable versioned asset.
 - `checksum` is a 64-digit hexadecimal SHA-256, optionally prefixed with `sha256:`.
 - `size` is the exact package size in bytes.
-- `minOxideTermVersion` is the legacy snapshot's minimum complete semantic version.
-- `releases[].engines.oxideterm` is the release's supported host range.
+- `minTaimVersion` is the legacy snapshot's minimum complete semantic version.
+- `releases[].engines.taim` is the release's supported host range.
 - `releases[].packages` contains that version's platform packages, URLs, digests, and sizes.
 - `description`, `tags`, and `capabilitiesSummary` are shown inside OxideTerm.
 - In v2, `listedAt` records initial listing and stays unchanged after registration;
@@ -213,11 +213,9 @@ Authoritative records are split by plugin; generated indexes are not edited by h
 
 ```text
 registry/categories.json                         marketplace categories
-registry/plugins/<id>/metadata.json               display metadata and frozen legacy snapshot
+registry/plugins/<id>/metadata.json               display metadata and current version
 registry/plugins/<id>/releases/<version>.json      immutable release record
 registry/plugins/<id>/corrections/<version>/000001.json  append-only correction sequence
-registry/v1/index.json                            frozen original catalog; no updates
-registry/v1/index.sha256                          checksum of the frozen contents
 registry/v2/index.json                            generated summaries and history references
 registry/v2/plugins/<id>/<sha256>.json             generated complete history for one plugin
 ```
@@ -228,12 +226,6 @@ IDs in `categories.json`. Do not edit generated files or remove older history
 artifacts. Each reference binds the exact history size and SHA-256; clients load
 histories for installed plugins and the current page, including exact-version
 compatibility corrections during offline startup.
-
-The original v1 URL, exact contents, and referenced packages remain available.
-v1 no longer receives plugins, releases, metadata changes, or compatibility
-corrections. Existing clients retain the frozen catalog but cannot discover new
-plugins or updates; users must upgrade to a host supporting v2. Never replace or
-delete Release assets referenced by the frozen catalog.
 
 First-party CI producers generate an entry and upload it with the final ZIPs to
 the same Release:
@@ -270,11 +262,8 @@ node scripts/catalog.mjs import /path/to/reviewed-catalog-entry.json
 node scripts/sync-catalog.mjs --repository AnalyseDeCircuit/oxideterm-plugins --dry-run
 ```
 
-Generation and validation check the exact v1 bytes against the freeze checksum.
-CI also compares v1 with the previous commit, so changing both the catalog and
-checksum cannot lift the freeze. v1 is no longer generated, and later history
-growth is independent of the old full-index size limit. The v2 summary index has
-a 2 MiB limit, and individual histories have an 8 MiB limit. Keep old remote
-histories available so references in cached root catalogs continue to work.
+The catalog has a single v2 output: the summary index has a 2 MiB limit and
+individual histories have an 8 MiB limit. Keep published remote histories
+available so references in cached root catalogs continue to work.
 
-Compare the downloaded manifest's version and host range with the submitted release record. Run `npm ci --ignore-scripts`, `npm test`, and `npm run check`. To verify history against a previous commit, set `REGISTRY_BASE_REF` to its full SHA when running `node scripts/validate-registry.mjs`; CI compares with the previous v2 history. Removed or modified releases, deleted published history files, and changes to frozen v1 fail validation. The initial migration uses the original v1 releases as its history baseline.
+Compare the downloaded manifest's version and host range with the submitted release record. Run `npm ci --ignore-scripts`, `npm test`, and `npm run check`. To verify history against a previous commit, set `REGISTRY_BASE_REF` to its full SHA when running `node scripts/validate-registry.mjs`; CI compares with the previous v2 history. Removed or modified releases and deleted published history files fail validation.
