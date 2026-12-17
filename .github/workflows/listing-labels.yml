@@ -33,6 +33,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      # 测试会经由 listing-labels.mjs 间接导入 issue-quality.mjs，后者依赖 yaml。
+      - run: npm ci --ignore-scripts
       - run: node --test scripts/listing-labels.test.mjs
       - uses: actions/github-script@v9
         with:
