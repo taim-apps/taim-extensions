@@ -492,7 +492,7 @@ mod tests {
         );
         assert_eq!(
             claude_mcp_allowed_tools(&[server]),
-            vec!["mcp__oxideterm_oxideterm_application_tools_1__*"]
+            vec!["mcp__oxideterm_taim_application_tools_1__*"]
         );
     }
 }
