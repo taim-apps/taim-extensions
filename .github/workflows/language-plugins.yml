@@ -58,7 +58,7 @@ jobs:
         env:
           GH_REPO: ${{ github.repository }}
         run: |
-          node scripts/release-plugin.mjs entry "dist/languages/$LANGUAGE" --release-url "https://github.com/$GH_REPO/releases/download/$RELEASE_TAG" --package "any=dist/languages/$PLUGIN_ID-$PLUGIN_VERSION.zip" --output dist/languages/catalog-entry.json
+          node scripts/release-plugin.mjs entry "dist/languages/$LANGUAGE" --release-url "https://github.com/$GH_REPO/releases/download/$RELEASE_TAG" --package "any=dist/languages/$PLUGIN_ID-$PLUGIN_VERSION.zip" --output dist/languages/catalog-entry.json --release-notes dist/languages/release-notes.md
           npm run check
       - uses: actions/upload-artifact@v4
         with:
@@ -71,7 +71,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
-        run: gh release create "$RELEASE_TAG" "dist/languages/$PLUGIN_ID-$PLUGIN_VERSION.zip" dist/languages/catalog-entry.json --target "$GITHUB_SHA" --title "$LANGUAGE language support $PLUGIN_VERSION" --generate-notes --latest=false
+        run: gh release create "$RELEASE_TAG" "dist/languages/$PLUGIN_ID-$PLUGIN_VERSION.zip" dist/languages/catalog-entry.json --target "$GITHUB_SHA" --title "$LANGUAGE language support $PLUGIN_VERSION" --notes-file dist/languages/release-notes.md --latest=false
 
   catalog:
     needs: languages

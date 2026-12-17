@@ -38,6 +38,16 @@ export function effectiveEngines(release) {
   return release.compatibilityCorrections?.at(-1)?.engines ?? release.engines;
 }
 
+// 发布说明是面向用户的文件，统一使用英文：界面文案已接入语言包，
+// 说明文字不再按作者语言生成，避免同一目录里中英混排。
+export function releaseNotes(manifest, engines) {
+  const requirement = engines ?? manifest.engines;
+  const lines = [`${manifest.name} ${manifest.version}`];
+  if (manifest.description?.trim()) lines.push("", manifest.description.trim());
+  if (requirement?.taim) lines.push("", `Requires Taim ${requirement.taim}.`);
+  return `${lines.join("\n")}\n`;
+}
+
 function hostRequirement(version) {
   // 宿主版本不再用来区分特性门槛：Taim 从 0.0.1 起提供全部插件能力，
   // 因此只声明所需的最低版本，具体能力由运行时校验决定。
@@ -223,6 +233,7 @@ if (process.argv[1] && fs.existsSync(process.argv[1]) && fileURLToPath(import.me
       reason: { type: "string" },
       output: { type: "string" },
       "packages-dir": {type:"string"},
+      "release-notes": { type: "string" },
     },
   });
   const [command, subject] = positionals;
@@ -262,6 +273,10 @@ if (process.argv[1] && fs.existsSync(process.argv[1]) && fileURLToPath(import.me
         }
       }
       const next=recordRelease(catalog, manifest, values["release-url"], packages);
+      if (values["release-notes"]) {
+        const release = next.plugins.find(plugin=>plugin.id===manifest.id)?.releases.find(release=>release.version===manifest.version);
+        fs.writeFileSync(values["release-notes"], releaseNotes(manifest, effectiveEngines(release)));
+      }
       if(command==='entry') {
         if(!values.output) throw new Error('entry requires --output');
         writeJson(values.output,next.plugins.find(plugin=>plugin.id===manifest.id));

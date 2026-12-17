@@ -36,9 +36,9 @@ jobs:
           identity=$(node -p 'const m = require("./plugin.json"); m.id + "-" + m.version')
           node .taim-catalog/scripts/release-plugin.mjs entry . \
             --release-url "https://github.com/$GH_REPO/releases/download/$GITHUB_REF_NAME" \
-            --package "any=dist/$identity.zip" --output dist/catalog-entry.json
+            --package "any=dist/$identity.zip" --output dist/catalog-entry.json --release-notes dist/release-notes.md
       - name: Create GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
-        run: gh release create "$GITHUB_REF_NAME" dist/*.zip dist/catalog-entry.json --generate-notes --verify-tag
+        run: gh release create "$GITHUB_REF_NAME" dist/*.zip dist/catalog-entry.json --notes-file dist/release-notes.md --verify-tag

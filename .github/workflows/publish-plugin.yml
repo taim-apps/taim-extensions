@@ -37,7 +37,7 @@ jobs:
           GH_REPO: ${{ github.repository }}
           RELEASE_TAG: ${{ github.ref_name }}
         run: |
-          node scripts/release-plugin.mjs entry "plugins/$PLUGIN" --release-url "https://github.com/$GH_REPO/releases/download/$RELEASE_TAG" --packages-dir dist/plugin-release --output dist/plugin-release/catalog-entry.json
+          node scripts/release-plugin.mjs entry "plugins/$PLUGIN" --release-url "https://github.com/$GH_REPO/releases/download/$RELEASE_TAG" --packages-dir dist/plugin-release --output dist/plugin-release/catalog-entry.json --release-notes dist/plugin-release/release-notes.md
           node --input-type=module <<'NODE'
           import fs from 'node:fs';
           import path from 'node:path';
@@ -57,7 +57,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           RELEASE_TAG: ${{ github.ref_name }}
         run: |
-          gh release create "$RELEASE_TAG" dist/plugin-release/*.zip dist/plugin-release/catalog-entry.json --verify-tag --title "$RELEASE_TAG" --generate-notes --draft --latest=false
+          gh release create "$RELEASE_TAG" dist/plugin-release/*.zip dist/plugin-release/catalog-entry.json --verify-tag --title "$RELEASE_TAG" --notes-file dist/plugin-release/release-notes.md --draft --latest=false
           gh release edit "$RELEASE_TAG" --draft=false --latest=false
 
   catalog:

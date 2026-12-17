@@ -35,12 +35,14 @@
 - 首次收录、版本更新和展示信息修改，以及兼容性纠错或发布流程改动，按 [oxideterm-plugin-release](.agents/skills/oxideterm-plugin-release/SKILL.md) 执行。
 - 以脚本和 [发布指南](docs/PUBLISHING.md) 为维护流程，用发布自动化代替手工拼装发布记录。
 - 只改文档或样式不需要发布插件版本；按实际改动运行对应检查。
+- 发布说明使用英文：由 `--release-notes` 调用 `releaseNotes()` 生成，不要用 `--generate-notes`（它会按中文提交标题生成中文说明），也不要手写中英双语段落。
 - `registry/plugins/<id>/` 是唯一事实来源：`metadata.json`、不可变的 `releases/<version>.json`、只追加的 `corrections/`。生成的 `registry/index.json` 与 `registry/history/` 不得手工编辑。
 
 ## 实现要求
 
 - 所有代码注释必须使用中文，并说明原因、边界或所有权，不复述代码表面行为。
 - 注释保持简短，只写最终成立的原因与结论；禁止记录中间试探与已放弃方案。
+- 面向用户的发布说明（GitHub Release notes）一律使用英文，由 `scripts/release-plugin.mjs` 的 `releaseNotes()` 生成，不按提交者语言或提交标题手写；插件界面文案仍走现有语言包机制。
 - 遵循现有代码风格与模块边界，不为单次使用创建通用框架。
 - 禁止对仓库内任何文件运行 `prettier`、`dprint` 等自动格式化工具，也不得批量 reformat。
 - 不允许通过削弱测试、吞掉错误、增加测试专用分支或静默降级来获得通过结果。
