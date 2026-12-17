@@ -1,0 +1,74 @@
+{
+  "id": "com.taim.acp.codex",
+  "listedAt": "2026-10-05T15:46:16.000Z",
+  "name": "Codex",
+  "description": "Connect the local Codex CLI to Taim through ACP, with model discovery and session-scoped settings.",
+  "author": "Taim",
+  "license": "GPL-3.0-only",
+  "licenseUrl": "https://github.com/taim-apps/taim-extensions/blob/main/plugins/codex-acp/LICENSE",
+  "homepage": "https://github.com/taim-apps/taim-extensions/tree/main/plugins/codex-acp",
+  "tags": [
+    "acp"
+  ],
+  "updatedAt": "2026-12-17T06:56:10Z",
+  "latestReleaseAt": "2026-12-17T06:56:10Z",
+  "packages": [],
+  "releases": [
+    {
+      "version": "0.1.1",
+      "engines": {
+        "taim": ">=0.0.1"
+      },
+      "packages": [
+        {
+          "target": "aarch64-apple-darwin",
+          "downloadUrl": "https://github.com/taim-apps/taim-extensions/releases/download/codex-acp-v0.1.1/codex-acp-0.1.1-aarch64-apple-darwin.zip",
+          "checksum": "sha256:5e32d011f821ad9409c7562c21fcde1e52a5be0070137323c94b5d0c4a4d4cc6",
+          "size": 1770159
+        },
+        {
+          "target": "x86_64-apple-darwin",
+          "downloadUrl": "https://github.com/taim-apps/taim-extensions/releases/download/codex-acp-v0.1.1/codex-acp-0.1.1-x86_64-apple-darwin.zip",
+          "checksum": "sha256:31e1b5a1e826af6333c8938be3d4c758e8d54edc41c78e1e364f332e1879a67b",
+          "size": 1812588
+        },
+        {
+          "target": "x86_64-unknown-linux-gnu",
+          "downloadUrl": "https://github.com/taim-apps/taim-extensions/releases/download/codex-acp-v0.1.1/codex-acp-0.1.1-x86_64-unknown-linux-gnu.zip",
+          "checksum": "sha256:1f4075a4159d3db3df746c9e22522dd232af128a0a41b1be91ad30a6fc48eb84",
+          "size": 2010795
+        },
+        {
+          "target": "aarch64-unknown-linux-gnu",
+          "downloadUrl": "https://github.com/taim-apps/taim-extensions/releases/download/codex-acp-v0.1.1/codex-acp-0.1.1-aarch64-unknown-linux-gnu.zip",
+          "checksum": "sha256:1150954276d2f85648bc75f5b3fa51509088e55cc82ee838d420baacf0106142",
+          "size": 1865295
+        },
+        {
+          "target": "loongarch64-unknown-linux-gnu",
+          "downloadUrl": "https://github.com/taim-apps/taim-extensions/releases/download/codex-acp-v0.1.1/codex-acp-0.1.1-loongarch64-unknown-linux-gnu.zip",
+          "checksum": "sha256:5a7b77bc7a867181782ed1f0e376de20388fcfb017ea0aa66db77d386eff38e2",
+          "size": 1841124
+        },
+        {
+          "target": "riscv64gc-unknown-linux-gnu",
+          "downloadUrl": "https://github.com/taim-apps/taim-extensions/releases/download/codex-acp-v0.1.1/codex-acp-0.1.1-riscv64gc-unknown-linux-gnu.zip",
+          "checksum": "sha256:673b8786984114d3aff2671f93811a42c61f5a5c4792fe523796f7070765647e",
+          "size": 1938868
+        },
+        {
+          "target": "x86_64-pc-windows-msvc",
+          "downloadUrl": "https://github.com/taim-apps/taim-extensions/releases/download/codex-acp-v0.1.1/codex-acp-0.1.1-x86_64-pc-windows-msvc.zip",
+          "checksum": "sha256:43f0cd6f872325c0acc76811f1f8252e0bc3c787c3ca734aee911abe5cf4e254",
+          "size": 1566442
+        },
+        {
+          "target": "aarch64-pc-windows-msvc",
+          "downloadUrl": "https://github.com/taim-apps/taim-extensions/releases/download/codex-acp-v0.1.1/codex-acp-0.1.1-aarch64-pc-windows-msvc.zip",
+          "checksum": "sha256:7d9626e3dc99793c98819c1d5390009948e464933b419d398adfe739035ed595",
+          "size": 1462460
+        }
+      ]
+    }
+  ]
+}
