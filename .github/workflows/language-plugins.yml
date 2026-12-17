@@ -71,7 +71,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
-        run: gh release create "$RELEASE_TAG" "dist/languages/$PLUGIN_ID-$PLUGIN_VERSION.zip" dist/languages/catalog-entry.json --target "$GITHUB_SHA" --title "$LANGUAGE language support $PLUGIN_VERSION" --generate-notes --notes-file docs/catalog-upgrade-notice.md --latest=false
+        run: gh release create "$RELEASE_TAG" "dist/languages/$PLUGIN_ID-$PLUGIN_VERSION.zip" dist/languages/catalog-entry.json --target "$GITHUB_SHA" --title "$LANGUAGE language support $PLUGIN_VERSION" --generate-notes --latest=false
 
   catalog:
     needs: languages
