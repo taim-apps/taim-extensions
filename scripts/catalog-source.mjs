@@ -134,13 +134,15 @@ export function importCatalogEntry(entry, directory = sourceDirectory) {
   if (entry.tags?.length > 2 || entry.tags?.some(tag=>!categories.has(tag))) throw new Error('Unregistered marketplace category');
   const merged = structuredClone(current ?? entry);
   if (current) {
+    // 尚未发布的条目只有展示信息，没有可比较的旧版本；此时任何新版本都是“更新”。
     const latest = [...current.releases].sort((a,b)=>semver.rcompare(a.version,b.version))[0];
-    if (entry.releases?.some(release => semver.gt(release.version,latest.version))) {
+    if (entry.releases?.some(release => !latest || semver.gt(release.version,latest.version))) {
       if (entry.language) merged.language = entry.language;
       else delete merged.language;
     }
     const probe = { plugins: [{...entry, releases: current.releases}] };
-    validateHistory({plugins:[current]}, probe);
+    // 尚未发布的条目没有不可变历史可保护；此时探针里的新包会与空快照冲突。
+    if (current.releases.length) validateHistory({plugins:[current]}, probe);
     for (const incoming of entry.releases ?? []) {
       const stored = merged.releases.find(release => release.version === incoming.version);
       if (!stored) merged.releases.push(incoming);
@@ -167,8 +169,10 @@ export function importCatalogEntry(entry, directory = sourceDirectory) {
       if (merged.language) metadata.language=merged.language;
       else delete metadata.language;
     }
-    const latest = releases => [...releases].sort((a,b)=>semver.rcompare(a.version,b.version))[0].version;
-    if (entry.updatedAt && semver.gt(latest(merged.releases),latest(current.releases))) metadata.latestReleaseAt=entry.updatedAt;
+    const latest = releases => [...releases].sort((a,b)=>semver.rcompare(a.version,b.version))[0]?.version;
+    const latestMerged = latest(merged.releases);
+    const latestCurrent = latest(current.releases);
+    if (entry.updatedAt && latestMerged && (!latestCurrent || semver.gt(latestMerged, latestCurrent))) metadata.latestReleaseAt=entry.updatedAt;
     if (!isDeepStrictEqual(original,metadata)) writeJson(file,metadata);
   }
   for (const release of merged.releases) writeRelease(root,release,entry.updatedAt);

@@ -142,6 +142,23 @@ test('stale parallel release records merge without losing other releases and ref
   assert.deepEqual(loaded.releases[1].packages,catalog.plugins[0].releases[1].packages);
 });
 
+test('the first release of a listed plugin imports over its metadata only entry', t => {
+  const root=fs.mkdtempSync(path.join(os.tmpdir(),'taim-catalog-first-release-'));
+  t.after(()=>fs.rmSync(root,{recursive:true,force:true}));
+  const source=path.join(root,'sources');
+  fs.mkdirSync(path.join(source,'com.example.first'),{recursive:true});
+  fs.writeFileSync(path.join(source,'com.example.first','metadata.json'),JSON.stringify({
+    id:'com.example.first',name:'First',tags:['utilities'],order:0,
+  }));
+  assert.deepEqual(loadCatalogSources(source).plugins[0].releases,[]);
+  importCatalogEntry({
+    id:'com.example.first',name:'First',version:'0.1.0',engines:{taim:'>=0.0.1'},tags:['utilities'],
+    packages:release('0.1.0').packages,releases:[release('0.1.0')],
+  },source);
+  const imported=loadCatalogSources(source).plugins[0];
+  assert.deepEqual(imported.releases.map(record=>record.version),['0.1.0']);
+});
+
 test('publisher catches up multiple versions, validates uploaded bytes, and entry generation does not register early', {skip:process.platform==='win32'}, t => {
   const root=fs.mkdtempSync(path.join(os.tmpdir(),'taim-catalog-publisher-'));
   t.after(()=>fs.rmSync(root,{recursive:true,force:true}));
