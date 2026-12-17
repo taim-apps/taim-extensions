@@ -1,5 +1,7 @@
 # VNC
 
+[简体中文](README.md) | **English**
+
 An independently updated remote desktop engine. Install and enable it, then use the existing connection form. Taim owns the native viewer, input, credentials and SSH gateway.
 
 Native x64 and ARM64 packages for macOS, Linux and Windows.

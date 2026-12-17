@@ -1,5 +1,7 @@
 # Grok Build ACP 启动插件
 
+**简体中文** | [English](README.en.md)
+
 复用用户已安装的 xAI 官方 Grok Build，通过 `grok agent stdio` 使用其原生 ACP 接口。插件只包含启动器，不下载或打包 Grok 本体。
 
 先按 [官方安装说明](https://docs.x.ai/build/overview)安装并登录 Grok。在 Taim 中启用插件，从聊天模型选择器选择 Grok Build；代理配置位于插件详情。

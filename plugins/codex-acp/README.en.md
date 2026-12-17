@@ -1,5 +1,7 @@
 # Codex ACP integration
 
+[简体中文](README.md) | **English**
+
 Connect the local Codex CLI to Taim's agent chat. After installing and enabling the plugin, select Codex in the agent list. The executable speaks standard ACP directly to the host.
 
 Requires an ACP-plugin-capable Taim release (>2.2.1) and an installed, authenticated Codex CLI. The package includes a native Rust adapter and does not require Node.js; installation and authentication of the upstream CLI remain user-managed.

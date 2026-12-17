@@ -1,5 +1,7 @@
 # Cursor ACP launcher
 
+[简体中文](README.md) | **English**
+
 Reuse the installed official Cursor CLI through `cursor-agent acp`. This plugin contains only a launcher, without downloading or bundling Cursor's runtime.
 
 Install and authenticate using the [official installation guide](https://cursor.com/docs/cli/installation). Enable the plugin, select Cursor in chat, and configure arguments, cwd and host permissions in plugin details.

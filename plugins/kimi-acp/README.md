@@ -1,5 +1,7 @@
 # Kimi CLI ACP 启动插件
 
+**简体中文** | [English](README.en.md)
+
 复用用户已安装的 Kimi CLI，通过 `kimi acp` 接入聊天。插件只包含启动器，不下载代理本体或模型。
 
 先安装官方 Kimi CLI，并在终端完成登录。ACP 会复用 CLI 已有的登录状态，插件不读取或复制登录凭据。 [官方安装说明](https://moonshotai.github.io/kimi-code/en/guides/getting-started.html)。[ACP 入口依据](https://moonshotai.github.io/kimi-code/en/guides/ides.html)。

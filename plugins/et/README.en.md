@@ -1,5 +1,7 @@
 # Eternal Terminal
 
+[简体中文](README.md) | **English**
+
 Persistent Eternal Terminal (ET) remote connections using Taim's native terminal, saved profiles, full scrollback, `tmux -CC`, local/reverse port forwarding (`-t`/`-r`), and ET jumphost support. The remote host needs `etserver`/`etterminal` and reachable ET TCP (port `2022` by default).
 
 The plugin owns ET v6 encryption, sequence-backed catchup recovery, keepalive RTT, and ET tunnel forwarding. The host retains SSH authentication, bootstrap, terminal rendering, recording, and UI. No additional tab or sidebar entry is registered.

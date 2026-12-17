@@ -1,5 +1,7 @@
 # Certificate Viewer
 
+[简体中文](README.md) | **English**
+
 Open PEM, DER, CRT and CER files through local or SFTP preview. Select a certificate from the file and inspect/copy its basic and detailed fields.
 
 Shows subject, issuer, validity dates, alternative DNS/IP names, usages, algorithm identifiers, serial, extension OIDs and SHA-256/SHA-1 fingerprints. Limits: 10 MiB and 64 certificates.

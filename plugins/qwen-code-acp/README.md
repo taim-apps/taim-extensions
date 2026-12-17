@@ -1,5 +1,7 @@
 # Qwen Code ACP 启动插件
 
+**简体中文** | [English](README.en.md)
+
 复用用户已安装的 Qwen Code，通过 `qwen --acp` 接入聊天。插件只包含启动器，不下载代理本体或模型。
 
 先安装官方 Qwen Code CLI，并完成登录或配置模型接口。使用 npm 安装方式时，当前官方包要求 Node.js 22 或更新版本；原生独立安装包不需要外部 Node.js。插件不默认开启实验功能。 [官方安装说明](https://qwenlm.github.io/qwen-code-docs/en/users/overview/)。[ACP 入口依据](https://github.com/agentclientprotocol/registry/blob/main/qwen-code/agent.json)。

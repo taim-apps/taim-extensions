@@ -1,5 +1,7 @@
 # Qwen Code ACP launcher
 
+[简体中文](README.md) | **English**
+
 Reuse the installed Qwen Code through `qwen --acp` in Taim chat. This plugin packages only the launcher; it does not download the agent or any model.
 
 Install the official Qwen Code CLI, then authenticate or configure your model provider. The current npm package requires Node.js 22 or later; native standalone installations do not require an external Node.js. This plugin does not enable experimental features by default. See the [official installation guide](https://qwenlm.github.io/qwen-code-docs/en/users/overview/) and [ACP entry documentation](https://github.com/agentclientprotocol/registry/blob/main/qwen-code/agent.json).

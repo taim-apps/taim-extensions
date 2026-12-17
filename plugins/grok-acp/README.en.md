@@ -1,5 +1,7 @@
 # Grok Build ACP launcher
 
+[简体中文](README.md) | **English**
+
 Reuse the installed official xAI Grok Build CLI through `grok agent stdio`. The plugin contains only a launcher and never downloads or bundles Grok.
 
 Install and authenticate Grok using its [official documentation](https://docs.x.ai/build/overview). Enable this plugin, select Grok Build in chat, and configure the agent in installed plugin details.

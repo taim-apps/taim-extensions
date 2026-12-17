@@ -1,5 +1,7 @@
 # SPICE Remote Desktop Plugin
 
+[简体中文](README.md) | **English**
+
 Native SPICE virtual machine console plugin for Taim powered by [OxideSpice](https://github.com/AnalyseDeCircuit/OxideSpice).
 
 ## Capabilities

@@ -1,5 +1,7 @@
 # Claude Code ACP integration
 
+[简体中文](README.md) | **English**
+
 Connect the local Claude Code CLI to Taim's agent chat. After installing and enabling the plugin, select Claude Code in the agent list. The executable speaks standard ACP directly to the host.
 
 Requires an ACP-plugin-capable Taim release (>2.2.1) and an installed, authenticated Claude Code CLI. The package includes a native Rust adapter and does not require Node.js; installation and authentication of the upstream CLI remain user-managed.

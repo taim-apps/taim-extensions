@@ -1,5 +1,7 @@
 # OpenCode ACP launcher
 
+[简体中文](README.md) | **English**
+
 Reuse the installed official OpenCode CLI through its native ACP interface. The plugin contains only a small launcher and never downloads or bundles OpenCode.
 
 Install and authenticate OpenCode using its [official documentation](https://opencode.ai/docs/). Enable the plugin, select OpenCode in the chat model selector, and configure it in installed plugin details.

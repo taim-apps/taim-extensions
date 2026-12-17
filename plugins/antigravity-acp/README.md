@@ -1,5 +1,7 @@
 # Antigravity ACP 启动插件
 
+**简体中文** | [English](README.en.md)
+
 复用用户已安装的 Google 官方 Antigravity ACP Server。插件只包含启动器，不下载、复制或分发 Google 程序。
 
 需要的是官方 `agy_acp_server` 程序；普通 `agy` 命令行程序不是这个 ACP 服务。官方服务器分发信息可在 [ACP 注册表](https://github.com/agentclientprotocol/registry/blob/main/antigravity-acp/agent.json)查看。

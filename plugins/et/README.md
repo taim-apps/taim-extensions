@@ -1,5 +1,7 @@
 # Eternal Terminal
 
+**简体中文** | [English](README.en.md)
+
 为 Taim 提供 Eternal Terminal (ET) 持久化远程连接，支持断网、切网与休眠后的自动续传、完整滚屏、tmux `-CC` 以及本地/反向端口转发（`-t`/`-r`）与 ET Jumphost。远端需要安装 `etserver` / `etterminal` 并允许 ET TCP 端口（默认 `2022`）通信。
 
 插件只负责 ET v6 协议加密、序列号续传、心跳 RTT 与端口转发。SSH 认证、跳板引导、终端渲染、录制和界面由主程序管理。插件没有额外标签页或侧边栏入口。

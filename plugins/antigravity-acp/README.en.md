@@ -1,5 +1,7 @@
 # Antigravity ACP launcher
 
+[简体中文](README.md) | **English**
+
 Reuse the installed official Google Antigravity ACP Server. The plugin contains only a launcher; it never downloads, copies, or redistributes Google's software.
 
 The required executable is the official ACP Server, not the ordinary `agy` CLI. See the [ACP registry entry](https://github.com/agentclientprotocol/registry/blob/main/antigravity-acp/agent.json) for official distributions.

@@ -1,5 +1,7 @@
 # SPICE 远程桌面插件
 
+**简体中文** | [English](README.en.md)
+
 基于 [OxideSpice](https://github.com/AnalyseDeCircuit/OxideSpice) 的 Taim 原生 SPICE 虚拟机控制台插件。
 
 ## 支持能力

@@ -1,5 +1,7 @@
 # GitHub Copilot CLI ACP 启动插件
 
+**简体中文** | [English](README.en.md)
+
 复用用户已安装的 GitHub Copilot CLI，通过 `copilot --acp --stdio` 接入聊天。插件只包含启动器，不下载代理本体或模型。
 
 先安装官方 Copilot CLI，在终端完成登录或配置自带模型接口。GitHub 托管服务需要对应的 Copilot 权益及组织授权。ACP 当前属于公开预览。 [官方安装说明](https://github.com/github/copilot-cli#installation)。[ACP 入口依据](https://docs.github.com/en/copilot/reference/copilot-cli-reference/acp-server)。

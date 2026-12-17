@@ -1,5 +1,7 @@
 # Kimi CLI ACP launcher
 
+[简体中文](README.md) | **English**
+
 Reuse the installed Kimi CLI through `kimi acp` in Taim chat. This plugin packages only the launcher; it does not download the agent or any model.
 
 Install the official Kimi CLI and complete login in a terminal. ACP reuses the CLI's existing authentication; the plugin does not read or copy credentials. See the [official installation guide](https://moonshotai.github.io/kimi-code/en/guides/getting-started.html) and [ACP entry documentation](https://moonshotai.github.io/kimi-code/en/guides/ides.html).

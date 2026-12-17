@@ -1,5 +1,7 @@
 # Toolbox
 
+[简体中文](README.md) | **English**
+
 An independently updated local text utility plugin with six groups:
 
 - Encoding: Base64, URL components, UTF-8 text and hexadecimal.

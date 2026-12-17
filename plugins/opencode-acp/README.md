@@ -1,5 +1,7 @@
 # OpenCode ACP 启动插件
 
+**简体中文** | [English](README.en.md)
+
 复用用户已安装的官方 OpenCode CLI，使用其原生 ACP 接口。插件只包含小型启动器，不下载或打包 OpenCode 本体。
 
 先按 [OpenCode 官方说明](https://opencode.ai/docs/)安装并登录。在 Taim 中安装、启用插件，然后从聊天模型选择器选择 OpenCode。代理配置位于插件详情。

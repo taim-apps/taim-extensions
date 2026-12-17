@@ -1,5 +1,7 @@
 # FIDO Security Key
 
+[简体中文](README.md) | **English**
+
 Authenticate SSH using an existing `ed25519-sk` or `ecdsa-sk` private-key file. The independent provider owns libfido2; Taim owns SSH authentication, native PIN and touch prompts, cancellation and process cleanup. No tab or sidebar is registered.
 
 Requires Taim with the `helper` runtime. Install the plugin, approve its native-process permission, enable it, and select the hardware-backed private-key file in the SSH connection. The initial capability requires a host update; subsequent provider updates are independent.

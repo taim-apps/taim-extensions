@@ -1,5 +1,7 @@
 # Taim Remote Agent
 
+**简体中文** | [English](README.en.md)
+
 面向 Linux SSH 远端主机的按需 Remote Agent 二进制包（`x86_64-linux-musl` 与 `aarch64-linux-musl`）。
 
 - **纯数据分发（`manifest-only`）**：不在本机执行任何插件代码，不声明本地执行权限。

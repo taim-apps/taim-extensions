@@ -1,5 +1,7 @@
 # GitHub Copilot CLI ACP launcher
 
+[简体中文](README.md) | **English**
+
 Reuse the installed GitHub Copilot CLI through `copilot --acp --stdio` in Taim chat. This plugin packages only the launcher; it does not download the agent or any model.
 
 Install the official Copilot CLI, then authenticate in a terminal or configure its supported bring-your-own-provider mode. GitHub-managed access requires the appropriate Copilot entitlement and organization policy. ACP is currently in public preview. See the [official installation guide](https://github.com/github/copilot-cli#installation) and [ACP entry documentation](https://docs.github.com/en/copilot/reference/copilot-cli-reference/acp-server).

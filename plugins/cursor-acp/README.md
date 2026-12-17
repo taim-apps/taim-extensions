@@ -1,5 +1,7 @@
 # Cursor ACP 启动插件
 
+**简体中文** | [English](README.en.md)
+
 复用用户安装的官方 Cursor CLI，启动 `cursor-agent acp`。插件只包含启动器，不下载或打包 Cursor 的运行环境。
 
 先按 [官方安装说明](https://cursor.com/docs/cli/installation)安装并登录 Cursor。启用插件后，从应用聊天模型选择器选择 Cursor；参数、工作目录与能力授权仍在插件详情配置。

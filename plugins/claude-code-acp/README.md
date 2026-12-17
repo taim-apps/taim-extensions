@@ -1,5 +1,7 @@
 # Claude Code 接入
 
+**简体中文** | [English](README.en.md)
+
 将本机 Claude Code 命令行工具接入 Taim 的智能体聊天界面。安装并启用插件后，可在智能体列表中选择 Claude Code；插件直接使用标准 ACP，与普通插件消息通道分开。
 
 需要支持 ACP 插件的 Taim，以及已安装、登录的 Claude Code 命令行工具。插件包包含 Rust 适配器，无需 Node.js；上游命令行工具的安装和登录仍由用户管理。

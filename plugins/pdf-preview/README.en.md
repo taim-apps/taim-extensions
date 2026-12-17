@@ -1,5 +1,7 @@
 # PDF Preview
 
+[简体中文](README.md) | **English**
+
 View PDF files in Taim's local file browser and SFTP preview window.
 The plugin contributes a file renderer only, without tabs, sidebar panels or host monitors.
 

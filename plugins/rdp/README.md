@@ -1,5 +1,7 @@
 # RDP
 
+**简体中文** | [English](README.en.md)
+
 为 Taim 提供独立更新的远程桌面协议引擎。安装并启用后，从现有连接页面使用；画面、输入、凭据与 SSH 网关仍由应用管理。
 
 每个版本提供 macOS、Linux、Windows 的 x64 和 ARM64 独立包。

@@ -1,5 +1,7 @@
 # SQLite Preview
 
+[简体中文](README.md) | **English**
+
 Open SQLite databases through the local file manager or SFTP file preview. Native host tables provide table selection and pages of 50 rows.
 
 Recognizes `.sqlite`, `.sqlite3`, `.db` and `.db3`; ambiguous `.db`/`.db3` files require a SQLite header. Limits: 10 MiB files, 256 ordinary tables and 64 columns per table. Text is truncated after 256 characters; BLOBs show at most 128 bytes in hexadecimal. Ellipses mark truncation. NULL remains distinct from an empty string.

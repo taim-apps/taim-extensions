@@ -1,5 +1,7 @@
 # Taim Remote Agent
 
+[简体中文](README.md) | **English**
+
 On-demand Linux remote agent binaries (`x86_64-linux-musl` and `aarch64-linux-musl`) uploaded to SSH hosts for fast remote IDE file operations.
 
 - **Manifest-only distribution**: Never executed on the local desktop host and declares no local runtime or capabilities.

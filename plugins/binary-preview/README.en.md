@@ -1,5 +1,7 @@
 # Binary Inspector
 
+[简体中文](README.md) | **English**
+
 Inspect ELF, Mach-O and PE files through file preview, including extensionless executables recognized by their headers. Provides overview, section browsing and hexadecimal views.
 
 Shows architecture, bitness, byte order, virtual entry point, file size and whole-file SHA-256. Universal Mach-O files allow architecture selection. LC_MAIN slice offsets are mapped to virtual entry addresses, with the absolute file entry offset shown separately. Section offsets are absolute within the whole file. Sections without file data cannot be opened.
