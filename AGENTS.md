@@ -37,6 +37,7 @@
 - 只改文档或样式不需要发布插件版本；按实际改动运行对应检查。
 - 发布说明保持原语言形态：原本双语的（Dashboard、PDF Preview）继续手写中英双语；原本由 `--generate-notes` 按提交标题生成的，改用 `--release-notes` 调用 `releaseNotes()` 输出中英双语；原本英文的（ACP、远程桌面）保持英文不变。
 - `registry/plugins/<id>/` 是唯一事实来源：`metadata.json`、不可变的 `releases/<version>.json`、只追加的 `corrections/`。生成的 `registry/index.json` 与 `registry/history/` 不得手工编辑。
+- tag 只属于本仓库：上游 tag 会被 `git fetch upstream --tags` 带进本地并与同名 tag 冲突，按 [docs/GIT-TAGS.md](docs/GIT-TAGS.md) 处理。
 
 ## 实现要求
 
