@@ -19,9 +19,9 @@
         "taim": ">=0.0.1"
       },
       "history": {
-        "downloadUrl": "https://raw.githubusercontent.com/taim-apps/taim-extensions/develop/registry/history/com.taim.acp.codex/59241929b65381db3b6c0d9603c1a231a017ac11d1b6228812faa556471e281e.json",
-        "checksum": "sha256:59241929b65381db3b6c0d9603c1a231a017ac11d1b6228812faa556471e281e",
-        "size": 3475
+        "downloadUrl": "https://raw.githubusercontent.com/taim-apps/taim-extensions/develop/registry/history/com.taim.acp.codex/b50cd3aaf7e4728d3144b8b9073ba986ac9f12250777c20a863619033d14087e.json",
+        "checksum": "sha256:b50cd3aaf7e4728d3144b8b9073ba986ac9f12250777c20a863619033d14087e",
+        "size": 6061
       }
     }
   ]

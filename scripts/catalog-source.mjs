@@ -110,10 +110,12 @@ export function loadCatalogSources(directory = sourceDirectory) {
     if (!display.latestReleaseAt && publicationDates.has(releases.at(-1)?.version)) {
       display.latestReleaseAt = publicationDates.get(releases.at(-1).version);
     }
-    const baseline = releases.find(release => release.version === display.version);
-    // 尚未重新发布的条目只有展示信息，等首次发布写入 releases 后再绑定包与历史。
+    const baseline = releases.find(release => release.version === display.version)
+      ?? releases.at(-1);
+    // 只有展示信息的条目没有可绑定的发布记录；有发布记录时以最新一版作为顶层兼容记录，
+    // 宿主按顶层 version 与 packages 解析历史文件，缺字段会直接判定为无效 JSON。
     if (!baseline) return { order, plugin: { ...display, packages: [], releases } };
-    return { order, plugin: { ...display, packages: baseline.packages, releases } };
+    return { order, plugin: { ...display, version: baseline.version, packages: baseline.packages, releases } };
   }).sort((a,b)=>a.order-b.order || a.plugin.id.localeCompare(b.plugin.id)).map(record=>record.plugin);
   const catalog = { plugins };
   validateRegistry(catalog);
