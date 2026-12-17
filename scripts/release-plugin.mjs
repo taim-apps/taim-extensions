@@ -38,14 +38,18 @@ export function effectiveEngines(release) {
   return release.compatibilityCorrections?.at(-1)?.engines ?? release.engines;
 }
 
-// 发布说明是面向用户的文件，统一使用英文：界面文案已接入语言包，
-// 说明文字不再按作者语言生成，避免同一目录里中英混排。
+// 发布说明是面向用户的文件，固定输出中英双语：中文段只写可确认的信息
+// （名称、版本、宿主要求），英文段附带 manifest 的英文描述，避免为每种语言
+// 维护一份翻译。
 export function releaseNotes(manifest, engines) {
   const requirement = engines ?? manifest.engines;
-  const lines = [`${manifest.name} ${manifest.version}`];
-  if (manifest.description?.trim()) lines.push("", manifest.description.trim());
-  if (requirement?.taim) lines.push("", `Requires Taim ${requirement.taim}.`);
-  return `${lines.join("\n")}\n`;
+  const title = `${manifest.name} ${manifest.version}`;
+  const chinese = [title];
+  if (requirement?.taim) chinese.push("", `需要 Taim ${requirement.taim}。`);
+  const english = [title];
+  if (manifest.description?.trim()) english.push("", manifest.description.trim());
+  if (requirement?.taim) english.push("", `Requires Taim ${requirement.taim}.`);
+  return `## 中文\n\n${chinese.join("\n")}\n\n## English\n\n${english.join("\n")}\n`;
 }
 
 function hostRequirement(version) {

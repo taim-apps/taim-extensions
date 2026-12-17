@@ -106,7 +106,7 @@ jobs:
           validateRegistry(updated);
           fs.writeFileSync('dist/pdf-preview/catalog-preview.json', JSON.stringify(updated, null, 2) + '\n');
           fs.writeFileSync('dist/pdf-preview/catalog-entry.json', JSON.stringify(updated.plugins.find(plugin => plugin.id === manifest.id), null, 2) + '\n');
-          fs.writeFileSync('dist/pdf-preview/release-notes.md', `PDF Preview ${manifest.version} supports page navigation, zoom and fit-to-width.\n\nRequires Taim ${manifest.engines.taim}.\n\nAll six ARM64 and x86_64 packages for macOS, Linux and Windows passed PDF rendering checks.\n`);
+          fs.writeFileSync('dist/pdf-preview/release-notes.md', `## 中文\n\nPDF 预览插件 ${manifest.version}，支持翻页、缩放和适应宽度。\n\n主程序要求：Taim ${manifest.engines.taim}\n\nmacOS、Linux、Windows 的 ARM64 和 x86_64 安装包均已通过实际 PDF 页面渲染检查。\n\n## English\n\nPDF Preview ${manifest.version} supports page navigation, zoom and fit-to-width.\n\nHost requirement: Taim ${manifest.engines.taim}\n\nAll six ARM64 and x86_64 packages for macOS, Linux and Windows passed PDF rendering checks.\n`);
           JS
       - uses: actions/upload-artifact@v4
         with:
